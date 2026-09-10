@@ -1,4 +1,5 @@
-# skills/ — coding-agent skills for this repo
+# skills/ (repo root)
 
-Cursor / Claude Code skills that teach outer agents how to drive SlicerSegAgent
-(`infra` attach/start, `agent` pipeline, cache paths). Empty for now.
+Canonical skills live under **`prompts/skills/`** (co-located with prompts).
+
+See [`prompts/skills/README.md`](../prompts/skills/README.md).

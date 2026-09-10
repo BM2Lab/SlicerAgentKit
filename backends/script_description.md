@@ -9,4 +9,4 @@ renaming `agent/`.
 | `nninteractive/` | planned | Interactive refine after L4 `run_nni` |
 
 Checkpoints and large weights stay **out of git** (see root `.gitignore`).
-Paths via env (e.g. `REFINE_MODEL_DIR`, dataset roots under parent `Data/`).
+Paths via env (e.g. `REFINE_MODEL_DIR`, `DATASET_ROOT`).

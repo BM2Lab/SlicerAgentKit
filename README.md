@@ -1,52 +1,51 @@
 # SlicerSegAgent
 
-3D Slicer module that merges the **L1–L4 agent spine** for real interactive
-segmentation use. Sibling of `Agentic3DSlicer` (eval + Bridge tooling); this
-repo is the product module surface.
+Coding-agent–drivable **3D Slicer** workflow for interactive segmentation.
+Canonical remote: `BM2Lab/SlicerSegAgent`.
 
-**Remote (intended):** `git@github.com:BM2Lab/SlicerSegAgent.git`  
-**Local nest:** under `Agentic3DSlicer/SlicerSegAgent/` — **gitignored** by parent.
-
-## Design choices
-
-1. **Coding-agent drivable** — Cursor / Codex / Claude Code drive via CLI/API.
-2. **Isolated git** — sync to `BM2Lab/SlicerSegAgent`; not committed into parent.
-3. **Co-evolve with agent_dev** — see sibling
-   `../evaluation/domain/agent_dev/agents/AGENTS.md`.
-4. **Gradual Bridge / tools fork** — start from parent `modules/Bridge` +
-   `tools/`; land under `infra/`.
-
-## Product spine (target)
+## Ecosystem (expand this way)
 
 ```
-query (L1) → premise triage / keep-N (L2) → overseg Voronoi trim (L3)
-  → nnI gate keep|run_nni (L4) → optional nnInteractive refine
+infra/tools/    verified in-Slicer recipes + index.json
+infra/bridge/   @ns.action wrappers (Migrated from: infra/tools/…) + Unix socket
+infra/inject.py coding-agent CLI
+cache/          agent-readable PNGs (gitignored contents)
 ```
+
+New capability path: prove in **`infra/tools/`**, wrap as `@ns.action`, call via
+`inject.py`. Do not invent parallel helper CLIs.
+
+## Design
+
+1. Coding-agent drivable (Cursor / Codex / Claude Code)
+2. Self-contained repo (`BM2Lab/SlicerSegAgent`)
+3. Bridge under `infra/bridge/`
+4. Layer prompts under `prompts/`; skills under `prompts/skills/`
 
 ## Layout
 
 ```
 SlicerSegAgent/
-├── infra/           # start / attach / socket Bridge seam
-├── agent/           # L1–L4 orchestration scripts
-├── prompts/         # versioned layer prompts (l1–l4)
-├── skills/          # Cursor/Claude skills for this repo
-├── cache/           # agent-readable PNGs (contents gitignored)
-├── backends/        # Voxtell + nnInteractive adapters
-├── module/          # ScriptedLoadableModule (user-opened Connect)
-└── sandbox/         # probes only
+├── infra/
+│   ├── tools/       # recipes (scene, volumes, segmentation, visualization)
+│   ├── bridge/      # @ns.action + socket bootstrap
+│   ├── start_slicer.py
+│   └── inject.py
+├── prompts/ skills/
+├── cache/
+├── backends/ agent/ module/ sandbox/
+└── …
 ```
 
-Env: `SLICERSEG_CACHE` overrides default `cache/`.
+## GUI start
 
-Early stage — folders will churn; keep flat and rename by purpose.
-
-## Sync to BM2Lab
+`SLICER_BIN` (or `--slicer-bin`) is **required** — no hardcoded install path.
 
 ```bash
-cd SlicerSegAgent
-git push -u origin main   # remote already set to BM2Lab/SlicerSegAgent
+pkill -f Slicer; rm -f /tmp/slicer_agent.sock /tmp/slicer_agent_push.sock
+export DISPLAY=:1
+export SLICER_BIN=/absolute/path/to/Slicer
+python3 infra/start_slicer.py --slicer-bin "$SLICER_BIN"
 ```
 
-Create the empty GitHub repo under **BM2Lab** if missing:
-`gh repo create BM2Lab/SlicerSegAgent --private --source=. --remote=origin --push`
+Agent command skill: `prompts/skills/slicersegagent-bridge/SKILL.md`.

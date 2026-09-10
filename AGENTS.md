@@ -1,41 +1,54 @@
 # SlicerSegAgent — coding-agent notes
 
-Driven by outer coding agents (Cursor / Codex / Claude Code) and humans in Slicer.
+Standalone repo. Treat paths and docs as self-contained.
 
-## Tree (live)
+## Expand functions (mandatory path)
+
+1. Add/verify `infra/tools/<category>/<verb>-<noun>.py` + row in `infra/tools/index.json`
+2. Wrap with `@ns.action` under `infra/bridge/slicer_use/actions/`
+   (`Migrated from: infra/tools/…`)
+3. Call via `python3 infra/inject.py namespace.action …`
+
+Do not add ad-hoc helper CLIs that bypass the registry.
+
+## Tree
 
 | Dir | Purpose |
 |-----|---------|
-| `infra/` | Start Slicer / attach socket / Bridge fork |
-| `agent/` | L1–L4 pipeline scripts |
-| `prompts/` | Layer prompt YAML/MD |
-| `skills/` | Skills that teach agents to drive this repo |
-| `cache/` | Runtime images (`agent_view/`, `scratch/`) — not committed |
-| `backends/` | Voxtell / nnInteractive seams |
-| `module/` | In-Slicer Connect UI (path 2) |
+| `infra/tools/` | Verified Slicer recipes + `index.json` |
+| `infra/bridge/` | `@ns.action` registry + Unix socket |
+| `infra/start_slicer.py` / `inject.py` | GUI launch / coding-agent CLI |
+| `prompts/` / `prompts/skills/` | Layer prompts / coding-agent skills |
+| `cache/` | Runtime PNGs (`agent_view/`) — not committed |
+| `backends/` | Segmentation backends (later) |
+| `agent/` | Agent pipeline (later) |
+| `module/` | In-Slicer Connect (path 2, later) |
 | `sandbox/` | Throwaways |
 
-Socket defaults (until Bridge fork lands): `/tmp/slicer_agent.sock`,
-`/tmp/slicer_agent_push.sock`. Cache: `$SLICERSEG_CACHE` or `./cache`.
+**GUI:** `DISPLAY=…` + required `SLICER_BIN` / `--slicer-bin` — never `--no-main-window`.  
+Skill: `prompts/skills/slicersegagent-bridge/SKILL.md`.  
+Sockets: `/tmp/slicer_agent.sock`, `/tmp/slicer_agent_push.sock` (overridable).
 
-## Sibling eval spine (do not lose)
+## Stage-1 inject cheat sheet
 
-Parent checkout: `Agentic3DSlicer/`
+```bash
+export SLICER_BIN=/absolute/path/to/Slicer
+export DISPLAY=:1
+python3 infra/start_slicer.py --slicer-bin "$SLICER_BIN"
 
-| What | Where |
-|------|--------|
-| L1–L4 resume map | `../evaluation/domain/agent_dev/agents/AGENTS.md` |
-| L1–L4 packages | `../evaluation/domain/agent_dev/agents/agent_{decompose,gate_refine,overseg_reduce,nni_gate}/` |
-| Slicer tool library | `../tools/` (`index.json` first) |
-| Outer-agent ↔ Slicer bridge | `../modules/Bridge/` (`USAGE.md`, `inject.py`, …) |
+python3 infra/inject.py scene.get_scene_state
+python3 infra/inject.py volume.list_volumes
+python3 infra/inject.py volume.get_volume_info node_id=…
+python3 infra/inject.py segmentation.list_segments seg_node_id=…
+python3 infra/inject.py visualization.ensure_closed_surface seg_node_id=…
+python3 infra/inject.py visualization.set_named_view look_from_axis=3 segment_opacity_3d=0.35
+python3 infra/inject.py visualization.capture_screenshot output_path=…/cache/agent_view/x.png view=3d
+```
 
-When prompts or layer mechanisms change in eval, update contracts here and pin
-prompt ids in run manifests.
+3D needs a **closed surface** (`ensure_closed_surface` / `set_named_view`);
+visibility toggles alone do not draw labelmaps in the 3D view.
 
-## Contract goals (draft)
+## Contract (draft)
 
-- Case stems: `{Dataset}_{case}_{ConfigKey}` where applicable.
-- L2 branch: `premise` | `keep1` | `keep2` (+ future keep≥3 policy).
-- L4 actions: `keep` | `run_nni`.
-- Product trim = Voronoi (or cell-delete equiv.); point-drop optional/research.
+- Case stems: `{Dataset}_{case}_{ConfigKey}` when applicable
 - Path 1: agent starts Slicer via `infra/`. Path 2: module starts listener; agent attaches.

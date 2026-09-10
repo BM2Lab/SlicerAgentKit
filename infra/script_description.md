@@ -1,15 +1,50 @@
-# infra/ — Slicer start / attach / socket Bridge
+# infra/ — tools + Bridge + inject
 
-**live** seam for coding-agent ↔ Slicer. Default sockets (from parent Bridge):
-`/tmp/slicer_agent.sock`, `/tmp/slicer_agent_push.sock`.
+## Ecosystem
+
+```
+infra/tools/<category>/<verb>-<noun>.py   ← prove recipe (+ infra/tools/index.json)
+        ↓
+infra/bridge/…/actions/*.py               ← @ns.action ("Migrated from: infra/tools/…")
+        ↓
+python3 infra/inject.py ns.action …       ← coding agent
+```
+
+Expand only under `infra/tools/` → `@ns.action` → `inject.py`.
+
+## GUI launch
+
+`SLICER_BIN` or `--slicer-bin` is **required** (no machine-local default).
+
+```bash
+pkill -f Slicer; rm -f /tmp/slicer_agent.sock /tmp/slicer_agent_push.sock
+export DISPLAY=:1
+export SLICER_BIN=/absolute/path/to/Slicer
+python3 infra/start_slicer.py --slicer-bin "$SLICER_BIN"
+```
+
+Never `--no-main-window`. Socket: `/tmp/slicer_agent.sock` (or `--sock`).
+
+Agent skill (keep updated): `prompts/skills/slicersegagent-bridge/SKILL.md`.
+
+## Stage-1 actions
+
+```bash
+python3 infra/inject.py --list
+python3 infra/inject.py scene.get_scene_state
+python3 infra/inject.py volume.list_volumes
+python3 infra/inject.py volume.get_volume_info node_id=vtkMRMLScalarVolumeNode1
+python3 infra/inject.py segmentation.list_segments seg_node_id=vtkMRMLSegmentationNode1
+python3 infra/inject.py visualization.set_named_view look_from_axis=3 segment_opacity_3d=0.35
+python3 infra/inject.py visualization.capture_screenshot \
+  output_path=…/cache/agent_view/smoke.png view=3d
+```
 
 | path | status | what |
 |------|--------|------|
-| `start_slicer.py` | planned | Launch Slicer with in-process bootstrap (path 1) |
-| `attach.py` | planned | Connect to already-running socket (path 2 / inject-style) |
-| `inject.py` | planned | Thin CLI RPC wrapper |
-| `bridge/` | planned | Fork of parent `modules/Bridge` listener (bootstrap, session) |
+| `tools/` | live | verified recipes + `index.json` |
+| `bridge/slicer_use/` | live | RPC + `@ns.action` registry |
+| `start_slicer.py` | live | GUI + bootstrap |
+| `inject.py` | live | CLI → `@ns.action` |
 
-Override cache for agent views: `SLICERSEG_CACHE` (default `../cache`).
-
-Do not deep-import parent Bridge long-term — copy/adapt behind this seam.
+Env: `SLICER_BIN`, `SLICERSEG_CACHE`, `DISPLAY`, `SLICER_SOCK`.

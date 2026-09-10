@@ -1,0 +1,170 @@
+{
+  "version": "1.0",
+  "description": "SlicerSegAgent infra/tools index. Expand: tools \u2192 @ns.action under infra/bridge. Agents: load this first.",
+  "tools": [
+    {
+      "id": "scene/list-mrml-nodes",
+      "file": "scene/list-mrml-nodes.py",
+      "category": "scene",
+      "description": "List all MRML nodes (index, id, name, class)",
+      "tags": [
+        "mrml",
+        "nodes",
+        "scene",
+        "list",
+        "inspect"
+      ],
+      "action": "scene.list_nodes",
+      "verified": "2026-09-10"
+    },
+    {
+      "id": "scene/get-scene-state",
+      "file": "scene/get-scene-state.py",
+      "category": "scene",
+      "description": "Compact inventory: volumes, segmentations, transforms, markups",
+      "tags": [
+        "scene",
+        "volumes",
+        "segmentations",
+        "inventory"
+      ],
+      "action": "scene.get_scene_state",
+      "verified": "2026-09-10"
+    },
+    {
+      "id": "volumes/list-volumes",
+      "file": "volumes/list-volumes.py",
+      "category": "volumes",
+      "description": "List volume nodes {id,name,class}",
+      "tags": [
+        "volume",
+        "list",
+        "inventory"
+      ],
+      "action": "volume.list_volumes",
+      "verified": "2026-09-10"
+    },
+    {
+      "id": "volumes/get-volume-info",
+      "file": "volumes/get-volume-info.py",
+      "category": "volumes",
+      "description": "Spacing/origin/dims/scalar metadata for a volume id",
+      "tags": [
+        "volume",
+        "metadata",
+        "spacing"
+      ],
+      "action": "volume.get_volume_info",
+      "verified": "2026-09-10"
+    },
+    {
+      "id": "segmentation/list-segments",
+      "file": "segmentation/list-segments.py",
+      "category": "segmentation",
+      "description": "List segment id+name; also list segmentation nodes",
+      "tags": [
+        "segmentation",
+        "segments",
+        "list"
+      ],
+      "action": "segmentation.list_segments",
+      "verified": "2026-09-10"
+    },
+    {
+      "id": "visualization/set-layout",
+      "file": "visualization/set-layout.py",
+      "category": "visualization",
+      "description": "Switch layout four_up | 3d_only | red_only",
+      "tags": [
+        "layout",
+        "3d_only"
+      ],
+      "action": "visualization.set_layout",
+      "verified": "2026-09-10"
+    },
+    {
+      "id": "visualization/set-named-view",
+      "file": "visualization/set-named-view.py",
+      "category": "visualization",
+      "description": "Camera lookFromAxis + segment 3D opacity + dolly",
+      "tags": [
+        "camera",
+        "opacity",
+        "lookFromAxis",
+        "dolly"
+      ],
+      "action": "visualization.set_named_view",
+      "verified": "2026-09-10"
+    },
+    {
+      "id": "visualization/ensure-closed-surface",
+      "file": "visualization/ensure-closed-surface.py",
+      "category": "visualization",
+      "description": "Create closed-surface so segments render in 3D",
+      "tags": [
+        "segmentation",
+        "closed surface",
+        "3D",
+        "representation"
+      ],
+      "action": "visualization.ensure_closed_surface",
+      "verified": "2026-09-10"
+    },
+    {
+      "id": "visualization/set-segment-visibility",
+      "file": "visualization/set-segment-visibility.py",
+      "category": "visualization",
+      "description": "Show/hide one segment in 2D and 3D",
+      "tags": [
+        "segment",
+        "visibility",
+        "2D",
+        "3D",
+        "display"
+      ],
+      "action": "visualization.set_segment_visibility",
+      "verified": "2026-09-10"
+    },
+    {
+      "id": "visualization/rotate-3d-view",
+      "file": "visualization/rotate-3d-view.py",
+      "category": "visualization",
+      "description": "VTK camera azimuth/elevation rotate",
+      "tags": [
+        "camera",
+        "rotate",
+        "azimuth",
+        "elevation"
+      ],
+      "action": "visualization.rotate_3d_view",
+      "verified": "2026-09-10"
+    },
+    {
+      "id": "visualization/capture-3d-screenshot",
+      "file": "visualization/capture-3d-screenshot.py",
+      "category": "visualization",
+      "description": "Save 3D render window PNG via VTK",
+      "tags": [
+        "screenshot",
+        "png",
+        "3d"
+      ],
+      "action": "visualization.capture_screenshot",
+      "verified": "2026-09-10"
+    },
+    {
+      "id": "visualization/capture-window-screenshot",
+      "file": "visualization/capture-window-screenshot.py",
+      "category": "visualization",
+      "description": "Save full Slicer main window PNG (GUI)",
+      "tags": [
+        "screenshot",
+        "png",
+        "window",
+        "gui"
+      ],
+      "action": "visualization.capture_screenshot",
+      "verified": "2026-09-10"
+    }
+  ]
+}

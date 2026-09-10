@@ -1,0 +1,259 @@
+"""
+Visualization actions — migrated from infra/tools/visualization/
+"""
+from __future__ import annotations
+
+import json
+
+from ..controller.service import controller
+from ..slicer.session import SlicerSession
+
+ns = controller.namespace(
+    "visualization", "Layout, camera, segment opacity, screenshots"
+)
+
+
+@ns.action("Switch the Slicer layout (four_up | 3d_only | red_only)")
+async def set_layout(session: SlicerSession, layout: str = "3d_only") -> str:
+    """Migrated from: infra/tools/visualization/set-layout.py"""
+    resp = await session.run_checked(f"""
+import slicer
+_LAYOUTS = {{
+    "four_up": slicer.vtkMRMLLayoutNode.SlicerLayoutFourUpView,
+    "3d_only": slicer.vtkMRMLLayoutNode.SlicerLayoutOneUp3DView,
+    "red_only": slicer.vtkMRMLLayoutNode.SlicerLayoutOneUpRedSliceView,
+}}
+layout = {json.dumps(layout)}
+if layout not in _LAYOUTS:
+    raise ValueError("bad layout: " + layout)
+slicer.app.layoutManager().setLayout(_LAYOUTS[layout])
+__result__ = layout
+""")
+    return resp["result"]
+
+
+@ns.action(
+    "Configure 3-D view: lookFromAxis, segment opacity, hide volumes, dolly"
+)
+async def set_named_view(
+    session: SlicerSession,
+    look_from_axis: int = 3,
+    segment_opacity_3d: float = 1.0,
+    hide_volumes: bool = True,
+    dolly: float = 0.85,
+    visible_seg_node_ids: list | None = None,
+    clean_chrome: bool = True,
+) -> dict:
+    """Migrated from: infra/tools/visualization/set-named-view.py"""
+    resp = await session.run_checked(f"""
+import json as _json
+import slicer
+look_from_axis = {int(look_from_axis)}
+segment_opacity_3d = {float(segment_opacity_3d)}
+hide_volumes = {bool(hide_volumes)}
+dolly = {float(dolly)}
+visible_seg_node_ids = _json.loads({json.dumps(json.dumps(visible_seg_node_ids))})
+clean_chrome = {bool(clean_chrome)}
+
+lm = slicer.app.layoutManager()
+if lm is None or lm.threeDWidget(0) is None:
+    raise RuntimeError("3D view unavailable — need GUI")
+
+if hide_volumes:
+    for vol in slicer.util.getNodesByClass("vtkMRMLScalarVolumeNode"):
+        dnode = vol.GetDisplayNode()
+        if dnode:
+            dnode.SetVisibility3D(False)
+
+seg_nodes = list(slicer.util.getNodesByClass("vtkMRMLSegmentationNode"))
+if visible_seg_node_ids is not None:
+    want = set(visible_seg_node_ids)
+    for seg in seg_nodes:
+        dnode = seg.GetDisplayNode()
+        if dnode:
+            dnode.SetVisibility3D(seg.GetID() in want)
+for seg in seg_nodes:
+    dnode = seg.GetDisplayNode()
+    if dnode is None:
+        continue
+    dnode.SetOpacity3D(float(segment_opacity_3d))
+    closed = slicer.vtkSegmentationConverter.GetSegmentationClosedSurfaceRepresentationName()
+    if not seg.GetSegmentation().ContainsRepresentation(closed):
+        seg.CreateClosedSurfaceRepresentation()
+
+view = lm.threeDWidget(0).threeDView()
+view.lookFromAxis(int(look_from_axis))
+view.resetFocalPoint()
+cam = view.cameraNode()
+if cam and dolly != 1.0:
+    cam.GetCamera().Dolly(float(dolly))
+rw = view.renderWindow()
+ren = rw.GetRenderers().GetFirstRenderer()
+if ren:
+    ren.ResetCameraClippingRange()
+if clean_chrome:
+    viewNode = view.mrmlViewNode()
+    if viewNode:
+        viewNode.SetAxisLabelsVisible(False)
+        viewNode.SetBoxVisible(False)
+view.forceRender()
+__result__ = {{
+    "look_from_axis": look_from_axis,
+    "segment_opacity_3d": segment_opacity_3d,
+    "dolly": dolly,
+}}
+""")
+    return resp["result"]
+
+
+@ns.action("Rotate the 3D view (VTK camera azimuth/elevation)")
+async def rotate_3d_view(
+    session: SlicerSession,
+    axis: str = "azimuth",
+    degrees: float = 90.0,
+) -> dict:
+    """Migrated from: infra/tools/visualization/rotate-3d-view.py"""
+    resp = await session.run_checked(f"""
+import slicer
+axis = {json.dumps(axis)}
+degrees = {float(degrees)}
+lm = slicer.app.layoutManager()
+if lm is None or lm.threeDWidget(0) is None:
+    raise RuntimeError("3D view unavailable — need GUI")
+view3d = lm.threeDWidget(0).threeDView()
+rw = view3d.renderWindow()
+renderer = rw.GetRenderers().GetFirstRenderer()
+camera = renderer.GetActiveCamera()
+if axis == "azimuth":
+    camera.Azimuth(degrees)
+elif axis == "elevation":
+    camera.Elevation(degrees)
+else:
+    raise ValueError("axis must be azimuth or elevation")
+renderer.ResetCameraClippingRange()
+rw.Render()
+__result__ = {{"axis": axis, "degrees": degrees}}
+""")
+    return resp["result"]
+
+
+@ns.action(
+    "Create closed-surface representation so segments appear in the 3D view"
+)
+async def ensure_closed_surface(session: SlicerSession, seg_node_id: str) -> dict:
+    """Migrated from: infra/tools/visualization/ensure-closed-surface.py"""
+    resp = await session.run_checked(f"""
+import slicer
+seg_node_id = {json.dumps(seg_node_id)}
+seg = slicer.mrmlScene.GetNodeByID(seg_node_id)
+if seg is None:
+    raise ValueError(f"No segmentation node: {{seg_node_id}}")
+s = seg.GetSegmentation()
+closed = slicer.vtkSegmentationConverter.GetSegmentationClosedSurfaceRepresentationName()
+already = s.ContainsRepresentation(closed)
+if not already:
+    seg.CreateClosedSurfaceRepresentation()
+dn = seg.GetDisplayNode()
+if dn is None:
+    seg.CreateDefaultDisplayNodes()
+    dn = seg.GetDisplayNode()
+dn.SetVisibility(True)
+dn.SetVisibility3D(True)
+__result__ = {{
+    "seg_node_id": seg_node_id,
+    "had_closed_surface": already,
+    "has_closed_surface": s.ContainsRepresentation(closed),
+    "visibility3d": bool(dn.GetVisibility3D()),
+}}
+""")
+    return resp["result"]
+
+
+@ns.action("Show/hide one segment in 2D and 3D via the segmentation display node")
+async def set_segment_visibility(
+    session: SlicerSession,
+    seg_node_id: str,
+    segment_name: str,
+    visible: bool = True,
+) -> dict:
+    """Migrated from: infra/tools/visualization/set-segment-visibility.py"""
+    resp = await session.run_checked(f"""
+import slicer
+seg_node_id = {json.dumps(seg_node_id)}
+segment_name = {json.dumps(segment_name)}
+visible = {bool(visible)}
+seg = slicer.mrmlScene.GetNodeByID(seg_node_id)
+if seg is None:
+    raise ValueError(f"No segmentation node: {{seg_node_id}}")
+seg_obj = seg.GetSegmentation()
+sid = seg_obj.GetSegmentIdBySegmentName(segment_name)
+if not sid and seg_obj.GetSegment(segment_name):
+    sid = segment_name
+if not sid:
+    raise ValueError(f"Segment not found: {{segment_name!r}}")
+dn = seg.GetDisplayNode()
+if dn is None:
+    seg.CreateDefaultDisplayNodes()
+    dn = seg.GetDisplayNode()
+vis = bool(visible)
+dn.SetSegmentVisibility(sid, vis)
+dn.SetSegmentVisibility3D(sid, vis)
+dn.SetSegmentVisibility2DFill(sid, vis)
+dn.SetSegmentVisibility2DOutline(sid, vis)
+__result__ = {{
+    "seg_node_id": seg_node_id,
+    "segment_name": segment_name,
+    "segment_id": sid,
+    "visible": vis,
+}}
+""")
+    return resp["result"]
+
+
+@ns.action("Capture a PNG screenshot: view='3d' or view='window'")
+async def capture_screenshot(
+    session: SlicerSession,
+    output_path: str,
+    view: str = "3d",
+) -> str:
+    """
+    Migrated from: infra/tools/visualization/capture-3d-screenshot.py
+    and infra/tools/visualization/capture-window-screenshot.py
+    """
+    if view not in ("3d", "window"):
+        raise ValueError(f"view must be '3d' or 'window', got {view!r}")
+    if view == "3d":
+        code = f"""
+import slicer, vtk
+lm = slicer.app.layoutManager()
+if lm is None or lm.threeDWidget(0) is None:
+    raise RuntimeError("view='3d' requires GUI")
+view3d = lm.threeDWidget(0).threeDView()
+view3d.renderWindow().Render()
+wti = vtk.vtkWindowToImageFilter()
+wti.SetInput(view3d.renderWindow())
+wti.ReadFrontBufferOff()
+wti.Update()
+writer = vtk.vtkPNGWriter()
+writer.SetFileName({json.dumps(output_path)})
+writer.SetInputConnection(wti.GetOutputPort())
+writer.Write()
+__result__ = {json.dumps(output_path)}
+"""
+    else:
+        code = f"""
+import slicer, qt
+lm = slicer.app.layoutManager()
+if lm is None or lm.threeDWidget(0) is None:
+    raise RuntimeError("view='window' requires GUI")
+mw = lm.threeDWidget(0)
+while mw.parentWidget():
+    mw = mw.parentWidget()
+mw.raise_()
+qt.QApplication.processEvents()
+pixmap = mw.grab()
+pixmap.save({json.dumps(output_path)})
+__result__ = {json.dumps(output_path)}
+"""
+    resp = await session.run_checked(code)
+    return resp["result"]
