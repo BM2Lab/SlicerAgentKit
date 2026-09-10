@@ -1,0 +1,7 @@
+# Keep directory structure; ignore all runtime images/files
+*
+!.gitignore
+!agent_view/
+!scratch/
+!agent_view/.gitkeep
+!scratch/.gitkeep
