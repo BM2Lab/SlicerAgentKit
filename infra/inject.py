@@ -40,6 +40,12 @@ from pathlib import Path
 import datetime
 import os
 
+# Ensure inject.py can import sibling load_env_local when run as script.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from load_env_local import load_env_local  # noqa: E402
+
+load_env_local()
+
 SOCK_PATH = "/tmp/slicer_agent.sock"
 PUSH_SOCK_PATH = "/tmp/slicer_agent_push.sock"
 PUSH_LOG_PATH = os.environ.get("SLICER_PUSH_LOG", "/tmp/slicer_push.jsonl")

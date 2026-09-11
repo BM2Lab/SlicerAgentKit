@@ -1,0 +1,35 @@
+# SlicerSegAgent model env (Voxtell + nnInteractive workers) — code only.
+# Weights stay local via VOXTELL_MODEL / NNI_MODEL_DIR (.env.local).
+# New users do NOT pip-install into SlicerPython.
+#
+# Reference: SlicerVoxTell installs `voxtell` via slicer.util.pip_install
+# (https://github.com/lassoan/SlicerVoxTell). We install the same PyPI package
+# into this project .venv and run inference in a subprocess.
+#
+# Install (CUDA 12.8 wheels):
+#   python3.12 -m venv .venv
+#   .venv/bin/pip install -U pip
+#   .venv/bin/pip install torch==2.8.0 torchvision==0.23.0 \
+#     --index-url https://download.pytorch.org/whl/cu128
+#   .venv/bin/pip install -r backends/requirements.txt
+#
+# Pin nnInteractive==1.0.1 to match fine-tune + vendored session_protocol.
+# Do NOT bump nnInteractive to 2.x without re-validating FT + protocol.
+# voxtell requires torch<2.9 (satisfied by 2.8.0+cu128).
+# Our workers do not call snapshot_download — point env vars at local folders.
+
+voxtell==0.1.0
+nnInteractive==1.0.1
+nnunetv2==2.6.2
+batchgenerators==0.25.2
+batchgeneratorsv2==0.3.2
+dynamic_network_architectures==0.4.3
+acvl_utils==0.2.6
+nibabel==5.4.2
+SimpleITK>=2.4
+huggingface_hub>=0.20
+transformers>=4.54.0,<5
+positional-encodings
+einops
+blosc2>=2.0
+xxhash>=3.0

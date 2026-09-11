@@ -91,20 +91,81 @@ Inside Slicer: `seg.CreateClosedSurfaceRepresentation()`.
 
 ## Camera / opacity / cache PNG
 
+Eval parity for segment review screenshots:
+- **alpha** = `0.3` (shell / segment 3D opacity)
+- **PCA** camera (look along least-extent axis) + **fit_margin=1.12**,
+  **camera_zoom=1.0** → effective Zoom `1/1.12`
+
 ```bash
 REPO=$(pwd)   # SlicerSegAgent root
 OUT="$REPO/cache/agent_view/smoke.png"
 mkdir -p "$REPO/cache/agent_view"
 
 python3 infra/inject.py visualization.set_layout layout=3d_only
-python3 infra/inject.py visualization.set_named_view \
-  look_from_axis=3 segment_opacity_3d=0.35
+# Prefer Eval PCA framing (not lookFromAxis) for segment review:
+python3 infra/inject.py visualization.set_pca_view \
+  volume_id=vtkMRMLScalarVolumeNode1 \
+  seg_node_id=vtkMRMLSegmentationNode2 \
+  segment_name='left atrium' \
+  segment_opacity_3d=0.3 camera_zoom=1.0 fit_margin=1.12
 python3 infra/inject.py system.wait_seconds seconds=0.3
 python3 infra/inject.py visualization.capture_screenshot \
   output_path="$OUT" view=3d
 ```
 
-`look_from_axis`: 0=-X … 5=+Z. Prefer writing under `cache/agent_view/` (gitignored).
+`look_from_axis` (via `set_named_view`) remains available for quick axis looks.
+Prefer writing under `cache/agent_view/` (gitignored).
+
+## Backend models (Voxtell / nnInteractive)
+
+GPU exclusive — Voxtell then unload, then nnI. Local checkpoints via env.
+
+Eval interaction defaults: **FPS+Lloyd** `n_points=20`, `lloyd_iters=5`,
+`radius_mm=2.5`. Sample first (eyeball markups through α=0.3 surface), then refine.
+
+```bash
+# after volume is loaded in the GUI:
+python3 infra/inject.py volume.list_volumes
+python3 infra/inject.py backend.voxtell_segment \
+  volume_id=vtkMRMLScalarVolumeNode1 prompts='["left atrium"]'
+# RPC result includes signal=segment_created + segments[]; also watch:
+#   python3 infra/inject.py --watch   # mrml_event NodeAdded / Modified
+
+# FPS+Lloyd → markups (opacity 0.3); then PCA screenshot to eyeball
+python3 infra/inject.py backend.sample_segment_points \
+  volume_id=vtkMRMLScalarVolumeNode1 \
+  seg_node_id=vtkMRMLSegmentationNode2 \
+  segment_name='left atrium'
+python3 infra/inject.py visualization.set_pca_view \
+  volume_id=vtkMRMLScalarVolumeNode1 \
+  seg_node_id=vtkMRMLSegmentationNode2 \
+  segment_name='left atrium'
+python3 infra/inject.py visualization.capture_screenshot \
+  output_path="$REPO/cache/agent_view/premise_pca.png" view=3d
+
+# Refine using those markups (or omit markups_id → worker FPS+Lloyd).
+# Islands/keep-N are an agent pre-step — not inside nni_refine_segment.
+export MODEL_PYTHON=/path/to/SlicerSegAgent/.venv/bin/python
+export NNI_MODEL_DIR=/path/to/nnInteractive_ckpt
+export VOXTELL_MODEL=/path/to/voxtell_v1.0
+python3 infra/inject.py backend.nni_refine_segment \
+  volume_id=vtkMRMLScalarVolumeNode1 \
+  seg_node_id=vtkMRMLSegmentationNode2 \
+  segment_name='left atrium' \
+  markups_id=vtkMRMLMarkupsFiducialNode1
+
+# Double-check after refine with same PCA + alpha
+python3 infra/inject.py visualization.set_pca_view \
+  volume_id=vtkMRMLScalarVolumeNode1 \
+  seg_node_id=vtkMRMLSegmentationNode2 \
+  segment_name='left atrium'
+python3 infra/inject.py visualization.capture_screenshot \
+  output_path="$REPO/cache/agent_view/refined_pca.png" view=3d
+```
+
+Env: `VOXTELL_MODEL`, `NNI_MODEL_DIR` / `REFINE_MODEL_DIR`, `MODEL_PYTHON`.
+Session protocol is vendored under `backends/nninteractive/session_protocol/`.
+FPS+Lloyd lives in `backends/common/` (shared L3/L4).
 
 ## Cursor / sandbox notes
 

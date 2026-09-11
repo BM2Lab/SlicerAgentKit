@@ -126,6 +126,21 @@
       "verified": "2026-09-10"
     },
     {
+      "id": "visualization/set-pca-view",
+      "file": "visualization/set-pca-view.py",
+      "category": "visualization",
+      "description": "Eval PCA camera + fit_margin zoom (alpha 0.3 default)",
+      "tags": [
+        "camera",
+        "PCA",
+        "fit_margin",
+        "zoom",
+        "opacity"
+      ],
+      "action": "visualization.set_pca_view",
+      "verified": "2026-09-11"
+    },
+    {
       "id": "visualization/rotate-3d-view",
       "file": "visualization/rotate-3d-view.py",
       "category": "visualization",
@@ -165,6 +180,48 @@
       ],
       "action": "visualization.capture_screenshot",
       "verified": "2026-09-10"
+    },
+    {
+      "id": "backend/voxtell-segment",
+      "file": "backend/voxtell-segment.py",
+      "category": "backend",
+      "description": "Voxtell text prompts \u2192 MRML segments (overwrite by name)",
+      "tags": [
+        "voxtell",
+        "premise",
+        "segment",
+        "text"
+      ],
+      "action": "backend.voxtell_segment",
+      "verified": "2026-09-11"
+    },
+    {
+      "id": "backend/sample-segment-points",
+      "file": "backend/sample-segment-points.py",
+      "category": "backend",
+      "description": "FPS+Lloyd points \u2192 markups; Eval alpha 0.3 (common L3/L4)",
+      "tags": [
+        "FPS",
+        "Lloyd",
+        "markups",
+        "sample",
+        "common"
+      ],
+      "action": "backend.sample_segment_points",
+      "verified": "2026-09-11"
+    },
+    {
+      "id": "backend/nni-refine-segment",
+      "file": "backend/nni-refine-segment.py",
+      "category": "backend",
+      "description": "nnInteractive refine (FPS+Lloyd or markups)",
+      "tags": [
+        "nnInteractive",
+        "refine",
+        "segment"
+      ],
+      "action": "backend.nni_refine_segment",
+      "verified": "2026-09-11"
     }
   ]
 }

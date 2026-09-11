@@ -19,9 +19,11 @@ Thumbs.db
 *.swp
 *.swo
 
-# Secrets
+# Secrets / machine-local paths
 .env
 .env.*
+!.env.local.example
+env.local
 *.pem
 *credentials*
 *_key

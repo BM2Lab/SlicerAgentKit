@@ -210,6 +210,51 @@ __result__ = {{
     return resp["result"]
 
 
+@ns.action(
+    "Set 3D camera from Eval PCA view of a segment "
+    "(look along least extent; Zoom=camera_zoom/fit_margin, defaults 1.0/1.12). "
+    "Opacity defaults to Eval alpha 0.3."
+)
+async def set_pca_view(
+    session: SlicerSession,
+    volume_id: str,
+    seg_node_id: str,
+    segment_name: str,
+    camera_zoom: float = 1.0,
+    fit_margin: float = 1.12,
+    segment_opacity_3d: float = 0.3,
+    hide_volumes: bool = True,
+    clean_chrome: bool = True,
+) -> dict:
+    """Migrated from: backends/nninteractive/pca_view_slicer.py"""
+    from pathlib import Path
+
+    repo = str(Path(__file__).resolve().parents[4])
+    resp = await session.run_checked(f"""
+import json as _json
+import sys
+import importlib
+_REPO = {json.dumps(repo)}
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+import backends.nninteractive.pca_view_slicer as _pca
+importlib.reload(_pca)
+import backends.nninteractive.sampling as _samp
+importlib.reload(_samp)
+__result__ = _pca.set_pca_view(
+    {json.dumps(volume_id)},
+    {json.dumps(seg_node_id)},
+    {json.dumps(segment_name)},
+    camera_zoom={float(camera_zoom)},
+    fit_margin={float(fit_margin)},
+    segment_opacity_3d={float(segment_opacity_3d)},
+    hide_volumes={bool(hide_volumes)},
+    clean_chrome={bool(clean_chrome)},
+)
+""")
+    return resp["result"]
+
+
 @ns.action("Capture a PNG screenshot: view='3d' or view='window'")
 async def capture_screenshot(
     session: SlicerSession,

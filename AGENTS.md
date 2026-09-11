@@ -20,10 +20,15 @@ Do not add ad-hoc helper CLIs that bypass the registry.
 | `infra/start_slicer.py` / `inject.py` | GUI launch / coding-agent CLI |
 | `prompts/` / `prompts/skills/` | Layer prompts / coding-agent skills |
 | `cache/` | Runtime PNGs (`agent_view/`) — not committed |
-| `backends/` | Segmentation backends (later) |
+| `backends/` | Voxtell / nnInteractive clients (`VOXTELL_MODEL`, `NNI_MODEL_DIR`) |
 | `agent/` | Agent pipeline (later) |
 | `module/` | In-Slicer Connect (path 2, later) |
 | `sandbox/` | Throwaways |
+
+Copy `env.local.example` → `.env.local` for machine paths. Loaded by
+`infra/start_slicer.py` / `infra/inject.py`. Model packages (Voxtell + nnI):
+`backends/requirements.txt` into `SlicerSegAgent/.venv` — **not** SlicerPython.
+Checkpoints stay local (`VOXTELL_MODEL`, `NNI_MODEL_DIR`).
 
 **GUI:** `DISPLAY=…` + required `SLICER_BIN` / `--slicer-bin` — never `--no-main-window`.  
 Skill: `prompts/skills/slicersegagent-bridge/SKILL.md`.  

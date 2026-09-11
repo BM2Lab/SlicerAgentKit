@@ -24,9 +24,16 @@ import sys
 import time
 from pathlib import Path
 
+from load_env_local import load_env_local
+
 INFRA = Path(__file__).resolve().parent
 BRIDGE = INFRA / "bridge"
 REPO = INFRA.parent  # SlicerSegAgent/
+
+# Local-first paths (NNI_*, VOXTELL_*, SLICER_BIN) — no checkpoint download.
+_loaded = load_env_local()
+if _loaded is not None:
+    print(f"  loaded env: {_loaded}")
 
 BOOTSTRAP = BRIDGE / "slicer_use" / "slicer" / "bootstrap.py"
 DEFAULT_SOCK = "/tmp/slicer_agent.sock"
