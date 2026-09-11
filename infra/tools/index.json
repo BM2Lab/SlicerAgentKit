@@ -71,6 +71,49 @@
       "verified": "2026-09-10"
     },
     {
+      "id": "segmentation/segment-island-stats",
+      "file": "segmentation/segment-island-stats.py",
+      "category": "segmentation",
+      "description": "CC island stats for a segment (top-k, significant FPs) for agent QC",
+      "tags": [
+        "islands",
+        "statistics",
+        "L2",
+        "QC"
+      ],
+      "action": "segmentation.segment_island_stats",
+      "verified": "2026-09-11"
+    },
+    {
+      "id": "segmentation/keep-n-islands",
+      "file": "segmentation/keep-n-islands.py",
+      "category": "segmentation",
+      "description": "Keep N largest CCs; before/after island stats",
+      "tags": [
+        "islands",
+        "keep-N",
+        "L2",
+        "cleanup"
+      ],
+      "action": "segmentation.keep_n_islands",
+      "verified": "2026-09-11"
+    },
+    {
+      "id": "segmentation/voronoi-carve-segment",
+      "file": "segmentation/voronoi-carve-segment.py",
+      "category": "segmentation",
+      "description": "L3 trim by removing selected FPS+Lloyd point Voronoi cells",
+      "tags": [
+        "Voronoi",
+        "FPS",
+        "Lloyd",
+        "L3",
+        "trim"
+      ],
+      "action": "segmentation.voronoi_carve_segment",
+      "verified": "2026-09-11"
+    },
+    {
       "id": "visualization/set-layout",
       "file": "visualization/set-layout.py",
       "category": "visualization",
@@ -199,7 +242,7 @@
       "id": "backend/sample-segment-points",
       "file": "backend/sample-segment-points.py",
       "category": "backend",
-      "description": "FPS+Lloyd points \u2192 markups; Eval alpha 0.3 (common L3/L4)",
+      "description": "Adjustable FPS+Lloyd points \u2192 absolute markups; 1% total volume budget",
       "tags": [
         "FPS",
         "Lloyd",

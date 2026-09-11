@@ -1,11 +1,16 @@
-# agent/ — L1–L4 orchestration (later)
+# agent/ — L1–L4 orchestration + ontology tools
 
-Product spine scripts. Expand only after stage-1 Bridge+tools are solid.
-Until then drive Slicer via `infra/inject.py` (`@ns.action`).
+Drive Slicer via `infra/inject.py`. Ontology retrieve (coding-agent trajectory)
+lives here under `config/` + `scripts/` — stdlib, no GPU.
 
 | path | status | what |
 |------|--------|------|
+| `config/` | live | VoxTell vocab + ontology tree JSON |
+| `scripts/vocabulary.py` | live | region / concept / locate |
+| `scripts/tree_search.py` | live | count-aware term → concepts |
 | `run_pipeline.py` | planned | End-to-end L1→L4 |
 | `l2_gate.py` / `l3_trim.py` / `l4_nni_gate.py` | planned | Stage entrypoints |
 
-Prompts: `prompts/`. Recipes: `infra/tools/`. Cache: `cache/agent_view/`.
+Prompts: `prompts/`. Skills: `skills/` (`slicersegagent-usage` = reference
+trajectory). Bridge recipes: `infra/tools/`. Cache: `cache/agent_view/`.
+See `scripts/script_description.md` and `config/README.md`.

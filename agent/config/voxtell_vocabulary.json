@@ -1,0 +1,5360 @@
+{
+  "model": "VoxTell (Rokuss et al., CVPR 2026, arXiv:2511.11450)",
+  "text_encoder": "Qwen3-Embedding-4B (frozen)",
+  "sources": {
+    "paper": "https://arxiv.org/abs/2511.11450",
+    "code": "https://github.com/MIC-DKFZ/VoxTell",
+    "model": "https://huggingface.co/mrokuss/VoxTell"
+  },
+  "totals": {
+    "unified_concepts": 1087,
+    "distinct_label_strings": 1078,
+    "rewritten_labels_not_in_this_file": 9682,
+    "note": "This file lists the 1,087 canonical unified concepts (paper Table 10). The 9,682 LLM-generated synonyms are NOT here; pull them from the HF embedding bank labels array (embeddings/voxtell_v1.1/text_embeddings.npz)."
+  },
+  "field_semantics": {
+    "count": "number of training cases (volumes) containing this label; use as a reliability signal",
+    "laterality": "'left X' and 'right X' are separate concepts from bilateral 'X'"
+  },
+  "reliability_tiers": {
+    "tier_by_count": [
+      "1-4 anecdotal",
+      "5-49 thin",
+      "50-499 well",
+      "500+ heavy"
+    ]
+  },
+  "regions": [
+    {
+      "region": "Brain",
+      "n_concepts": 280,
+      "n_masks_in_training": 155141,
+      "subregions": [
+        {
+          "subregion": "Cerebral structures",
+          "n_structures": 12,
+          "structures": [
+            {
+              "label": "brainstem",
+              "count": 7360
+            },
+            {
+              "label": "brain",
+              "count": 4330
+            },
+            {
+              "label": "left cerebral white matter",
+              "count": 3654
+            },
+            {
+              "label": "right cerebral white matter",
+              "count": 3654
+            },
+            {
+              "label": "left cerebral cortex",
+              "count": 3644
+            },
+            {
+              "label": "right cerebral cortex",
+              "count": 3644
+            },
+            {
+              "label": "white matter",
+              "count": 519
+            },
+            {
+              "label": "gray matter",
+              "count": 489
+            },
+            {
+              "label": "white matter hyperintensities",
+              "count": 60
+            },
+            {
+              "label": "deep gray matter",
+              "count": 40
+            },
+            {
+              "label": "cortical gray matter",
+              "count": 30
+            },
+            {
+              "label": "white matter lesions",
+              "count": 30
+            }
+          ]
+        },
+        {
+          "subregion": "Ventricles and csf",
+          "n_structures": 12,
+          "structures": [
+            {
+              "label": "cerebrospinal fluid",
+              "count": 4133
+            },
+            {
+              "label": "left lateral ventricle",
+              "count": 3654
+            },
+            {
+              "label": "right lateral ventricle",
+              "count": 3654
+            },
+            {
+              "label": "left inferior lateral ventricle",
+              "count": 3644
+            },
+            {
+              "label": "right inferior lateral ventricle",
+              "count": 3644
+            },
+            {
+              "label": "3rd ventricle",
+              "count": 3644
+            },
+            {
+              "label": "4th ventricle",
+              "count": 3644
+            },
+            {
+              "label": "left brain lateral ventricle",
+              "count": 158
+            },
+            {
+              "label": "right brain lateral ventricle",
+              "count": 158
+            },
+            {
+              "label": "lateral ventricles",
+              "count": 80
+            },
+            {
+              "label": "third ventricle",
+              "count": 10
+            },
+            {
+              "label": "fourth ventricle",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "subregion": "Basal ganglia",
+          "n_structures": 15,
+          "structures": [
+            {
+              "label": "left caudate",
+              "count": 3654
+            },
+            {
+              "label": "right caudate",
+              "count": 3654
+            },
+            {
+              "label": "left putamen",
+              "count": 3654
+            },
+            {
+              "label": "right putamen",
+              "count": 3654
+            },
+            {
+              "label": "left pallidum",
+              "count": 3654
+            },
+            {
+              "label": "right pallidum",
+              "count": 3654
+            },
+            {
+              "label": "left accumbens area",
+              "count": 3644
+            },
+            {
+              "label": "right accumbens area",
+              "count": 3644
+            },
+            {
+              "label": "left caudate nucleus",
+              "count": 158
+            },
+            {
+              "label": "right caudate nucleus",
+              "count": 158
+            },
+            {
+              "label": "left lentiform nucleus",
+              "count": 158
+            },
+            {
+              "label": "right lentiform nucleus",
+              "count": 158
+            },
+            {
+              "label": "basal ganglia",
+              "count": 30
+            },
+            {
+              "label": "left nucleus accumbens",
+              "count": 10
+            },
+            {
+              "label": "right nucleus accumbens",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "subregion": "Thalamus and diencephalon",
+          "n_structures": 6,
+          "structures": [
+            {
+              "label": "left thalamus",
+              "count": 3654
+            },
+            {
+              "label": "right thalamus",
+              "count": 3654
+            },
+            {
+              "label": "left ventral dc",
+              "count": 3644
+            },
+            {
+              "label": "right ventral dc",
+              "count": 3644
+            },
+            {
+              "label": "left ventral diencephalon",
+              "count": 10
+            },
+            {
+              "label": "right ventral diencephalon",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "subregion": "Hippocampus",
+          "n_structures": 18,
+          "structures": [
+            {
+              "label": "left hippocampus",
+              "count": 3932
+            },
+            {
+              "label": "right hippocampus",
+              "count": 3932
+            },
+            {
+              "label": "anterior hippocampus",
+              "count": 260
+            },
+            {
+              "label": "posterior hippocampus",
+              "count": 260
+            },
+            {
+              "label": "left hippocampus subiculum",
+              "count": 20
+            },
+            {
+              "label": "left hippocampus cornu ammonis 2",
+              "count": 20
+            },
+            {
+              "label": "left hippocampus cornu ammonis 1",
+              "count": 20
+            },
+            {
+              "label": "left hippocampus cornu ammonis 4 and gyrus dentatus",
+              "count": 20
+            },
+            {
+              "label": "left hippocampus entorhinal cortex",
+              "count": 20
+            },
+            {
+              "label": "left hippocampus cornu ammonis 3",
+              "count": 20
+            },
+            {
+              "label": "left hippocampus tail",
+              "count": 20
+            },
+            {
+              "label": "right hippocampus subiculum",
+              "count": 20
+            },
+            {
+              "label": "right hippocampus cornu ammonis 2",
+              "count": 20
+            },
+            {
+              "label": "right hippocampus cornu ammonis 1",
+              "count": 20
+            },
+            {
+              "label": "right hippocampus cornu ammonis 4 and gyrus dentatus",
+              "count": 20
+            },
+            {
+              "label": "right hippocampus entorhinal cortex",
+              "count": 20
+            },
+            {
+              "label": "right hippocampus cornu ammonis 3",
+              "count": 20
+            },
+            {
+              "label": "right hippocampus tail",
+              "count": 20
+            }
+          ]
+        },
+        {
+          "subregion": "Amygdala and limbic",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "left amygdala",
+              "count": 3654
+            },
+            {
+              "label": "right amygdala",
+              "count": 3654
+            },
+            {
+              "label": "corpus callosum",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "subregion": "Cerebellum",
+          "n_structures": 10,
+          "structures": [
+            {
+              "label": "left cerebellum white matter",
+              "count": 3644
+            },
+            {
+              "label": "right cerebellum white matter",
+              "count": 3644
+            },
+            {
+              "label": "left cerebellum cortex",
+              "count": 3644
+            },
+            {
+              "label": "right cerebellum cortex",
+              "count": 3644
+            },
+            {
+              "label": "cerebellum",
+              "count": 70
+            },
+            {
+              "label": "cerebellar vermis superior posterior",
+              "count": 10
+            },
+            {
+              "label": "cerebellar vermis anterior",
+              "count": 10
+            },
+            {
+              "label": "cerebellar vermis inferior posterior",
+              "count": 10
+            },
+            {
+              "label": "left cerebellar hemisphere",
+              "count": 10
+            },
+            {
+              "label": "right cerebellar hemisphere",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "subregion": "Frontal lobe",
+          "n_structures": 26,
+          "structures": [
+            {
+              "label": "left caudal anterior cingulate",
+              "count": 10
+            },
+            {
+              "label": "left caudal middle frontal",
+              "count": 10
+            },
+            {
+              "label": "left lateral orbitofrontal",
+              "count": 10
+            },
+            {
+              "label": "left medial orbitofrontal",
+              "count": 10
+            },
+            {
+              "label": "left paracentral lobule",
+              "count": 10
+            },
+            {
+              "label": "left pars opercularis",
+              "count": 10
+            },
+            {
+              "label": "left pars orbitalis",
+              "count": 10
+            },
+            {
+              "label": "left pars triangularis",
+              "count": 10
+            },
+            {
+              "label": "left precentral gyrus",
+              "count": 10
+            },
+            {
+              "label": "left rostral anterior cingulate",
+              "count": 10
+            },
+            {
+              "label": "left rostral middle frontal",
+              "count": 10
+            },
+            {
+              "label": "left superior frontal",
+              "count": 10
+            },
+            {
+              "label": "left frontal pole",
+              "count": 10
+            },
+            {
+              "label": "right caudal anterior cingulate",
+              "count": 10
+            },
+            {
+              "label": "right caudal middle frontal",
+              "count": 10
+            },
+            {
+              "label": "right lateral orbitofrontal",
+              "count": 10
+            },
+            {
+              "label": "right medial orbitofrontal",
+              "count": 10
+            },
+            {
+              "label": "right paracentral lobule",
+              "count": 10
+            },
+            {
+              "label": "right pars opercularis",
+              "count": 10
+            },
+            {
+              "label": "right pars orbitalis",
+              "count": 10
+            },
+            {
+              "label": "right pars triangularis",
+              "count": 10
+            },
+            {
+              "label": "right precentral gyrus",
+              "count": 10
+            },
+            {
+              "label": "right rostral anterior cingulate",
+              "count": 10
+            },
+            {
+              "label": "right rostral middle frontal",
+              "count": 10
+            },
+            {
+              "label": "right superior frontal",
+              "count": 10
+            },
+            {
+              "label": "right frontal pole",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "subregion": "Temporal lobe",
+          "n_structures": 22,
+          "structures": [
+            {
+              "label": "left temporal lobe",
+              "count": 120
+            },
+            {
+              "label": "right temporal lobe",
+              "count": 120
+            },
+            {
+              "label": "left temporal lobes",
+              "count": 50
+            },
+            {
+              "label": "right temporal lobes",
+              "count": 50
+            },
+            {
+              "label": "left banks superior temporal sulcus",
+              "count": 10
+            },
+            {
+              "label": "left entorhinal",
+              "count": 10
+            },
+            {
+              "label": "left fusiform gyrus",
+              "count": 10
+            },
+            {
+              "label": "left inferior temporal",
+              "count": 10
+            },
+            {
+              "label": "left middle temporal",
+              "count": 10
+            },
+            {
+              "label": "left parahippocampal gyrus",
+              "count": 10
+            },
+            {
+              "label": "left superior temporal",
+              "count": 10
+            },
+            {
+              "label": "left temporal pole",
+              "count": 10
+            },
+            {
+              "label": "left transverse temporal",
+              "count": 10
+            },
+            {
+              "label": "right banks superior temporal sulcus",
+              "count": 10
+            },
+            {
+              "label": "right entorhinal",
+              "count": 10
+            },
+            {
+              "label": "right fusiform gyrus",
+              "count": 10
+            },
+            {
+              "label": "right inferior temporal",
+              "count": 10
+            },
+            {
+              "label": "right middle temporal",
+              "count": 10
+            },
+            {
+              "label": "right parahippocampal gyrus",
+              "count": 10
+            },
+            {
+              "label": "right superior temporal",
+              "count": 10
+            },
+            {
+              "label": "right temporal pole",
+              "count": 10
+            },
+            {
+              "label": "right transverse temporal",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "subregion": "Parietal lobe",
+          "n_structures": 12,
+          "structures": [
+            {
+              "label": "left inferior parietal",
+              "count": 10
+            },
+            {
+              "label": "left postcentral gyrus",
+              "count": 10
+            },
+            {
+              "label": "left posterior cingulate",
+              "count": 10
+            },
+            {
+              "label": "left precuneus",
+              "count": 10
+            },
+            {
+              "label": "left superior parietal",
+              "count": 10
+            },
+            {
+              "label": "left supramarginal gyrus",
+              "count": 10
+            },
+            {
+              "label": "right inferior parietal",
+              "count": 10
+            },
+            {
+              "label": "right postcentral gyrus",
+              "count": 10
+            },
+            {
+              "label": "right posterior cingulate",
+              "count": 10
+            },
+            {
+              "label": "right precuneus",
+              "count": 10
+            },
+            {
+              "label": "right superior parietal",
+              "count": 10
+            },
+            {
+              "label": "right supramarginal gyrus",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "subregion": "Occipital lobe",
+          "n_structures": 8,
+          "structures": [
+            {
+              "label": "left cuneus",
+              "count": 10
+            },
+            {
+              "label": "left lateral occipital",
+              "count": 10
+            },
+            {
+              "label": "left lingual gyrus",
+              "count": 10
+            },
+            {
+              "label": "left pericalcarine",
+              "count": 10
+            },
+            {
+              "label": "right cuneus",
+              "count": 10
+            },
+            {
+              "label": "right lateral occipital",
+              "count": 10
+            },
+            {
+              "label": "right lingual gyrus",
+              "count": 10
+            },
+            {
+              "label": "right pericalcarine",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "subregion": "Insula and cingulate",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "left isthmus cingulate",
+              "count": 10
+            },
+            {
+              "label": "left insula",
+              "count": 10
+            },
+            {
+              "label": "right isthmus cingulate",
+              "count": 10
+            },
+            {
+              "label": "right insula",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "subregion": "Other cortical",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "extra-axial space",
+              "count": 40
+            },
+            {
+              "label": "left unknown cortex",
+              "count": 10
+            },
+            {
+              "label": "right unknown cortex",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "subregion": "Anterior circulation arteries",
+          "n_structures": 43,
+          "structures": [
+            {
+              "label": "right internal carotid artery",
+              "count": 833
+            },
+            {
+              "label": "left internal carotid artery",
+              "count": 833
+            },
+            {
+              "label": "anterior communicating artery",
+              "count": 300
+            },
+            {
+              "label": "right anterior cerebral artery",
+              "count": 250
+            },
+            {
+              "label": "left anterior cerebral artery",
+              "count": 250
+            },
+            {
+              "label": "right middle cerebral artery",
+              "count": 250
+            },
+            {
+              "label": "left middle cerebral artery",
+              "count": 250
+            },
+            {
+              "label": "third segment of anterior cerebral artery (a2)",
+              "count": 250
+            },
+            {
+              "label": "right a1 and a2 of anterior cerebral artery",
+              "count": 50
+            },
+            {
+              "label": "left a1 and a2 of anterior cerebral artery",
+              "count": 50
+            },
+            {
+              "label": "right a3 of anterior cerebral artery",
+              "count": 50
+            },
+            {
+              "label": "left a3 of anterior cerebral artery",
+              "count": 50
+            },
+            {
+              "label": "third a2 of anterior cerebral artery",
+              "count": 50
+            },
+            {
+              "label": "third a3 of anterior cerebral artery",
+              "count": 50
+            },
+            {
+              "label": "right m1 of middle cerebral artery",
+              "count": 50
+            },
+            {
+              "label": "left m1 of middle cerebral artery",
+              "count": 50
+            },
+            {
+              "label": "right m2 of middle cerebral artery",
+              "count": 50
+            },
+            {
+              "label": "right m3 of middle cerebral artery",
+              "count": 50
+            },
+            {
+              "label": "left m2 of middle cerebral artery",
+              "count": 50
+            },
+            {
+              "label": "left m3 of middle cerebral artery",
+              "count": 50
+            },
+            {
+              "label": "paraopthalmic part of right internal carotid artery",
+              "count": 1
+            },
+            {
+              "label": "posterior communicating part of right internal carotid artery",
+              "count": 1
+            },
+            {
+              "label": "anterior choroidal part of the right internal carotid artery",
+              "count": 1
+            },
+            {
+              "label": "right carotid terminus",
+              "count": 1
+            },
+            {
+              "label": "right m1",
+              "count": 1
+            },
+            {
+              "label": "right a1",
+              "count": 1
+            },
+            {
+              "label": "anterior communicating artery partially fenestrated",
+              "count": 1
+            },
+            {
+              "label": "right a2",
+              "count": 1
+            },
+            {
+              "label": "left paraopthalmic part of the internal carotid",
+              "count": 1
+            },
+            {
+              "label": "left posterior communicating part of the internal carotid",
+              "count": 1
+            },
+            {
+              "label": "left anterior choroidal artery part of the internal carotid",
+              "count": 1
+            },
+            {
+              "label": "left carotid terminus",
+              "count": 1
+            },
+            {
+              "label": "left a1",
+              "count": 1
+            },
+            {
+              "label": "left a2",
+              "count": 1
+            },
+            {
+              "label": "left m1",
+              "count": 1
+            },
+            {
+              "label": "insular segment of the right middle cerebral artery",
+              "count": 1
+            },
+            {
+              "label": "insular branches of the left middle cerebral artery (m3/m4)",
+              "count": 1
+            },
+            {
+              "label": "right anterior insular part of middle cerebral artery (m3/m4)",
+              "count": 1
+            },
+            {
+              "label": "right posterior insular part of the middle cerebral artery",
+              "count": 1
+            },
+            {
+              "label": "right superior terminal branch of the middle cerebral artery",
+              "count": 1
+            },
+            {
+              "label": "right parietal cortical branches of the insular part of the middle cerebral artery",
+              "count": 1
+            },
+            {
+              "label": "left m2-branches",
+              "count": 1
+            },
+            {
+              "label": "left m3/m4",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Posterior circulation arteries",
+          "n_structures": 21,
+          "structures": [
+            {
+              "label": "basilar artery",
+              "count": 302
+            },
+            {
+              "label": "right posterior cerebral artery",
+              "count": 250
+            },
+            {
+              "label": "left posterior cerebral artery",
+              "count": 250
+            },
+            {
+              "label": "right superior cerebellar artery",
+              "count": 51
+            },
+            {
+              "label": "left superior cerebellar artery",
+              "count": 51
+            },
+            {
+              "label": "right vertebral artery",
+              "count": 50
+            },
+            {
+              "label": "left vertebral artery",
+              "count": 50
+            },
+            {
+              "label": "right p1 and p2 of posterior cerebral artery",
+              "count": 50
+            },
+            {
+              "label": "left p1 and p2 of posterior cerebral artery",
+              "count": 50
+            },
+            {
+              "label": "right p3 and p4 of posterior cerebral artery",
+              "count": 50
+            },
+            {
+              "label": "left p3 and p4 of posterior cerebral artery",
+              "count": 50
+            },
+            {
+              "label": "right anterior inferior cerebellar artery",
+              "count": 50
+            },
+            {
+              "label": "left anterior inferior cerebellar artery",
+              "count": 50
+            },
+            {
+              "label": "right posterior inferior cerebellar artery",
+              "count": 50
+            },
+            {
+              "label": "left posterior inferior cerebellar artery",
+              "count": 50
+            },
+            {
+              "label": "right p1",
+              "count": 1
+            },
+            {
+              "label": "right p2",
+              "count": 1
+            },
+            {
+              "label": "left p1",
+              "count": 1
+            },
+            {
+              "label": "left p2",
+              "count": 1
+            },
+            {
+              "label": "left p3",
+              "count": 1
+            },
+            {
+              "label": "left p4/p5",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Circle of willis",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "right posterior communicating artery",
+              "count": 301
+            },
+            {
+              "label": "left posterior communicating artery",
+              "count": 301
+            },
+            {
+              "label": "right anterior choroidal artery",
+              "count": 51
+            },
+            {
+              "label": "left anterior choroidal artery",
+              "count": 51
+            }
+          ]
+        },
+        {
+          "subregion": "Small cerebral arteries",
+          "n_structures": 36,
+          "structures": [
+            {
+              "label": "right ophthalmic artery",
+              "count": 50
+            },
+            {
+              "label": "left ophthalmic artery",
+              "count": 50
+            },
+            {
+              "label": "left opthalmic artery",
+              "count": 1
+            },
+            {
+              "label": "right opthalmic artery",
+              "count": 1
+            },
+            {
+              "label": "right lenticolstriate arteries",
+              "count": 1
+            },
+            {
+              "label": "left lenticulostriate arteries",
+              "count": 1
+            },
+            {
+              "label": "right posteromedial central arteries",
+              "count": 1
+            },
+            {
+              "label": "left posteromedial central arteries",
+              "count": 1
+            },
+            {
+              "label": "right paramedian artery branch",
+              "count": 1
+            },
+            {
+              "label": "right medial frontobasal artery",
+              "count": 1
+            },
+            {
+              "label": "right lateral frontobasal artery",
+              "count": 1
+            },
+            {
+              "label": "left medial orbitofrontal artery",
+              "count": 1
+            },
+            {
+              "label": "left polar frontal artery",
+              "count": 1
+            },
+            {
+              "label": "right polar frontal artery",
+              "count": 1
+            },
+            {
+              "label": "left pericallosal artery",
+              "count": 1
+            },
+            {
+              "label": "left callosomarginal artery (a3/4)",
+              "count": 1
+            },
+            {
+              "label": "right callosomarginal artery (a3/4)",
+              "count": 1
+            },
+            {
+              "label": "right anterior internal frontal artery",
+              "count": 1
+            },
+            {
+              "label": "left anterior internal frontal artery",
+              "count": 1
+            },
+            {
+              "label": "right intermediate internal frontal artery",
+              "count": 1
+            },
+            {
+              "label": "left intermediate internal frontal artery",
+              "count": 1
+            },
+            {
+              "label": "right prefrontal artery",
+              "count": 1
+            },
+            {
+              "label": "right artery of precentral gyrus",
+              "count": 1
+            },
+            {
+              "label": "right artery of central sulcus",
+              "count": 1
+            },
+            {
+              "label": "right polar temporal artery",
+              "count": 1
+            },
+            {
+              "label": "right temporal branch",
+              "count": 1
+            },
+            {
+              "label": "right anterior temporal artery branch",
+              "count": 1
+            },
+            {
+              "label": "right middle temporal artery branch",
+              "count": 1
+            },
+            {
+              "label": "right posterior parietal artery",
+              "count": 1
+            },
+            {
+              "label": "right posterior temporal artery branch of the mca",
+              "count": 1
+            },
+            {
+              "label": "right parietal branches of the middle cerebral artery",
+              "count": 1
+            },
+            {
+              "label": "right posterior temporal branches of the pca",
+              "count": 1
+            },
+            {
+              "label": "right medial occipital artery",
+              "count": 1
+            },
+            {
+              "label": "right precuneal branches",
+              "count": 1
+            },
+            {
+              "label": "right calcarine branches",
+              "count": 1
+            },
+            {
+              "label": "right parietooccipital branches",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Cerebral veins and sinuses",
+          "n_structures": 6,
+          "structures": [
+            {
+              "label": "superior sagittal sinus",
+              "count": 26
+            },
+            {
+              "label": "vein of galen",
+              "count": 25
+            },
+            {
+              "label": "straight sinus",
+              "count": 25
+            },
+            {
+              "label": "internal cerebral veins",
+              "count": 25
+            },
+            {
+              "label": "right basal vein of rosenthal",
+              "count": 25
+            },
+            {
+              "label": "left basal vein of rosenthal",
+              "count": 25
+            }
+          ]
+        },
+        {
+          "subregion": "Meningeal vessels",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "right middle meningeal artery",
+              "count": 26
+            },
+            {
+              "label": "left middle meningeal artery",
+              "count": 26
+            }
+          ]
+        },
+        {
+          "subregion": "Brain pathology",
+          "n_structures": 17,
+          "structures": [
+            {
+              "label": "enhancing tumor",
+              "count": 4681
+            },
+            {
+              "label": "edema",
+              "count": 2840
+            },
+            {
+              "label": "necrosis/non-enhancing tumor core",
+              "count": 2183
+            },
+            {
+              "label": "non-enhancing tumor core",
+              "count": 1943
+            },
+            {
+              "label": "surrounding non-enhancing hyperintensity",
+              "count": 1943
+            },
+            {
+              "label": "resection cavity",
+              "count": 1943
+            },
+            {
+              "label": "brain lesion",
+              "count": 655
+            },
+            {
+              "label": "gross tumor volume",
+              "count": 500
+            },
+            {
+              "label": "stroke",
+              "count": 453
+            },
+            {
+              "label": "multiple sclerosis lesion",
+              "count": 366
+            },
+            {
+              "label": "necrotic tumor",
+              "count": 294
+            },
+            {
+              "label": "non-enhancing tumor",
+              "count": 261
+            },
+            {
+              "label": "cystic component",
+              "count": 261
+            },
+            {
+              "label": "brain tumor",
+              "count": 186
+            },
+            {
+              "label": "hie lesion",
+              "count": 85
+            },
+            {
+              "label": "cerebral microbleed",
+              "count": 72
+            },
+            {
+              "label": "infarction",
+              "count": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "Head and Neck",
+      "n_concepts": 177,
+      "n_masks_in_training": 131434,
+      "subregions": [
+        {
+          "subregion": "Eyes and orbits",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "left eye",
+              "count": 3505
+            },
+            {
+              "label": "right eye",
+              "count": 3505
+            },
+            {
+              "label": "left lens",
+              "count": 3505
+            },
+            {
+              "label": "right lens",
+              "count": 3505
+            }
+          ]
+        },
+        {
+          "subregion": "neck",
+          "n_structures": 8,
+          "structures": [
+            {
+              "label": "left eyeball",
+              "count": 533
+            },
+            {
+              "label": "right eyeball",
+              "count": 533
+            },
+            {
+              "label": "eyeball globe",
+              "count": 400
+            },
+            {
+              "label": "orbital fat",
+              "count": 400
+            },
+            {
+              "label": "left anterior eyeball",
+              "count": 84
+            },
+            {
+              "label": "right anterior eyeball",
+              "count": 84
+            },
+            {
+              "label": "left posterior eyeball",
+              "count": 84
+            },
+            {
+              "label": "right posterior eyeball",
+              "count": 84
+            }
+          ]
+        },
+        {
+          "subregion": "Extraocular muscles",
+          "n_structures": 5,
+          "structures": [
+            {
+              "label": "eye superior rectus muscle",
+              "count": 400
+            },
+            {
+              "label": "eye lateral rectus muscle",
+              "count": 400
+            },
+            {
+              "label": "eye medial rectus muscle",
+              "count": 400
+            },
+            {
+              "label": "eye inferior rectus muscle",
+              "count": 400
+            },
+            {
+              "label": "eye superior oblique muscle",
+              "count": 400
+            }
+          ]
+        },
+        {
+          "subregion": "Optic pathway",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "left optic nerve",
+              "count": 3636
+            },
+            {
+              "label": "right optic nerve",
+              "count": 3636
+            },
+            {
+              "label": "chiasma opticum",
+              "count": 3636
+            },
+            {
+              "label": "optic nerve",
+              "count": 400
+            }
+          ]
+        },
+        {
+          "subregion": "Lacrimal system",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "left lacrimal gland",
+              "count": 3419
+            },
+            {
+              "label": "right lacrimal gland",
+              "count": 3419
+            },
+            {
+              "label": "lacrimal gland",
+              "count": 400
+            }
+          ]
+        },
+        {
+          "subregion": "Facial structures",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "left cheek",
+              "count": 533
+            },
+            {
+              "label": "right cheek",
+              "count": 533
+            }
+          ]
+        },
+        {
+          "subregion": "Inner ear",
+          "n_structures": 7,
+          "structures": [
+            {
+              "label": "left cochlea",
+              "count": 3539
+            },
+            {
+              "label": "right cochlea",
+              "count": 3539
+            },
+            {
+              "label": "cochlea",
+              "count": 210
+            },
+            {
+              "label": "left vestibular semicircular canal",
+              "count": 120
+            },
+            {
+              "label": "right vestibular semicircular canal",
+              "count": 120
+            },
+            {
+              "label": "left inner ear",
+              "count": 50
+            },
+            {
+              "label": "right inner ear",
+              "count": 50
+            }
+          ]
+        },
+        {
+          "subregion": "Middle ear",
+          "n_structures": 6,
+          "structures": [
+            {
+              "label": "left middle ear",
+              "count": 170
+            },
+            {
+              "label": "right middle ear",
+              "count": 170
+            },
+            {
+              "label": "left tympanic cavity",
+              "count": 120
+            },
+            {
+              "label": "right tympanic cavity",
+              "count": 120
+            },
+            {
+              "label": "left eustachian tube bone",
+              "count": 120
+            },
+            {
+              "label": "right eustachian tube bone",
+              "count": 120
+            }
+          ]
+        },
+        {
+          "subregion": "Temporal bone",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "left internal auditory canal",
+              "count": 120
+            },
+            {
+              "label": "right internal auditory canal",
+              "count": 120
+            },
+            {
+              "label": "left mastoid process",
+              "count": 120
+            },
+            {
+              "label": "right mastoid process",
+              "count": 120
+            }
+          ]
+        },
+        {
+          "subregion": "Cranial bones",
+          "n_structures": 13,
+          "structures": [
+            {
+              "label": "mandible",
+              "count": 3466
+            },
+            {
+              "label": "skull",
+              "count": 3358
+            },
+            {
+              "label": "lower jawbone",
+              "count": 532
+            },
+            {
+              "label": "upper jawbone",
+              "count": 532
+            },
+            {
+              "label": "left inferior alveolar canal",
+              "count": 532
+            },
+            {
+              "label": "right inferior alveolar canal",
+              "count": 532
+            },
+            {
+              "label": "left mandibular incisive canal",
+              "count": 532
+            },
+            {
+              "label": "right mandibular incisive canal",
+              "count": 532
+            },
+            {
+              "label": "lingual canal",
+              "count": 532
+            },
+            {
+              "label": "left mandible",
+              "count": 170
+            },
+            {
+              "label": "right mandible",
+              "count": 170
+            },
+            {
+              "label": "left temporomandibular joint",
+              "count": 170
+            },
+            {
+              "label": "right temporomandibular joint",
+              "count": 170
+            }
+          ]
+        },
+        {
+          "subregion": "Paranasal sinuses",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "nasal cavity",
+              "count": 533
+            },
+            {
+              "label": "left maxillary sinus",
+              "count": 532
+            },
+            {
+              "label": "right maxillary sinus",
+              "count": 532
+            }
+          ]
+        },
+        {
+          "subregion": "Upper teeth",
+          "n_structures": 16,
+          "structures": [
+            {
+              "label": "upper right central incisor",
+              "count": 532
+            },
+            {
+              "label": "upper right lateral incisor",
+              "count": 532
+            },
+            {
+              "label": "upper right canine",
+              "count": 532
+            },
+            {
+              "label": "upper right first premolar",
+              "count": 532
+            },
+            {
+              "label": "upper right second premolar",
+              "count": 532
+            },
+            {
+              "label": "upper right first molar",
+              "count": 532
+            },
+            {
+              "label": "upper right second molar",
+              "count": 532
+            },
+            {
+              "label": "upper right third molar (wisdom tooth)",
+              "count": 532
+            },
+            {
+              "label": "upper left central incisor",
+              "count": 532
+            },
+            {
+              "label": "upper left lateral incisor",
+              "count": 532
+            },
+            {
+              "label": "upper left canine",
+              "count": 532
+            },
+            {
+              "label": "upper left first premolar",
+              "count": 532
+            },
+            {
+              "label": "upper left second premolar",
+              "count": 532
+            },
+            {
+              "label": "upper left first molar",
+              "count": 532
+            },
+            {
+              "label": "upper left second molar",
+              "count": 532
+            },
+            {
+              "label": "upper left third molar (wisdom tooth)",
+              "count": 532
+            }
+          ]
+        },
+        {
+          "subregion": "Lower teeth",
+          "n_structures": 16,
+          "structures": [
+            {
+              "label": "lower left central incisor",
+              "count": 532
+            },
+            {
+              "label": "lower left lateral incisor",
+              "count": 532
+            },
+            {
+              "label": "lower left canine",
+              "count": 532
+            },
+            {
+              "label": "lower left first premolar",
+              "count": 532
+            },
+            {
+              "label": "lower left second premolar",
+              "count": 532
+            },
+            {
+              "label": "lower left first molar",
+              "count": 532
+            },
+            {
+              "label": "lower left second molar",
+              "count": 532
+            },
+            {
+              "label": "lower left third molar (wisdom tooth)",
+              "count": 532
+            },
+            {
+              "label": "lower right central incisor",
+              "count": 532
+            },
+            {
+              "label": "lower right lateral incisor",
+              "count": 532
+            },
+            {
+              "label": "lower right canine",
+              "count": 532
+            },
+            {
+              "label": "lower right first premolar",
+              "count": 532
+            },
+            {
+              "label": "lower right second premolar",
+              "count": 532
+            },
+            {
+              "label": "lower right first molar",
+              "count": 532
+            },
+            {
+              "label": "lower right second molar",
+              "count": 532
+            },
+            {
+              "label": "lower right third molar (wisdom tooth)",
+              "count": 532
+            }
+          ]
+        },
+        {
+          "subregion": "Tooth pulp",
+          "n_structures": 32,
+          "structures": [
+            {
+              "label": "upper right central incisor pulp",
+              "count": 532
+            },
+            {
+              "label": "upper right lateral incisor pulp",
+              "count": 532
+            },
+            {
+              "label": "upper right canine pulp",
+              "count": 532
+            },
+            {
+              "label": "upper right first premolar pulp",
+              "count": 532
+            },
+            {
+              "label": "upper right second premolar pulp",
+              "count": 532
+            },
+            {
+              "label": "upper right first molar pulp",
+              "count": 532
+            },
+            {
+              "label": "upper right second molar pulp",
+              "count": 532
+            },
+            {
+              "label": "upper right third molar (wisdom tooth) pulp",
+              "count": 532
+            },
+            {
+              "label": "upper left central incisor pulp",
+              "count": 532
+            },
+            {
+              "label": "upper left lateral incisor pulp",
+              "count": 532
+            },
+            {
+              "label": "upper left canine pulp",
+              "count": 532
+            },
+            {
+              "label": "upper left first premolar pulp",
+              "count": 532
+            },
+            {
+              "label": "upper left second premolar pulp",
+              "count": 532
+            },
+            {
+              "label": "upper left first molar pulp",
+              "count": 532
+            },
+            {
+              "label": "upper left second molar pulp",
+              "count": 532
+            },
+            {
+              "label": "upper left third molar (wisdom tooth) pulp",
+              "count": 532
+            },
+            {
+              "label": "lower left central incisor pulp",
+              "count": 532
+            },
+            {
+              "label": "lower left lateral incisor pulp",
+              "count": 532
+            },
+            {
+              "label": "lower left canine pulp",
+              "count": 532
+            },
+            {
+              "label": "lower left first premolar pulp",
+              "count": 532
+            },
+            {
+              "label": "lower left second premolar pulp",
+              "count": 532
+            },
+            {
+              "label": "lower left first molar pulp",
+              "count": 532
+            },
+            {
+              "label": "lower left second molar pulp",
+              "count": 532
+            },
+            {
+              "label": "lower left third molar (wisdom tooth) pulp",
+              "count": 532
+            },
+            {
+              "label": "lower right central incisor pulp",
+              "count": 532
+            },
+            {
+              "label": "lower right lateral incisor pulp",
+              "count": 532
+            },
+            {
+              "label": "lower right canine pulp",
+              "count": 532
+            },
+            {
+              "label": "lower right first premolar pulp",
+              "count": 532
+            },
+            {
+              "label": "lower right second premolar pulp",
+              "count": 532
+            },
+            {
+              "label": "lower right first molar pulp",
+              "count": 532
+            },
+            {
+              "label": "lower right second molar pulp",
+              "count": 532
+            },
+            {
+              "label": "lower right third molar (wisdom tooth) pulp",
+              "count": 532
+            }
+          ]
+        },
+        {
+          "subregion": "Dental prosthetics",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "bridge",
+              "count": 532
+            },
+            {
+              "label": "crown",
+              "count": 532
+            },
+            {
+              "label": "implant",
+              "count": 532
+            }
+          ]
+        },
+        {
+          "subregion": "Oral soft tissues",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "lips",
+              "count": 3419
+            },
+            {
+              "label": "oral cavity",
+              "count": 204
+            },
+            {
+              "label": "buccal mucosa",
+              "count": 84
+            }
+          ]
+        },
+        {
+          "subregion": "Salivary glands",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "left parotid gland",
+              "count": 3636
+            },
+            {
+              "label": "right parotid gland",
+              "count": 3636
+            },
+            {
+              "label": "left submandibular gland",
+              "count": 3586
+            },
+            {
+              "label": "right submandibular gland",
+              "count": 3586
+            }
+          ]
+        },
+        {
+          "subregion": "Thyroid and pituitary",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "left thyroid",
+              "count": 2226
+            },
+            {
+              "label": "right thyroid",
+              "count": 2226
+            },
+            {
+              "label": "thyroid gland",
+              "count": 1446
+            },
+            {
+              "label": "pituitary gland",
+              "count": 254
+            }
+          ]
+        },
+        {
+          "subregion": "Pharynx",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "pharynx",
+              "count": 532
+            },
+            {
+              "label": "pharyngeal constrictor muscle",
+              "count": 120
+            },
+            {
+              "label": "nasopharynx cancer",
+              "count": 50
+            }
+          ]
+        },
+        {
+          "subregion": "Larynx",
+          "n_structures": 5,
+          "structures": [
+            {
+              "label": "larynx",
+              "count": 3455
+            },
+            {
+              "label": "larynx glottis",
+              "count": 204
+            },
+            {
+              "label": "larynx supraglottic",
+              "count": 204
+            },
+            {
+              "label": "arytenoid cartilage",
+              "count": 84
+            },
+            {
+              "label": "cricopharyngeal inlet",
+              "count": 84
+            }
+          ]
+        },
+        {
+          "subregion": "Carotid system",
+          "n_structures": 13,
+          "structures": [
+            {
+              "label": "left common carotid artery",
+              "count": 1931
+            },
+            {
+              "label": "right common carotid artery",
+              "count": 1761
+            },
+            {
+              "label": "left carotid artery",
+              "count": 98
+            },
+            {
+              "label": "right carotid artery",
+              "count": 98
+            },
+            {
+              "label": "right external carotid artery",
+              "count": 25
+            },
+            {
+              "label": "left external carotid artery",
+              "count": 25
+            },
+            {
+              "label": "right superficial temporal artery",
+              "count": 25
+            },
+            {
+              "label": "left superficial temporal artery",
+              "count": 25
+            },
+            {
+              "label": "right maxillary artery",
+              "count": 25
+            },
+            {
+              "label": "left maxillary artery",
+              "count": 25
+            },
+            {
+              "label": "common carotid artery",
+              "count": 1
+            },
+            {
+              "label": "internal carotid artery",
+              "count": 1
+            },
+            {
+              "label": "external carotid artery",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Jugular venous system",
+          "n_structures": 12,
+          "structures": [
+            {
+              "label": "right internal jugular vein",
+              "count": 533
+            },
+            {
+              "label": "left internal jugular vein",
+              "count": 533
+            },
+            {
+              "label": "internal jugular vein",
+              "count": 1
+            },
+            {
+              "label": "external jugular vein",
+              "count": 1
+            },
+            {
+              "label": "posterior auricular vein",
+              "count": 1
+            },
+            {
+              "label": "retromandibular vein (posterior branch)",
+              "count": 1
+            },
+            {
+              "label": "facial vein",
+              "count": 1
+            },
+            {
+              "label": "transverse cervical veins",
+              "count": 1
+            },
+            {
+              "label": "superficial temporal veins",
+              "count": 1
+            },
+            {
+              "label": "middle temporal vein",
+              "count": 1
+            },
+            {
+              "label": "deep superficial veins",
+              "count": 1
+            },
+            {
+              "label": "retromandibular vein (anterior branch)",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Subclavian system",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "brachiocephalic vein",
+              "count": 1
+            },
+            {
+              "label": "subclavian vein",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Other neck structures",
+          "n_structures": 1,
+          "structures": [
+            {
+              "label": "head neck lymph node",
+              "count": 245
+            }
+          ]
+        },
+        {
+          "subregion": "Head neck pathology",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "head neck primary tumor",
+              "count": 674
+            },
+            {
+              "label": "head neck metastatic lymph nodes",
+              "count": 674
+            },
+            {
+              "label": "head neck lesion",
+              "count": 245
+            },
+            {
+              "label": "vestibular schwannoma",
+              "count": 210
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "Chest",
+      "n_concepts": 74,
+      "n_masks_in_training": 181095,
+      "subregions": [
+        {
+          "subregion": "Lung",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "left lung",
+              "count": 4404
+            },
+            {
+              "label": "right lung",
+              "count": 4404
+            },
+            {
+              "label": "lung",
+              "count": 3427
+            }
+          ]
+        },
+        {
+          "subregion": "Lung lobes",
+          "n_structures": 5,
+          "structures": [
+            {
+              "label": "left lung lower lobe",
+              "count": 3454
+            },
+            {
+              "label": "right lung lower lobe",
+              "count": 3454
+            },
+            {
+              "label": "right lung middle lobe",
+              "count": 3454
+            },
+            {
+              "label": "left lung upper lobe",
+              "count": 3454
+            },
+            {
+              "label": "right lung upper lobe",
+              "count": 3454
+            }
+          ]
+        },
+        {
+          "subregion": "Airways",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "trachea",
+              "count": 2018
+            },
+            {
+              "label": "bronchi",
+              "count": 583
+            },
+            {
+              "label": "airways",
+              "count": 162
+            }
+          ]
+        },
+        {
+          "subregion": "Ribs left",
+          "n_structures": 13,
+          "structures": [
+            {
+              "label": "1st left rib",
+              "count": 4108
+            },
+            {
+              "label": "2nd left rib",
+              "count": 4108
+            },
+            {
+              "label": "3rd left rib",
+              "count": 4108
+            },
+            {
+              "label": "4th left rib",
+              "count": 4108
+            },
+            {
+              "label": "5th left rib",
+              "count": 4108
+            },
+            {
+              "label": "6th left rib",
+              "count": 4108
+            },
+            {
+              "label": "7th left rib",
+              "count": 4108
+            },
+            {
+              "label": "8th left rib",
+              "count": 4108
+            },
+            {
+              "label": "9th left rib",
+              "count": 4108
+            },
+            {
+              "label": "10th left rib",
+              "count": 4108
+            },
+            {
+              "label": "11th left rib",
+              "count": 4108
+            },
+            {
+              "label": "12th left rib",
+              "count": 4108
+            },
+            {
+              "label": "13th left rib",
+              "count": 1597
+            }
+          ]
+        },
+        {
+          "subregion": "Ribs right",
+          "n_structures": 14,
+          "structures": [
+            {
+              "label": "1st right rib",
+              "count": 4108
+            },
+            {
+              "label": "2nd right rib",
+              "count": 4108
+            },
+            {
+              "label": "3rd right rib",
+              "count": 4108
+            },
+            {
+              "label": "4th right rib",
+              "count": 4108
+            },
+            {
+              "label": "5th right rib",
+              "count": 4108
+            },
+            {
+              "label": "6th right rib",
+              "count": 4108
+            },
+            {
+              "label": "7th right rib",
+              "count": 4108
+            },
+            {
+              "label": "8th right rib",
+              "count": 4108
+            },
+            {
+              "label": "9th right rib",
+              "count": 4108
+            },
+            {
+              "label": "10th right rib",
+              "count": 4108
+            },
+            {
+              "label": "11th right rib",
+              "count": 4108
+            },
+            {
+              "label": "12th right rib",
+              "count": 4108
+            },
+            {
+              "label": "13th right rib",
+              "count": 1597
+            },
+            {
+              "label": "ribs",
+              "count": 654
+            }
+          ]
+        },
+        {
+          "subregion": "Sternum and clavicles",
+          "n_structures": 5,
+          "structures": [
+            {
+              "label": "left clavicula",
+              "count": 3974
+            },
+            {
+              "label": "right clavicula",
+              "count": 3974
+            },
+            {
+              "label": "sternum",
+              "count": 3454
+            },
+            {
+              "label": "rib cartilage",
+              "count": 1761
+            },
+            {
+              "label": "sternum manubrium",
+              "count": 533
+            }
+          ]
+        },
+        {
+          "subregion": "Scapulae",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "left scapula",
+              "count": 3974
+            },
+            {
+              "label": "right scapula",
+              "count": 3974
+            }
+          ]
+        },
+        {
+          "subregion": "Breast",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "left breast",
+              "count": 1086
+            },
+            {
+              "label": "right breast",
+              "count": 1086
+            }
+          ]
+        },
+        {
+          "subregion": "Breast pathology",
+          "n_structures": 1,
+          "structures": [
+            {
+              "label": "breast lesion",
+              "count": 1506
+            }
+          ]
+        },
+        {
+          "subregion": "Mediastinum",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "thymus",
+              "count": 886
+            },
+            {
+              "label": "mediastinal tissue",
+              "count": 533
+            },
+            {
+              "label": "mediastinal lymph node",
+              "count": 393
+            },
+            {
+              "label": "mediastinal lymph nodes",
+              "count": 192
+            }
+          ]
+        },
+        {
+          "subregion": "Esophagus",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "esophagus",
+              "count": 7549
+            },
+            {
+              "label": "cervical esophagus",
+              "count": 84
+            }
+          ]
+        },
+        {
+          "subregion": "Thoracic aorta",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "left subclavian artery",
+              "count": 1931
+            },
+            {
+              "label": "brachiocephalic artery",
+              "count": 1812
+            },
+            {
+              "label": "right subclavian artery",
+              "count": 1761
+            },
+            {
+              "label": "subclavian artery",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Thoracic veins",
+          "n_structures": 7,
+          "structures": [
+            {
+              "label": "left brachiocephalic vein",
+              "count": 1761
+            },
+            {
+              "label": "right brachiocephalic vein",
+              "count": 1761
+            },
+            {
+              "label": "brachiocephalic veins",
+              "count": 15
+            },
+            {
+              "label": "subclavian and carotid arteries",
+              "count": 15
+            },
+            {
+              "label": "azygos",
+              "count": 15
+            },
+            {
+              "label": "azygos vein",
+              "count": 2
+            },
+            {
+              "label": "vertebral artery",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Pleura",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "pleura lesion",
+              "count": 245
+            },
+            {
+              "label": "pleural effusion",
+              "count": 78
+            }
+          ]
+        },
+        {
+          "subregion": "Lung pathology",
+          "n_structures": 7,
+          "structures": [
+            {
+              "label": "lung lesion",
+              "count": 1075
+            },
+            {
+              "label": "lung nodule",
+              "count": 481
+            },
+            {
+              "label": "covid",
+              "count": 209
+            },
+            {
+              "label": "lung tumor",
+              "count": 113
+            },
+            {
+              "label": "non-small cell lung cancer",
+              "count": 78
+            },
+            {
+              "label": "fdg-avid non-small cell lung cancer",
+              "count": 69
+            },
+            {
+              "label": "fdg-avid lung adenocarcinoma",
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "Heart",
+      "n_concepts": 36,
+      "n_masks_in_training": 27950,
+      "subregions": [
+        {
+          "subregion": "Heart",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "heart",
+              "count": 2855
+            },
+            {
+              "label": "heart tissue",
+              "count": 533
+            }
+          ]
+        },
+        {
+          "subregion": "Atria",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "left atrium",
+              "count": 2516
+            },
+            {
+              "label": "right atrium",
+              "count": 2386
+            },
+            {
+              "label": "left atrial appendage",
+              "count": 1228
+            }
+          ]
+        },
+        {
+          "subregion": "Ventricles",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "right ventricle",
+              "count": 2800
+            },
+            {
+              "label": "left ventricular cavity",
+              "count": 2503
+            },
+            {
+              "label": "left ventricle",
+              "count": 703
+            },
+            {
+              "label": "right ventricular cavity",
+              "count": 279
+            }
+          ]
+        },
+        {
+          "subregion": "Atrial walls",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "left atrium wall",
+              "count": 154
+            },
+            {
+              "label": "left atrium endocardium",
+              "count": 154
+            },
+            {
+              "label": "atrium wall",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "subregion": "Ventricular walls",
+          "n_structures": 1,
+          "structures": [
+            {
+              "label": "left ventricle wall",
+              "count": 3234
+            }
+          ]
+        },
+        {
+          "subregion": "Myocardium",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "left ventricular myocardium",
+              "count": 849
+            },
+            {
+              "label": "myocardium",
+              "count": 700
+            },
+            {
+              "label": "excised myocardium",
+              "count": 27
+            }
+          ]
+        },
+        {
+          "subregion": "Valves",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "aortic valve",
+              "count": 27
+            },
+            {
+              "label": "mitral valve",
+              "count": 27
+            }
+          ]
+        },
+        {
+          "subregion": "Coronary arteries",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "coronary artery",
+              "count": 1000
+            },
+            {
+              "label": "left coronary artery",
+              "count": 30
+            },
+            {
+              "label": "right coronary artery",
+              "count": 30
+            }
+          ]
+        },
+        {
+          "subregion": "Pulmonary circulation",
+          "n_structures": 6,
+          "structures": [
+            {
+              "label": "pulmonary artery trunk",
+              "count": 1713
+            },
+            {
+              "label": "pulmonary vein",
+              "count": 1349
+            },
+            {
+              "label": "pulmonary artery",
+              "count": 593
+            },
+            {
+              "label": "pulmonary artery tree",
+              "count": 316
+            },
+            {
+              "label": "left atrium and pulmonary veins",
+              "count": 137
+            },
+            {
+              "label": "pulmonary arterial tree",
+              "count": 15
+            }
+          ]
+        },
+        {
+          "subregion": "Systemic cardiac vessels",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "superior vena cava",
+              "count": 1289
+            },
+            {
+              "label": "aorta with arch branches",
+              "count": 110
+            },
+            {
+              "label": "aorta with branches and coronary arteries",
+              "count": 27
+            }
+          ]
+        },
+        {
+          "subregion": "Cardiac pathology",
+          "n_structures": 6,
+          "structures": [
+            {
+              "label": "myocardial infarction",
+              "count": 100
+            },
+            {
+              "label": "no reflow",
+              "count": 100
+            },
+            {
+              "label": "left atrial scars",
+              "count": 60
+            },
+            {
+              "label": "calcification in left anterior descending",
+              "count": 32
+            },
+            {
+              "label": "calcification in left circumflex",
+              "count": 32
+            },
+            {
+              "label": "calcification in right coronary artery",
+              "count": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "Abdomen",
+      "n_concepts": 118,
+      "n_masks_in_training": 106661,
+      "subregions": [
+        {
+          "subregion": "Liver parenchyma",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "liver",
+              "count": 8669
+            },
+            {
+              "label": "liver without tumor or vessels",
+              "count": 20
+            }
+          ]
+        },
+        {
+          "subregion": "Liver segments",
+          "n_structures": 10,
+          "structures": [
+            {
+              "label": "liver segment 1",
+              "count": 243
+            },
+            {
+              "label": "liver segment 2",
+              "count": 243
+            },
+            {
+              "label": "liver segment 3",
+              "count": 243
+            },
+            {
+              "label": "liver segment 5",
+              "count": 243
+            },
+            {
+              "label": "liver segment 6",
+              "count": 243
+            },
+            {
+              "label": "liver segment 7",
+              "count": 243
+            },
+            {
+              "label": "liver segment 8",
+              "count": 243
+            },
+            {
+              "label": "liver segment 4",
+              "count": 193
+            },
+            {
+              "label": "liver segment 4a",
+              "count": 50
+            },
+            {
+              "label": "liver segment 4b",
+              "count": 50
+            }
+          ]
+        },
+        {
+          "subregion": "Liver pathology",
+          "n_structures": 7,
+          "structures": [
+            {
+              "label": "liver lesion",
+              "count": 4469
+            },
+            {
+              "label": "hepatic tumor",
+              "count": 303
+            },
+            {
+              "label": "hepatocellular carcinoma",
+              "count": 179
+            },
+            {
+              "label": "colorectal liver metastases",
+              "count": 171
+            },
+            {
+              "label": "liver cancer",
+              "count": 131
+            },
+            {
+              "label": "liver tumor",
+              "count": 114
+            },
+            {
+              "label": "liver cyst",
+              "count": 20
+            }
+          ]
+        },
+        {
+          "subregion": "Pancreas",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "pancreas",
+              "count": 7934
+            },
+            {
+              "label": "pancreas parenchyma",
+              "count": 482
+            },
+            {
+              "label": "pancreatic duct",
+              "count": 482
+            }
+          ]
+        },
+        {
+          "subregion": "Pancreas pathology",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "pancreatic ductal adenocarcinoma lesion",
+              "count": 482
+            },
+            {
+              "label": "pancreas tumor",
+              "count": 423
+            }
+          ]
+        },
+        {
+          "subregion": "Pancreas vessels",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "pancreatic veins",
+              "count": 482
+            },
+            {
+              "label": "pancreatic arteries",
+              "count": 482
+            }
+          ]
+        },
+        {
+          "subregion": "Spleen",
+          "n_structures": 1,
+          "structures": [
+            {
+              "label": "spleen",
+              "count": 6823
+            }
+          ]
+        },
+        {
+          "subregion": "Biliary system",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "gallbladder",
+              "count": 5606
+            },
+            {
+              "label": "common bile duct",
+              "count": 482
+            },
+            {
+              "label": "biliary system",
+              "count": 20
+            }
+          ]
+        },
+        {
+          "subregion": "Stomach and duodenum",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "stomach",
+              "count": 5840
+            },
+            {
+              "label": "duodenum",
+              "count": 4073
+            }
+          ]
+        },
+        {
+          "subregion": "Small intestine",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "jejunum and ileum",
+              "count": 3600
+            },
+            {
+              "label": "small bowel",
+              "count": 50
+            }
+          ]
+        },
+        {
+          "subregion": "Large intestine",
+          "n_structures": 1,
+          "structures": [
+            {
+              "label": "colon",
+              "count": 3506
+            }
+          ]
+        },
+        {
+          "subregion": "Colon pathology",
+          "n_structures": 1,
+          "structures": [
+            {
+              "label": "colon cancer primaries",
+              "count": 126
+            }
+          ]
+        },
+        {
+          "subregion": "Kidneys",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "left kidney",
+              "count": 5666
+            },
+            {
+              "label": "right kidney",
+              "count": 5603
+            },
+            {
+              "label": "kidney",
+              "count": 3972
+            }
+          ]
+        },
+        {
+          "subregion": "Kidney pathology",
+          "n_structures": 5,
+          "structures": [
+            {
+              "label": "left kidney cyst",
+              "count": 1228
+            },
+            {
+              "label": "right kidney cyst",
+              "count": 1228
+            },
+            {
+              "label": "kidney tumor",
+              "count": 559
+            },
+            {
+              "label": "kidney cyst",
+              "count": 489
+            },
+            {
+              "label": "kidney masses",
+              "count": 489
+            }
+          ]
+        },
+        {
+          "subregion": "Adrenal glands",
+          "n_structures": 5,
+          "structures": [
+            {
+              "label": "left adrenal gland",
+              "count": 5423
+            },
+            {
+              "label": "right adrenal gland",
+              "count": 5423
+            },
+            {
+              "label": "adrenal glands",
+              "count": 140
+            },
+            {
+              "label": "left adrenal tumor",
+              "count": 20
+            },
+            {
+              "label": "right adrenal tumor",
+              "count": 20
+            }
+          ]
+        },
+        {
+          "subregion": "Aorta abdominal",
+          "n_structures": 13,
+          "structures": [
+            {
+              "label": "aorta",
+              "count": 5057
+            },
+            {
+              "label": "descending aorta",
+              "count": 135
+            },
+            {
+              "label": "aortic arch",
+              "count": 135
+            },
+            {
+              "label": "abdominal aorta",
+              "count": 120
+            },
+            {
+              "label": "abdominal aorta segment 1",
+              "count": 120
+            },
+            {
+              "label": "ascending aorta (segment)",
+              "count": 120
+            },
+            {
+              "label": "aortic arch false lumen",
+              "count": 120
+            },
+            {
+              "label": "abdominal aorta false lumen",
+              "count": 120
+            },
+            {
+              "label": "abdominal aorta segment 1 false lumen",
+              "count": 120
+            },
+            {
+              "label": "ascending aorta false lumen",
+              "count": 120
+            },
+            {
+              "label": "aortic intimal tear",
+              "count": 120
+            },
+            {
+              "label": "aorta vessel tree",
+              "count": 56
+            },
+            {
+              "label": "thoracic aorta",
+              "count": 30
+            }
+          ]
+        },
+        {
+          "subregion": "Celiac axis",
+          "n_structures": 10,
+          "structures": [
+            {
+              "label": "celiac trunk",
+              "count": 533
+            },
+            {
+              "label": "splenic artery",
+              "count": 121
+            },
+            {
+              "label": "celiac trunk / artery of the gut",
+              "count": 120
+            },
+            {
+              "label": "celiac artery",
+              "count": 50
+            },
+            {
+              "label": "coeliac trunk",
+              "count": 1
+            },
+            {
+              "label": "splenic vein",
+              "count": 1
+            },
+            {
+              "label": "left gastric artery",
+              "count": 1
+            },
+            {
+              "label": "right gastric artery",
+              "count": 1
+            },
+            {
+              "label": "short gastric veins",
+              "count": 1
+            },
+            {
+              "label": "right gastroepiploic vein",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Hepatic vessels",
+          "n_structures": 11,
+          "structures": [
+            {
+              "label": "hepatic vessels",
+              "count": 494
+            },
+            {
+              "label": "hepatic artery",
+              "count": 120
+            },
+            {
+              "label": "common hepatic artery",
+              "count": 1
+            },
+            {
+              "label": "gastroduodenal artery",
+              "count": 1
+            },
+            {
+              "label": "hepatic artery proper",
+              "count": 1
+            },
+            {
+              "label": "right hepatic artery",
+              "count": 1
+            },
+            {
+              "label": "left hepatic artery",
+              "count": 1
+            },
+            {
+              "label": "separate segment 5/6 vein (variant)",
+              "count": 1
+            },
+            {
+              "label": "right hepatic vein (segment 7 only here, variant)",
+              "count": 1
+            },
+            {
+              "label": "middle hepatic vein",
+              "count": 1
+            },
+            {
+              "label": "left hepatic vein",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Portal venous system",
+          "n_structures": 13,
+          "structures": [
+            {
+              "label": "portal vein and splenic vein",
+              "count": 2947
+            },
+            {
+              "label": "portal splenic vein",
+              "count": 1597
+            },
+            {
+              "label": "portal veins",
+              "count": 191
+            },
+            {
+              "label": "portal vein",
+              "count": 21
+            },
+            {
+              "label": "venous system",
+              "count": 20
+            },
+            {
+              "label": "right portal vein",
+              "count": 1
+            },
+            {
+              "label": "left portal vein",
+              "count": 1
+            },
+            {
+              "label": "jejunal branches of the superior mesenteric vein",
+              "count": 1
+            },
+            {
+              "label": "ileal branches of the superior mesenteric vein",
+              "count": 1
+            },
+            {
+              "label": "superior posterior pancreaticoduodenal vein",
+              "count": 1
+            },
+            {
+              "label": "right colic vein",
+              "count": 1
+            },
+            {
+              "label": "middle colic vein",
+              "count": 1
+            },
+            {
+              "label": "pancreaticoduodenal veins (plexus)",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Mesenteric vessels",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "superior mesenteric artery",
+              "count": 171
+            },
+            {
+              "label": "inferior mesenteric artery",
+              "count": 2
+            },
+            {
+              "label": "inferior mesenteric vein",
+              "count": 2
+            },
+            {
+              "label": "superior mesenteric vein",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Renal vessels",
+          "n_structures": 6,
+          "structures": [
+            {
+              "label": "left renal artery",
+              "count": 171
+            },
+            {
+              "label": "right renal artery",
+              "count": 171
+            },
+            {
+              "label": "renal artery",
+              "count": 70
+            },
+            {
+              "label": "renal vein",
+              "count": 70
+            },
+            {
+              "label": "left renal vein",
+              "count": 1
+            },
+            {
+              "label": "right renal vein",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Inferior vena cava",
+          "n_structures": 1,
+          "structures": [
+            {
+              "label": "inferior vena cava",
+              "count": 5016
+            }
+          ]
+        },
+        {
+          "subregion": "Gonadal vessels",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "left gonadal vein",
+              "count": 2
+            },
+            {
+              "label": "right gonadal vein",
+              "count": 1
+            },
+            {
+              "label": "a double/fenestrated right gonadal",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Other abdominal vessels",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "left ascending lumbar vein",
+              "count": 1
+            },
+            {
+              "label": "hemiazygos vein",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Abdominal wall",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "abdominal tissue",
+              "count": 533
+            },
+            {
+              "label": "fat",
+              "count": 533
+            }
+          ]
+        },
+        {
+          "subregion": "Other abdominal",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "stones",
+              "count": 20
+            },
+            {
+              "label": "artery",
+              "count": 20
+            },
+            {
+              "label": "metal",
+              "count": 20
+            },
+            {
+              "label": "metastasectomy site",
+              "count": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "Pelvis",
+      "n_concepts": 93,
+      "n_masks_in_training": 52323,
+      "subregions": [
+        {
+          "subregion": "Bladder",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "urinary bladder",
+              "count": 5098
+            },
+            {
+              "label": "bladder",
+              "count": 126
+            }
+          ]
+        },
+        {
+          "subregion": "Prostate",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "prostate",
+              "count": 3003
+            },
+            {
+              "label": "prostate peripheral zone",
+              "count": 269
+            },
+            {
+              "label": "prostate central gland",
+              "count": 237
+            },
+            {
+              "label": "prostate transitional zone",
+              "count": 32
+            }
+          ]
+        },
+        {
+          "subregion": "Female reproductive",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "cervix",
+              "count": 949
+            },
+            {
+              "label": "uterus",
+              "count": 583
+            },
+            {
+              "label": "prostate and uterus",
+              "count": 360
+            }
+          ]
+        },
+        {
+          "subregion": "Gonads",
+          "n_structures": 1,
+          "structures": [
+            {
+              "label": "gonads",
+              "count": 886
+            }
+          ]
+        },
+        {
+          "subregion": "Rectum",
+          "n_structures": 1,
+          "structures": [
+            {
+              "label": "rectum",
+              "count": 1281
+            }
+          ]
+        },
+        {
+          "subregion": "Pelvic bones",
+          "n_structures": 5,
+          "structures": [
+            {
+              "label": "sacrum",
+              "count": 5720
+            },
+            {
+              "label": "left hip bone",
+              "count": 5720
+            },
+            {
+              "label": "right hip bone",
+              "count": 5720
+            },
+            {
+              "label": "left femoral head",
+              "count": 604
+            },
+            {
+              "label": "right femoral head",
+              "count": 604
+            }
+          ]
+        },
+        {
+          "subregion": "Iliac vessels",
+          "n_structures": 26,
+          "structures": [
+            {
+              "label": "left iliac artery",
+              "count": 4514
+            },
+            {
+              "label": "right iliac artery",
+              "count": 4514
+            },
+            {
+              "label": "left iliac vena",
+              "count": 4514
+            },
+            {
+              "label": "right iliac vena",
+              "count": 4514
+            },
+            {
+              "label": "right common iliac artery",
+              "count": 172
+            },
+            {
+              "label": "left common iliac artery",
+              "count": 172
+            },
+            {
+              "label": "right internal iliac artery",
+              "count": 51
+            },
+            {
+              "label": "left internal iliac artery",
+              "count": 51
+            },
+            {
+              "label": "right external iliac artery",
+              "count": 51
+            },
+            {
+              "label": "left external iliac artery",
+              "count": 51
+            },
+            {
+              "label": "right common iliac vein",
+              "count": 2
+            },
+            {
+              "label": "left common iliac vein",
+              "count": 1
+            },
+            {
+              "label": "right external iliac vein",
+              "count": 1
+            },
+            {
+              "label": "left external iliac vein",
+              "count": 1
+            },
+            {
+              "label": "right internal iliac vein",
+              "count": 1
+            },
+            {
+              "label": "left internal iliac vein",
+              "count": 1
+            },
+            {
+              "label": "right inferior epigastric artery",
+              "count": 1
+            },
+            {
+              "label": "left inferior epigastric artery",
+              "count": 1
+            },
+            {
+              "label": "right epigastric vein",
+              "count": 1
+            },
+            {
+              "label": "left epigastric vein",
+              "count": 1
+            },
+            {
+              "label": "right superficial epigastric vein(s)",
+              "count": 1
+            },
+            {
+              "label": "left superficial epigastric vein(s)",
+              "count": 1
+            },
+            {
+              "label": "middle sacral artery",
+              "count": 1
+            },
+            {
+              "label": "middle sacral vein",
+              "count": 1
+            },
+            {
+              "label": "right deep circumflex iliac artery",
+              "count": 1
+            },
+            {
+              "label": "left deep circumflex iliac artery",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Gluteal vessels",
+          "n_structures": 7,
+          "structures": [
+            {
+              "label": "right superior gluteal vein",
+              "count": 1
+            },
+            {
+              "label": "left superior gluteal vein",
+              "count": 1
+            },
+            {
+              "label": "right inferior gluteal vein",
+              "count": 1
+            },
+            {
+              "label": "left inferior gluteal vein",
+              "count": 1
+            },
+            {
+              "label": "right inferior gluteal artery",
+              "count": 1
+            },
+            {
+              "label": "left inferior gluteal artery",
+              "count": 1
+            },
+            {
+              "label": "left superior gluteal artery",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Femoral vessels",
+          "n_structures": 17,
+          "structures": [
+            {
+              "label": "right femoral artery",
+              "count": 121
+            },
+            {
+              "label": "left femoral artery",
+              "count": 121
+            },
+            {
+              "label": "right common femoral artery",
+              "count": 1
+            },
+            {
+              "label": "left common femoral artery",
+              "count": 1
+            },
+            {
+              "label": "right common femoral vein",
+              "count": 1
+            },
+            {
+              "label": "left common femoral vein",
+              "count": 1
+            },
+            {
+              "label": "right femoral vein",
+              "count": 1
+            },
+            {
+              "label": "left femoral vein",
+              "count": 1
+            },
+            {
+              "label": "right deep femoral vein",
+              "count": 1
+            },
+            {
+              "label": "right deep femoral artery",
+              "count": 1
+            },
+            {
+              "label": "left deep femoral artery",
+              "count": 1
+            },
+            {
+              "label": "right great saphenous vein",
+              "count": 1
+            },
+            {
+              "label": "left great saphenous vein",
+              "count": 1
+            },
+            {
+              "label": "left lateral circumflex vein",
+              "count": 1
+            },
+            {
+              "label": "left lateral circumflex artery",
+              "count": 1
+            },
+            {
+              "label": "right lateral circumflex artery",
+              "count": 1
+            },
+            {
+              "label": "descending branch of the right lateral circumflex artery",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Pelvic visceral vessels",
+          "n_structures": 12,
+          "structures": [
+            {
+              "label": "right inferior vesical veins",
+              "count": 1
+            },
+            {
+              "label": "left inferior vesical veins",
+              "count": 1
+            },
+            {
+              "label": "right obturator veins",
+              "count": 1
+            },
+            {
+              "label": "left obturator veins",
+              "count": 1
+            },
+            {
+              "label": "right internal pudendal artery and vein",
+              "count": 1
+            },
+            {
+              "label": "left internal pudendal artery and vein",
+              "count": 1
+            },
+            {
+              "label": "right obturator artery",
+              "count": 1
+            },
+            {
+              "label": "left obturator artery",
+              "count": 1
+            },
+            {
+              "label": "right pubic veins",
+              "count": 1
+            },
+            {
+              "label": "left ureter",
+              "count": 1
+            },
+            {
+              "label": "right ureter",
+              "count": 1
+            },
+            {
+              "label": "vesical plexus vein branch (only left side shown)",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Rectal vessels",
+          "n_structures": 10,
+          "structures": [
+            {
+              "label": "superior rectal artery",
+              "count": 1
+            },
+            {
+              "label": "left colic artery",
+              "count": 1
+            },
+            {
+              "label": "superior sigmoid artery (part of the sigmoid branches)",
+              "count": 1
+            },
+            {
+              "label": "superior rectal vein (with branches)",
+              "count": 1
+            },
+            {
+              "label": "sigmoid veins",
+              "count": 1
+            },
+            {
+              "label": "left colic vein",
+              "count": 1
+            },
+            {
+              "label": "left sacral veins",
+              "count": 1
+            },
+            {
+              "label": "inferior rectal veins",
+              "count": 1
+            },
+            {
+              "label": "right inferior rectal veins",
+              "count": 1
+            },
+            {
+              "label": "left inferior rectal vein",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Pelvic pathology",
+          "n_structures": 5,
+          "structures": [
+            {
+              "label": "fdg-avid tumor",
+              "count": 1159
+            },
+            {
+              "label": "psma-avid tumor",
+              "count": 597
+            },
+            {
+              "label": "prostate tumor",
+              "count": 188
+            },
+            {
+              "label": "clinically insignificant prostate lesion",
+              "count": 140
+            },
+            {
+              "label": "clinically significant prostate lesion",
+              "count": 140
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "Spine",
+      "n_concepts": 41,
+      "n_masks_in_training": 135132,
+      "subregions": [
+        {
+          "subregion": "Cervical vertebrae",
+          "n_structures": 7,
+          "structures": [
+            {
+              "label": "c1 vertebra",
+              "count": 4504
+            },
+            {
+              "label": "c2 vertebra",
+              "count": 4504
+            },
+            {
+              "label": "c3 vertebra",
+              "count": 4504
+            },
+            {
+              "label": "c4 vertebra",
+              "count": 4504
+            },
+            {
+              "label": "c5 vertebra",
+              "count": 4504
+            },
+            {
+              "label": "c6 vertebra",
+              "count": 4504
+            },
+            {
+              "label": "c7 vertebra",
+              "count": 4504
+            }
+          ]
+        },
+        {
+          "subregion": "Thoracic vertebrae",
+          "n_structures": 13,
+          "structures": [
+            {
+              "label": "t9 vertebra",
+              "count": 5546
+            },
+            {
+              "label": "t10 vertebra",
+              "count": 5546
+            },
+            {
+              "label": "t11 vertebra",
+              "count": 5546
+            },
+            {
+              "label": "t12 vertebra",
+              "count": 5546
+            },
+            {
+              "label": "t7 vertebra",
+              "count": 5099
+            },
+            {
+              "label": "t8 vertebra",
+              "count": 5099
+            },
+            {
+              "label": "t1 vertebra",
+              "count": 4559
+            },
+            {
+              "label": "t2 vertebra",
+              "count": 4559
+            },
+            {
+              "label": "t3 vertebra",
+              "count": 4559
+            },
+            {
+              "label": "t4 vertebra",
+              "count": 4559
+            },
+            {
+              "label": "t5 vertebra",
+              "count": 4559
+            },
+            {
+              "label": "t6 vertebra",
+              "count": 4559
+            },
+            {
+              "label": "t13 vertebra",
+              "count": 80
+            }
+          ]
+        },
+        {
+          "subregion": "Lumbar vertebrae",
+          "n_structures": 6,
+          "structures": [
+            {
+              "label": "l1 vertebra",
+              "count": 5546
+            },
+            {
+              "label": "l2 vertebra",
+              "count": 5546
+            },
+            {
+              "label": "l3 vertebra",
+              "count": 5546
+            },
+            {
+              "label": "l4 vertebra",
+              "count": 5546
+            },
+            {
+              "label": "l5 vertebra",
+              "count": 5546
+            },
+            {
+              "label": "l6 vertebra",
+              "count": 2743
+            }
+          ]
+        },
+        {
+          "subregion": "Sacral",
+          "n_structures": 1,
+          "structures": [
+            {
+              "label": "s1 vertebra",
+              "count": 1228
+            }
+          ]
+        },
+        {
+          "subregion": "Spinal cord and canal",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "spinal cord",
+              "count": 5433
+            },
+            {
+              "label": "spinal canal",
+              "count": 1383
+            }
+          ]
+        },
+        {
+          "subregion": "Intervertebral discs",
+          "n_structures": 11,
+          "structures": [
+            {
+              "label": "intervertebral discs",
+              "count": 616
+            },
+            {
+              "label": "l5 s1 disc",
+              "count": 447
+            },
+            {
+              "label": "l4 l5 disc",
+              "count": 447
+            },
+            {
+              "label": "l3 l4 disc",
+              "count": 447
+            },
+            {
+              "label": "l2 l3 disc",
+              "count": 447
+            },
+            {
+              "label": "l1 l2 disc",
+              "count": 447
+            },
+            {
+              "label": "t12 l1 disc",
+              "count": 447
+            },
+            {
+              "label": "t11 t12 disc",
+              "count": 447
+            },
+            {
+              "label": "t10 t11 disc",
+              "count": 447
+            },
+            {
+              "label": "t9 t10 disc",
+              "count": 447
+            },
+            {
+              "label": "intervertebra disc",
+              "count": 16
+            }
+          ]
+        },
+        {
+          "subregion": "Other spine",
+          "n_structures": 1,
+          "structures": [
+            {
+              "label": "vertebrae",
+              "count": 616
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "Extremities",
+      "n_concepts": 80,
+      "n_masks_in_training": 55330,
+      "subregions": [
+        {
+          "subregion": "Upper arm",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "left humerus",
+              "count": 3974
+            },
+            {
+              "label": "right humerus",
+              "count": 3974
+            }
+          ]
+        },
+        {
+          "subregion": "Forearm",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "left radius",
+              "count": 1597
+            },
+            {
+              "label": "right radius",
+              "count": 1597
+            },
+            {
+              "label": "left ulna",
+              "count": 1597
+            },
+            {
+              "label": "right ulna",
+              "count": 1597
+            }
+          ]
+        },
+        {
+          "subregion": "Hand",
+          "n_structures": 6,
+          "structures": [
+            {
+              "label": "carpal left",
+              "count": 1597
+            },
+            {
+              "label": "carpal right",
+              "count": 1597
+            },
+            {
+              "label": "left metacarpal",
+              "count": 1597
+            },
+            {
+              "label": "right metacarpal",
+              "count": 1597
+            },
+            {
+              "label": "left fingers",
+              "count": 1597
+            },
+            {
+              "label": "right fingers",
+              "count": 1597
+            }
+          ]
+        },
+        {
+          "subregion": "Femur",
+          "n_structures": 5,
+          "structures": [
+            {
+              "label": "left femur",
+              "count": 3974
+            },
+            {
+              "label": "right femur",
+              "count": 3974
+            },
+            {
+              "label": "femur",
+              "count": 100
+            },
+            {
+              "label": "left femur bone",
+              "count": 78
+            },
+            {
+              "label": "right femur bone",
+              "count": 78
+            }
+          ]
+        },
+        {
+          "subregion": "Patella",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "left patella",
+              "count": 1597
+            },
+            {
+              "label": "right patella",
+              "count": 1597
+            },
+            {
+              "label": "left patella bone",
+              "count": 78
+            },
+            {
+              "label": "right patella bone",
+              "count": 78
+            }
+          ]
+        },
+        {
+          "subregion": "Leg bones",
+          "n_structures": 9,
+          "structures": [
+            {
+              "label": "left tibia",
+              "count": 1597
+            },
+            {
+              "label": "right tibia",
+              "count": 1597
+            },
+            {
+              "label": "left fibula",
+              "count": 1597
+            },
+            {
+              "label": "right fibula",
+              "count": 1597
+            },
+            {
+              "label": "tibia",
+              "count": 100
+            },
+            {
+              "label": "left tibia bone",
+              "count": 78
+            },
+            {
+              "label": "right tibia bone",
+              "count": 78
+            },
+            {
+              "label": "left fibula bone",
+              "count": 78
+            },
+            {
+              "label": "right fibula bone",
+              "count": 78
+            }
+          ]
+        },
+        {
+          "subregion": "Ankle bones",
+          "n_structures": 6,
+          "structures": [
+            {
+              "label": "left tarsal",
+              "count": 1597
+            },
+            {
+              "label": "right tarsal",
+              "count": 1597
+            },
+            {
+              "label": "left calcaneous bone",
+              "count": 78
+            },
+            {
+              "label": "right calcaneous bone",
+              "count": 78
+            },
+            {
+              "label": "left talus bone",
+              "count": 78
+            },
+            {
+              "label": "right talus bone",
+              "count": 78
+            }
+          ]
+        },
+        {
+          "subregion": "Foot bones",
+          "n_structures": 16,
+          "structures": [
+            {
+              "label": "left metatarsal",
+              "count": 1597
+            },
+            {
+              "label": "right metatarsal",
+              "count": 1597
+            },
+            {
+              "label": "left toes",
+              "count": 1597
+            },
+            {
+              "label": "right toes",
+              "count": 1597
+            },
+            {
+              "label": "left cuboid bone",
+              "count": 78
+            },
+            {
+              "label": "right cuboid bone",
+              "count": 78
+            },
+            {
+              "label": "left intermediate cuneiform bone",
+              "count": 78
+            },
+            {
+              "label": "right intermediate cuneiform bone",
+              "count": 78
+            },
+            {
+              "label": "left lateral cuneiform bone",
+              "count": 78
+            },
+            {
+              "label": "right lateral cuneiform bone",
+              "count": 78
+            },
+            {
+              "label": "left medial cuneiform bone",
+              "count": 78
+            },
+            {
+              "label": "right medial cuneiform bone",
+              "count": 78
+            },
+            {
+              "label": "left navicular bone",
+              "count": 78
+            },
+            {
+              "label": "right navicular bone",
+              "count": 78
+            },
+            {
+              "label": "left phalanges bone",
+              "count": 78
+            },
+            {
+              "label": "right phalanges bone",
+              "count": 78
+            }
+          ]
+        },
+        {
+          "subregion": "Pelvic bones",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "left pelvis bone",
+              "count": 78
+            },
+            {
+              "label": "right pelvis bone",
+              "count": 78
+            }
+          ]
+        },
+        {
+          "subregion": "Femoral cartilage",
+          "n_structures": 5,
+          "structures": [
+            {
+              "label": "femoral articular cartilage",
+              "count": 100
+            },
+            {
+              "label": "left femur distal cartilage",
+              "count": 78
+            },
+            {
+              "label": "right femur distal cartilage",
+              "count": 78
+            },
+            {
+              "label": "left femur head cartilage",
+              "count": 78
+            },
+            {
+              "label": "right femur head cartilage",
+              "count": 78
+            }
+          ]
+        },
+        {
+          "subregion": "Patellar cartilage",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "left patella cartilage",
+              "count": 78
+            },
+            {
+              "label": "right patella cartilage",
+              "count": 78
+            }
+          ]
+        },
+        {
+          "subregion": "Tibial cartilage",
+          "n_structures": 7,
+          "structures": [
+            {
+              "label": "tibial articular cartilage",
+              "count": 100
+            },
+            {
+              "label": "left tibia distal cartilage",
+              "count": 78
+            },
+            {
+              "label": "right tibia distal cartilage",
+              "count": 78
+            },
+            {
+              "label": "left tibia lateral cartilage",
+              "count": 78
+            },
+            {
+              "label": "right tibia lateral cartilage",
+              "count": 78
+            },
+            {
+              "label": "left tibia medial cartilage",
+              "count": 78
+            },
+            {
+              "label": "right tibia medial cartilage",
+              "count": 78
+            }
+          ]
+        },
+        {
+          "subregion": "Other cartilage",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "left pelvis acetabulum cartilage",
+              "count": 78
+            },
+            {
+              "label": "right pelvis acetabulum cartilage",
+              "count": 78
+            },
+            {
+              "label": "left talus cartilage",
+              "count": 78
+            },
+            {
+              "label": "right talus cartilage",
+              "count": 78
+            }
+          ]
+        },
+        {
+          "subregion": "Knee ligaments",
+          "n_structures": 8,
+          "structures": [
+            {
+              "label": "left acl ligament",
+              "count": 78
+            },
+            {
+              "label": "right acl ligament",
+              "count": 78
+            },
+            {
+              "label": "left lcl ligament",
+              "count": 78
+            },
+            {
+              "label": "right lcl ligament",
+              "count": 78
+            },
+            {
+              "label": "left mcl ligament",
+              "count": 78
+            },
+            {
+              "label": "right mcl ligament",
+              "count": 78
+            },
+            {
+              "label": "left pcl ligament",
+              "count": 78
+            },
+            {
+              "label": "right pcl ligament",
+              "count": 78
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "Musculoskeletal",
+      "n_concepts": 150,
+      "n_masks_in_training": 54504,
+      "subregions": [
+        {
+          "subregion": "Paraspinal muscles",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "left autochthon",
+              "count": 4514
+            },
+            {
+              "label": "right autochthon",
+              "count": 4514
+            },
+            {
+              "label": "left longissimus thoracis",
+              "count": 97
+            }
+          ]
+        },
+        {
+          "subregion": "skeletal",
+          "n_structures": 5,
+          "structures": [
+            {
+              "label": "right longissimus thoracis",
+              "count": 97
+            },
+            {
+              "label": "right spinalis thoracis",
+              "count": 1
+            },
+            {
+              "label": "left spinalis thoracis",
+              "count": 1
+            },
+            {
+              "label": "right ilicostalis lumborum",
+              "count": 1
+            },
+            {
+              "label": "left iliocostalis lumborum",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Abdominal muscles",
+          "n_structures": 10,
+          "structures": [
+            {
+              "label": "right quadratus lumborum",
+              "count": 1
+            },
+            {
+              "label": "left quadratus lumborum",
+              "count": 1
+            },
+            {
+              "label": "right rectus abdominis",
+              "count": 1
+            },
+            {
+              "label": "left rectus abdominis",
+              "count": 1
+            },
+            {
+              "label": "right transversus abdominis",
+              "count": 1
+            },
+            {
+              "label": "left transversus abdominis",
+              "count": 1
+            },
+            {
+              "label": "right external oblique",
+              "count": 1
+            },
+            {
+              "label": "left external oblique",
+              "count": 1
+            },
+            {
+              "label": "right internal oblique",
+              "count": 1
+            },
+            {
+              "label": "left internal oblique",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Gluteal muscles",
+          "n_structures": 12,
+          "structures": [
+            {
+              "label": "left gluteus maximus",
+              "count": 4611
+            },
+            {
+              "label": "right gluteus maximus",
+              "count": 4611
+            },
+            {
+              "label": "left gluteus medius",
+              "count": 4611
+            },
+            {
+              "label": "right gluteus medius",
+              "count": 4611
+            },
+            {
+              "label": "left gluteus minimus",
+              "count": 4071
+            },
+            {
+              "label": "right gluteus minimus",
+              "count": 4071
+            },
+            {
+              "label": "left gluteus maximus muscle",
+              "count": 78
+            },
+            {
+              "label": "right gluteus maximus muscle",
+              "count": 78
+            },
+            {
+              "label": "left gluteus medius muscle",
+              "count": 78
+            },
+            {
+              "label": "right gluteus medius muscle",
+              "count": 78
+            },
+            {
+              "label": "left gluteus minimus muscle",
+              "count": 78
+            },
+            {
+              "label": "right gluteus minimus muscle",
+              "count": 78
+            }
+          ]
+        },
+        {
+          "subregion": "Hip flexors",
+          "n_structures": 10,
+          "structures": [
+            {
+              "label": "left iliopsoas",
+              "count": 4610
+            },
+            {
+              "label": "right iliopsoas",
+              "count": 4610
+            },
+            {
+              "label": "right psoas major muscle",
+              "count": 78
+            },
+            {
+              "label": "left psoas major muscle",
+              "count": 78
+            },
+            {
+              "label": "right illiacus muscle",
+              "count": 78
+            },
+            {
+              "label": "left illiacus muscle",
+              "count": 78
+            },
+            {
+              "label": "right psoas",
+              "count": 1
+            },
+            {
+              "label": "left psoas",
+              "count": 1
+            },
+            {
+              "label": "right iliacus",
+              "count": 1
+            },
+            {
+              "label": "left iliacus",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Hip rotators",
+          "n_structures": 23,
+          "structures": [
+            {
+              "label": "right piriformis muscle",
+              "count": 78
+            },
+            {
+              "label": "left piriformis muscle",
+              "count": 78
+            },
+            {
+              "label": "right superior gemellus muscle",
+              "count": 78
+            },
+            {
+              "label": "left superior gemellus muscle",
+              "count": 78
+            },
+            {
+              "label": "right inferior gemellus muscle",
+              "count": 78
+            },
+            {
+              "label": "left inferior gemellus muscle",
+              "count": 78
+            },
+            {
+              "label": "right obturator internus muscle",
+              "count": 78
+            },
+            {
+              "label": "left obturator internus muscle",
+              "count": 78
+            },
+            {
+              "label": "right obturator externus muscle",
+              "count": 78
+            },
+            {
+              "label": "left obturator externus muscle",
+              "count": 78
+            },
+            {
+              "label": "left quadratis femoris muscle",
+              "count": 78
+            },
+            {
+              "label": "right quadratus femoris muscle",
+              "count": 78
+            },
+            {
+              "label": "right piriformis",
+              "count": 1
+            },
+            {
+              "label": "left piriformis",
+              "count": 1
+            },
+            {
+              "label": "right superior gemellus",
+              "count": 1
+            },
+            {
+              "label": "left gemellus superior",
+              "count": 1
+            },
+            {
+              "label": "right inferior gemellus",
+              "count": 1
+            },
+            {
+              "label": "left gemellus inferior",
+              "count": 1
+            },
+            {
+              "label": "right obturator internus",
+              "count": 1
+            },
+            {
+              "label": "left obturator internus",
+              "count": 1
+            },
+            {
+              "label": "right obturator externus",
+              "count": 1
+            },
+            {
+              "label": "left obturator externus",
+              "count": 1
+            },
+            {
+              "label": "right quadratus femoris",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Hip abductors",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "right tensor fasciae latae muscle",
+              "count": 78
+            },
+            {
+              "label": "left tensor fasciae latae muscle",
+              "count": 78
+            },
+            {
+              "label": "right tensor fascia lata",
+              "count": 1
+            },
+            {
+              "label": "left tensor fascia lata",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Pelvic floor",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "right ischiocavernosus",
+              "count": 1
+            },
+            {
+              "label": "left ischiocavernosus",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Quadriceps",
+          "n_structures": 14,
+          "structures": [
+            {
+              "label": "right rectus femoris muscle",
+              "count": 78
+            },
+            {
+              "label": "left rectus femoris muscle",
+              "count": 78
+            },
+            {
+              "label": "right vastus intermedius muscle",
+              "count": 78
+            },
+            {
+              "label": "left vastus intermedius muscle",
+              "count": 78
+            },
+            {
+              "label": "right vastus lateralis muscle",
+              "count": 78
+            },
+            {
+              "label": "left vastus lateralis muscle",
+              "count": 78
+            },
+            {
+              "label": "left vastus medialis muscle",
+              "count": 78
+            },
+            {
+              "label": "right vastus medialis muscle",
+              "count": 78
+            },
+            {
+              "label": "right rectus femoris",
+              "count": 1
+            },
+            {
+              "label": "left rectus femoris",
+              "count": 1
+            },
+            {
+              "label": "right vastus intermedius",
+              "count": 1
+            },
+            {
+              "label": "left vastus intermedius",
+              "count": 1
+            },
+            {
+              "label": "right vastus lateralis",
+              "count": 1
+            },
+            {
+              "label": "left vastus lateralis",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Other anterior thigh",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "right sartorius muscle",
+              "count": 78
+            },
+            {
+              "label": "left sartorius muscle",
+              "count": 78
+            },
+            {
+              "label": "right sartorius",
+              "count": 1
+            },
+            {
+              "label": "left sartorius",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Adductors",
+          "n_structures": 22,
+          "structures": [
+            {
+              "label": "right pectineus muscle",
+              "count": 78
+            },
+            {
+              "label": "left pectineus muscle",
+              "count": 78
+            },
+            {
+              "label": "right gracilis muscle",
+              "count": 78
+            },
+            {
+              "label": "left gracilis muscle",
+              "count": 78
+            },
+            {
+              "label": "right adductor longus muscle",
+              "count": 78
+            },
+            {
+              "label": "left adductor longus muscle",
+              "count": 78
+            },
+            {
+              "label": "right adductor brevis muscle",
+              "count": 78
+            },
+            {
+              "label": "left adductor brevis muscle",
+              "count": 78
+            },
+            {
+              "label": "right adductor magnus muscle",
+              "count": 78
+            },
+            {
+              "label": "left adductor magnus muscle",
+              "count": 78
+            },
+            {
+              "label": "right pectineus",
+              "count": 1
+            },
+            {
+              "label": "left pectineus",
+              "count": 1
+            },
+            {
+              "label": "right gracilis",
+              "count": 1
+            },
+            {
+              "label": "left gracilis",
+              "count": 1
+            },
+            {
+              "label": "right adductor longus",
+              "count": 1
+            },
+            {
+              "label": "left adductor longus",
+              "count": 1
+            },
+            {
+              "label": "right adductor brevis",
+              "count": 1
+            },
+            {
+              "label": "left adductor brevis",
+              "count": 1
+            },
+            {
+              "label": "right adductor minimus",
+              "count": 1
+            },
+            {
+              "label": "left adductor minimus",
+              "count": 1
+            },
+            {
+              "label": "right adductor magnus",
+              "count": 1
+            },
+            {
+              "label": "left adductor magnus",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Hamstrings",
+          "n_structures": 14,
+          "structures": [
+            {
+              "label": "right biceps femoris long head muscle",
+              "count": 78
+            },
+            {
+              "label": "left biceps femoris long head muscle",
+              "count": 78
+            },
+            {
+              "label": "right biceps femoris short head muscle",
+              "count": 78
+            },
+            {
+              "label": "left biceps femoris short head muscle",
+              "count": 78
+            },
+            {
+              "label": "right semitendinosus muscle",
+              "count": 78
+            },
+            {
+              "label": "left semitendinosus muscle",
+              "count": 78
+            },
+            {
+              "label": "right semimembranosus muscle",
+              "count": 78
+            },
+            {
+              "label": "left semimembranosus muscle",
+              "count": 78
+            },
+            {
+              "label": "right biceps femoris (long head)",
+              "count": 1
+            },
+            {
+              "label": "left biceps femoris (long head)",
+              "count": 1
+            },
+            {
+              "label": "right semitendinosus",
+              "count": 1
+            },
+            {
+              "label": "left semitendinosus",
+              "count": 1
+            },
+            {
+              "label": "right semimembranosus",
+              "count": 1
+            },
+            {
+              "label": "left semimembranosus",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Calf posterior",
+          "n_structures": 10,
+          "structures": [
+            {
+              "label": "left gastrocnemius lateral muscle",
+              "count": 78
+            },
+            {
+              "label": "right gastrocnemius lateral muscle",
+              "count": 78
+            },
+            {
+              "label": "left gastrocnemius medial muscle",
+              "count": 78
+            },
+            {
+              "label": "right gastrocnemius medial muscle",
+              "count": 78
+            },
+            {
+              "label": "left soleus muscle",
+              "count": 78
+            },
+            {
+              "label": "right soleus muscle",
+              "count": 78
+            },
+            {
+              "label": "left plantaris muscle",
+              "count": 78
+            },
+            {
+              "label": "right plantaris muscle",
+              "count": 78
+            },
+            {
+              "label": "left popliteus muscle",
+              "count": 78
+            },
+            {
+              "label": "right popliteus muscle",
+              "count": 78
+            }
+          ]
+        },
+        {
+          "subregion": "Calf anterior",
+          "n_structures": 6,
+          "structures": [
+            {
+              "label": "left tibialis anterior muscle",
+              "count": 78
+            },
+            {
+              "label": "right tibialis anterior muscle",
+              "count": 78
+            },
+            {
+              "label": "left extensor digitorum longus muscle",
+              "count": 78
+            },
+            {
+              "label": "right extensor digitorum longus muscle",
+              "count": 78
+            },
+            {
+              "label": "left extensor hallucis longus muscle",
+              "count": 78
+            },
+            {
+              "label": "right extensor hallucis longus muscle",
+              "count": 78
+            }
+          ]
+        },
+        {
+          "subregion": "Calf deep posterior",
+          "n_structures": 6,
+          "structures": [
+            {
+              "label": "left tibialis posterior muscle",
+              "count": 78
+            },
+            {
+              "label": "right tibialis posterior muscle",
+              "count": 78
+            },
+            {
+              "label": "left flexor digitorum longus muscle",
+              "count": 78
+            },
+            {
+              "label": "right flexor digitorum longus muscle",
+              "count": 78
+            },
+            {
+              "label": "left flexor hallucis longus muscle",
+              "count": 78
+            },
+            {
+              "label": "right flexor hallucis longus muscle",
+              "count": 78
+            }
+          ]
+        },
+        {
+          "subregion": "Calf lateral",
+          "n_structures": 2,
+          "structures": [
+            {
+              "label": "left peroneus longus muscle",
+              "count": 78
+            },
+            {
+              "label": "right peroneus longus muscle",
+              "count": 78
+            }
+          ]
+        },
+        {
+          "subregion": "General musculoskeletal",
+          "n_structures": 3,
+          "structures": [
+            {
+              "label": "bones",
+              "count": 2070
+            },
+            {
+              "label": "skin",
+              "count": 886
+            },
+            {
+              "label": "muscles",
+              "count": 533
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "Vascular",
+      "n_concepts": 34,
+      "n_masks_in_training": 8723,
+      "subregions": [
+        {
+          "subregion": "Aorta and branches",
+          "n_structures": 23,
+          "structures": [
+            {
+              "label": "aortic arch",
+              "count": 135
+            },
+            {
+              "label": "descending aorta",
+              "count": 135
+            },
+            {
+              "label": "abdominal aorta",
+              "count": 120
+            },
+            {
+              "label": "innominate artery",
+              "count": 120
+            },
+            {
+              "label": "innominate artery segment 1",
+              "count": 120
+            },
+            {
+              "label": "innominate artery segment 1 false lumen",
+              "count": 120
+            },
+            {
+              "label": "right common iliac artery false lumen",
+              "count": 120
+            },
+            {
+              "label": "left common iliac artery false lumen",
+              "count": 120
+            },
+            {
+              "label": "left common carotid artery false lumen",
+              "count": 120
+            },
+            {
+              "label": "left subclavian artery false lumen",
+              "count": 120
+            },
+            {
+              "label": "descending aorta false lumen",
+              "count": 120
+            },
+            {
+              "label": "ascending aorta",
+              "count": 101
+            },
+            {
+              "label": "aorta zone 0",
+              "count": 50
+            },
+            {
+              "label": "aorta zone 1",
+              "count": 50
+            },
+            {
+              "label": "aorta zone 2",
+              "count": 50
+            },
+            {
+              "label": "aorta zone 3",
+              "count": 50
+            },
+            {
+              "label": "aorta zone 4",
+              "count": 50
+            },
+            {
+              "label": "aorta zone 5",
+              "count": 50
+            },
+            {
+              "label": "aorta zone 6",
+              "count": 50
+            },
+            {
+              "label": "aorta zone 7",
+              "count": 50
+            },
+            {
+              "label": "aorta zone 8",
+              "count": 50
+            },
+            {
+              "label": "aorta zone 9",
+              "count": 50
+            },
+            {
+              "label": "thoracic aorta",
+              "count": 30
+            }
+          ]
+        },
+        {
+          "subregion": "Venous system",
+          "n_structures": 5,
+          "structures": [
+            {
+              "label": "inferior vena cava",
+              "count": 5016
+            },
+            {
+              "label": "superior vena cava",
+              "count": 1289
+            },
+            {
+              "label": "portal vein",
+              "count": 21
+            },
+            {
+              "label": "azygos vein",
+              "count": 2
+            },
+            {
+              "label": "splenic vein",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "subregion": "Vascular pathology",
+          "n_structures": 6,
+          "structures": [
+            {
+              "label": "true lumen",
+              "count": 100
+            },
+            {
+              "label": "false lumen",
+              "count": 100
+            },
+            {
+              "label": "false lumen thrombus",
+              "count": 100
+            },
+            {
+              "label": "false aortic lumen",
+              "count": 39
+            },
+            {
+              "label": "true aortic lumen",
+              "count": 39
+            },
+            {
+              "label": "pulmonary embolism",
+              "count": 35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "General Pathology",
+      "n_concepts": 4,
+      "n_masks_in_training": 1825,
+      "subregions": [
+        {
+          "subregion": "Tumors and lesions unspecified",
+          "n_structures": 4,
+          "structures": [
+            {
+              "label": "lesion",
+              "count": 1093
+            },
+            {
+              "label": "malignant melanoma tumor",
+              "count": 670
+            },
+            {
+              "label": "fdg-avid soft tissue sarcoma",
+              "count": 42
+            },
+            {
+              "label": "tumor (unspecified)",
+              "count": 20
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

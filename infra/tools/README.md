@@ -23,10 +23,19 @@ Verified in-Slicer recipes for this repo only.
 |--------|----------|
 | `scene/` | MRML scene / node listing |
 | `volumes/` | Volume inventory + metadata |
-| `segmentation/` | Segment inventory |
+| `segmentation/` | Segment inventory, L2 island cleanup, L3 Voronoi trim |
 | `visualization/` | Camera, opacity, screenshots |
 | `automation/` | Launch / IPC helpers (optional) |
 | `snippets/` | Short markdown patterns |
+
+## Segmentation tools
+
+| Tool | Bridge action | Purpose |
+|------|---------------|---------|
+| `list-segments.py` | `segmentation.list_segments` | Segment inventory |
+| `segment-island-stats.py` | `segmentation.segment_island_stats` | L2 connected-component QC |
+| `keep-n-islands.py` | `segmentation.keep_n_islands` | L2 keep-N cleanup |
+| `voronoi-carve-segment.py` | `segmentation.voronoi_carve_segment` | L3 selected-point cell trim |
 
 ## Header template
 

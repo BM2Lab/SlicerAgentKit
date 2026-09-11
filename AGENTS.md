@@ -31,7 +31,8 @@ Copy `env.local.example` → `.env.local` for machine paths. Loaded by
 Checkpoints stay local (`VOXTELL_MODEL`, `NNI_MODEL_DIR`).
 
 **GUI:** `DISPLAY=…` + required `SLICER_BIN` / `--slicer-bin` — never `--no-main-window`.  
-Skill: `prompts/skills/slicersegagent-bridge/SKILL.md`.  
+Skills: `agent/skills/slicersegagent-bridge/SKILL.md`,
+`agent/skills/slicersegagent-usage/SKILL.md` (reference trajectory).
 Sockets: `/tmp/slicer_agent.sock`, `/tmp/slicer_agent_push.sock` (overridable).
 
 ## Stage-1 inject cheat sheet

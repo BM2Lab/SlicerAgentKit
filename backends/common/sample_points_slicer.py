@@ -6,7 +6,10 @@ agent/islands step before sampling.
 """
 from __future__ import annotations
 
+import math
 from typing import Optional
+
+import numpy as np
 
 from backends.common.fps_lloyd import (
     DEFAULT_LLOYD_ITERS,
@@ -26,6 +29,10 @@ def sample_segment_points(
     lloyd_iters: int = DEFAULT_LLOYD_ITERS,
     markups_name: Optional[str] = None,
     segment_opacity_3d: float = EVAL_SEGMENT_ALPHA,
+    marker_total_volume_fraction: float = 0.01,
+    marker_diameter_mm: Optional[float] = None,
+    marker_min_diameter_mm: float = 2.0,
+    marker_max_diameter_mm: float = 15.0,
     ensure_closed_surface: bool = True,
 ) -> dict:
     import slicer
@@ -56,6 +63,23 @@ def sample_segment_points(
     if not points:
         raise ValueError("FPS+Lloyd produced no points")
 
+    voxel_volume_mm3 = abs(float(np.linalg.det(affine[:3, :3])))
+    segment_volume_mm3 = float(mask.sum()) * voxel_volume_mm3
+    computed_diameter_mm = marker_diameter_for_volume_budget(
+        segment_volume_mm3,
+        len(points),
+        total_volume_fraction=float(marker_total_volume_fraction),
+        min_diameter_mm=float(marker_min_diameter_mm),
+        max_diameter_mm=float(marker_max_diameter_mm),
+    )
+    glyph_diameter_mm = (
+        float(marker_diameter_mm)
+        if marker_diameter_mm is not None
+        else computed_diameter_mm
+    )
+    if glyph_diameter_mm <= 0:
+        raise ValueError("marker_diameter_mm must be positive")
+
     mk_name = markups_name or f"pts_{segment_name}"
     existing = slicer.util.getFirstNodeByClassByName(
         "vtkMRMLMarkupsFiducialNode", mk_name
@@ -74,7 +98,10 @@ def sample_segment_points(
     if dn:
         dn.SetVisibility(True)
         dn.SetVisibility3D(True)
-        dn.SetGlyphScale(2.5)
+        # Absolute world-space diameter. It changes in screen pixels with zoom,
+        # but not relative to the anatomy.
+        dn.SetUseGlyphScale(False)
+        dn.SetGlyphSize(glyph_diameter_mm)
         dn.SetTextScale(2.0)
 
     seg_dn = seg.GetDisplayNode()
@@ -104,8 +131,39 @@ def sample_segment_points(
         "markups_name": mk_name,
         "n_points": len(points),
         "lloyd_iters": int(lloyd_iters),
+        "marker_size_mode": "absolute",
+        "marker_diameter_mm": glyph_diameter_mm,
+        "marker_diameter_computed_mm": computed_diameter_mm,
+        "marker_total_volume_fraction": float(marker_total_volume_fraction),
+        "marker_min_diameter_mm": float(marker_min_diameter_mm),
+        "marker_max_diameter_mm": float(marker_max_diameter_mm),
+        "segment_volume_mm3": segment_volume_mm3,
         "segment_opacity_3d": float(segment_opacity_3d),
         "points": points,
         "signal": "points_sampled",
         "voxel_count": int(mask.sum()),
     }
+
+
+def marker_diameter_for_volume_budget(
+    segment_volume_mm3: float,
+    n_points: int,
+    *,
+    total_volume_fraction: float = 0.01,
+    min_diameter_mm: float = 2.0,
+    max_diameter_mm: float = 15.0,
+) -> float:
+    """Sphere diameter when all marker volumes sum to a segment-volume fraction."""
+    if segment_volume_mm3 <= 0:
+        raise ValueError("segment_volume_mm3 must be positive")
+    if n_points <= 0:
+        raise ValueError("n_points must be positive")
+    if total_volume_fraction <= 0:
+        raise ValueError("total_volume_fraction must be positive")
+    if min_diameter_mm <= 0 or max_diameter_mm < min_diameter_mm:
+        raise ValueError("invalid marker diameter limits")
+
+    each_sphere_mm3 = segment_volume_mm3 * total_volume_fraction / n_points
+    radius_mm = (3.0 * each_sphere_mm3 / (4.0 * math.pi)) ** (1.0 / 3.0)
+    diameter_mm = 2.0 * radius_mm
+    return min(max(diameter_mm, min_diameter_mm), max_diameter_mm)

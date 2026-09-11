@@ -4,11 +4,14 @@ Segmentation actions — migrated from infra/tools/segmentation/
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 from ..controller.service import controller
 from ..slicer.session import SlicerSession
 
 ns = controller.namespace("segmentation", "Segmentation / segment inventory")
+
+_REPO = str(Path(__file__).resolve().parents[4])
 
 
 @ns.action("List segmentation nodes in the scene")
@@ -38,5 +41,141 @@ for i in range(s.GetNumberOfSegments()):
     sid = s.GetNthSegmentID(i)
     out.append({{"segment_id": sid, "name": s.GetSegment(sid).GetName()}})
 __result__ = out
+""")
+    return resp["result"]
+
+
+@ns.action(
+    "Connected-component island statistics for a segment (total voxels, "
+    "n_islands, top-k sizes, significant FPs). Returns text block for the agent. "
+    "L2 QC — does not modify the mask."
+)
+async def segment_island_stats(
+    session: SlicerSession,
+    volume_id: str,
+    seg_node_id: str,
+    segment_name: str,
+    connectivity: int = 26,
+    top_k: int = 5,
+    sig_frac: float = 0.1,
+) -> dict:
+    """Migrated from: infra/tools/segmentation/segment-island-stats.py"""
+    resp = await session.run_checked(f"""
+import sys
+import importlib
+_REPO = {json.dumps(_REPO)}
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+import backends.common.islands as _islands
+import backends.common.islands_slicer as _isl
+importlib.reload(_islands)
+importlib.reload(_isl)
+__result__ = _isl.segment_island_stats(
+    {json.dumps(volume_id)},
+    {json.dumps(seg_node_id)},
+    {json.dumps(segment_name)},
+    connectivity={int(connectivity)},
+    top_k={int(top_k)},
+    sig_frac={float(sig_frac)},
+)
+""")
+    return resp["result"]
+
+
+@ns.action(
+    "Keep the N largest connected components of a segment (default N=1). "
+    "Returns before/after island stats + text for the agent. L2 islands removal."
+)
+async def keep_n_islands(
+    session: SlicerSession,
+    volume_id: str,
+    seg_node_id: str,
+    segment_name: str,
+    keep_n: int = 1,
+    connectivity: int = 26,
+    overwrite: bool = True,
+    output_segment_name: str | None = None,
+    ensure_closed_surface: bool = True,
+    top_k: int = 5,
+    sig_frac: float = 0.1,
+) -> dict:
+    """Migrated from: infra/tools/segmentation/keep-n-islands.py"""
+    resp = await session.run_checked(f"""
+import json as _json
+import sys
+import importlib
+_REPO = {json.dumps(_REPO)}
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+import backends.common.islands as _islands
+import backends.common.islands_slicer as _isl
+importlib.reload(_islands)
+importlib.reload(_isl)
+__result__ = _isl.keep_n_islands_segment(
+    {json.dumps(volume_id)},
+    {json.dumps(seg_node_id)},
+    {json.dumps(segment_name)},
+    keep_n={int(keep_n)},
+    connectivity={int(connectivity)},
+    overwrite={bool(overwrite)},
+    output_segment_name=_json.loads({json.dumps(json.dumps(output_segment_name))}),
+    ensure_closed_surface={bool(ensure_closed_surface)},
+    top_k={int(top_k)},
+    sig_frac={float(sig_frac)},
+)
+""")
+    return resp["result"]
+
+
+@ns.action(
+    "L3 trim: remove source-mask Voronoi cells owned by selected FPS+Lloyd "
+    "markup point IDs. Writes a separate *_trimmed segment by default and "
+    "returns carve + before/after island statistics for the agent."
+)
+async def voronoi_carve_segment(
+    session: SlicerSession,
+    volume_id: str,
+    seg_node_id: str,
+    segment_name: str,
+    markups_id: str,
+    remove_point_ids: list[int],
+    output_segment_name: str | None = None,
+    overwrite: bool = True,
+    ensure_closed_surface: bool = True,
+    connectivity: int = 26,
+    top_k: int = 5,
+) -> dict:
+    """Migrated from: infra/tools/segmentation/voronoi-carve-segment.py"""
+    resp = await session.run_checked(f"""
+import json as _json
+import sys
+import importlib
+_REPO = {json.dumps(_REPO)}
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+import backends.common.fps_lloyd as _fps
+import backends.common.islands as _islands
+import backends.common.slicer_affine as _affine
+import backends.common.voronoi_carve as _carve
+import backends.common.voronoi_carve_slicer as _carve_slicer
+importlib.reload(_fps)
+importlib.reload(_islands)
+importlib.reload(_affine)
+importlib.reload(_carve)
+importlib.reload(_carve_slicer)
+__result__ = _carve_slicer.carve_segment_by_markups(
+    {json.dumps(volume_id)},
+    {json.dumps(seg_node_id)},
+    {json.dumps(segment_name)},
+    {json.dumps(markups_id)},
+    _json.loads({json.dumps(json.dumps(remove_point_ids))}),
+    output_segment_name=_json.loads(
+        {json.dumps(json.dumps(output_segment_name))}
+    ),
+    overwrite={bool(overwrite)},
+    ensure_closed_surface={bool(ensure_closed_surface)},
+    connectivity={int(connectivity)},
+    top_k={int(top_k)},
+)
 """)
     return resp["result"]
