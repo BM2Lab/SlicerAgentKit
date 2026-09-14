@@ -2,7 +2,8 @@
 backends/nninteractive/pca_view_slicer.py — Eval PCA camera on live 3D view.
 
 Sets VTK camera from ``pca_view``, then Zoom = camera_zoom / fit_margin
-(defaults 1.0 / 1.12). Optionally sets segment opacity to Eval 0.3.
+(defaults 1.0 / 1.12). Optionally sets segment opacity to Eval 0.3 and hides
+all non-target segments for an isolated review screenshot.
 """
 from __future__ import annotations
 
@@ -29,6 +30,8 @@ def set_pca_view(
     fit_margin: float = EVAL_FIT_MARGIN,
     segment_opacity_3d: Optional[float] = EVAL_SEGMENT_ALPHA,
     hide_volumes: bool = True,
+    hide_other_segments: bool = True,
+    white_background: bool = True,
     clean_chrome: bool = True,
 ) -> dict:
     import slicer
@@ -82,6 +85,31 @@ def set_pca_view(
     if segment_opacity_3d is not None:
         seg_dn.SetOpacity3D(float(segment_opacity_3d))
 
+    hidden_segments = []
+    if hide_other_segments:
+        for other_node in slicer.util.getNodesByClass("vtkMRMLSegmentationNode"):
+            other_dn = other_node.GetDisplayNode()
+            if other_dn is None:
+                other_node.CreateDefaultDisplayNodes()
+                other_dn = other_node.GetDisplayNode()
+            other_segmentation = other_node.GetSegmentation()
+            for index in range(other_segmentation.GetNumberOfSegments()):
+                other_sid = other_segmentation.GetNthSegmentID(index)
+                if other_node == seg and other_sid == sid:
+                    continue
+                was_visible = bool(other_dn.GetSegmentVisibility3D(other_sid))
+                other_dn.SetSegmentVisibility3D(other_sid, False)
+                if was_visible:
+                    hidden_segments.append(
+                        {
+                            "seg_node_id": other_node.GetID(),
+                            "segment_id": other_sid,
+                            "segment_name": (
+                                other_segmentation.GetSegment(other_sid).GetName()
+                            ),
+                        }
+                    )
+
     view = lm.threeDWidget(0).threeDView()
     cam_node = view.cameraNode()
     if cam_node is None:
@@ -103,9 +131,12 @@ def set_pca_view(
     ren = rw.GetRenderers().GetFirstRenderer()
     if ren:
         ren.ResetCameraClippingRange()
-    if clean_chrome:
-        view_node = view.mrmlViewNode()
-        if view_node:
+    view_node = view.mrmlViewNode()
+    if view_node:
+        if white_background:
+            view_node.SetBackgroundColor(1.0, 1.0, 1.0)
+            view_node.SetBackgroundColor2(1.0, 1.0, 1.0)
+        if clean_chrome:
             view_node.SetAxisLabelsVisible(False)
             view_node.SetBoxVisible(False)
     view.forceRender()
@@ -122,6 +153,9 @@ def set_pca_view(
         "segment_opacity_3d": (
             None if segment_opacity_3d is None else float(segment_opacity_3d)
         ),
+        "hide_other_segments": bool(hide_other_segments),
+        "hidden_segments": hidden_segments,
+        "white_background": bool(white_background),
         "view": view_info,
         "signal": "pca_view_set",
     }

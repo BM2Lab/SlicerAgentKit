@@ -1,10 +1,10 @@
 """
 Tool:        set-pca-view.py
 Category:    visualization
-Tags:        PCA, camera, fit_margin, zoom, eval-parity, screenshot-prep
-Description: Eval PCA camera on segment (zoom=camera_zoom/fit_margin)
-Usage:       set_pca_view(volume_id, seg_node_id, segment_name)
+Tags:        PCA, camera, zoom, visibility, isolate, white-background, screenshot
+Description: Frame one isolated segment on a white background for review
+Usage:       set_pca_view(..., hide_other_segments=True, white_background=True)
 Version:     1.0
-Verified:    2026-09-11
+Verified:    2026-09-14
 """
 from backends.nninteractive.pca_view_slicer import set_pca_view  # noqa: F401

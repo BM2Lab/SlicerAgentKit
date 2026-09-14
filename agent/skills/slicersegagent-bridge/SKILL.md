@@ -107,7 +107,8 @@ python3 infra/inject.py visualization.set_pca_view \
   volume_id=vtkMRMLScalarVolumeNode1 \
   seg_node_id=vtkMRMLSegmentationNode2 \
   segment_name='left atrium' \
-  segment_opacity_3d=0.3 camera_zoom=1.0 fit_margin=1.12
+  segment_opacity_3d=0.3 camera_zoom=1.0 fit_margin=1.12 \
+  hide_other_segments=True
 python3 infra/inject.py system.wait_seconds seconds=0.3
 python3 infra/inject.py visualization.capture_screenshot \
   output_path="$OUT" view=3d
@@ -115,6 +116,8 @@ python3 infra/inject.py visualization.capture_screenshot \
 
 `look_from_axis` (via `set_named_view`) remains available for quick axis looks.
 Prefer writing under `cache/agent_view/` (gitignored).
+`set_pca_view` hides all non-target segments by default; pass
+`hide_other_segments=False` only when a contextual multi-segment view is needed.
 
 ## Backend models (Voxtell / nnInteractive)
 

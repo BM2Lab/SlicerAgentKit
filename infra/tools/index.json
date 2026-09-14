@@ -172,16 +172,18 @@
       "id": "visualization/set-pca-view",
       "file": "visualization/set-pca-view.py",
       "category": "visualization",
-      "description": "Eval PCA camera + fit_margin zoom (alpha 0.3 default)",
+      "description": "PCA-frame one isolated segment on a white background",
       "tags": [
         "camera",
         "PCA",
         "fit_margin",
         "zoom",
-        "opacity"
+        "opacity",
+        "isolate",
+        "white background"
       ],
       "action": "visualization.set_pca_view",
-      "verified": "2026-09-11"
+      "verified": "2026-09-14"
     },
     {
       "id": "visualization/rotate-3d-view",

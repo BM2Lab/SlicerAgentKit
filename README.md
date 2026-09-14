@@ -1,51 +1,39 @@
 # SlicerSegAgent
 
-Coding-agent–drivable **3D Slicer** workflow for interactive segmentation.
-Canonical remote: `BM2Lab/SlicerSegAgent`.
+SlicerSegAgent lets a LLM agent control the local 3D Slicer GUI for
+text-guided medical-image segmentation, quality control, trimming, and
+undersegmentation refinement.
 
-## Ecosystem (expand this way)
+## Get started with a coding agent
 
-```
-infra/tools/    verified in-Slicer recipes + index.json
-infra/bridge/   @ns.action wrappers (Migrated from: infra/tools/…) + Unix socket
-infra/inject.py coding-agent CLI
-cache/          agent-readable PNGs (gitignored contents)
-```
+Clone the repository, expose its directory or `AGENTS.md` entry point to your
+coding agent, and describe the task clearly. For example:
 
-New capability path: prove in **`infra/tools/`**, wrap as `@ns.action`, call via
-`inject.py`. Do not invent parallel helper CLIs.
+> Use SlicerSegAgent for my segmentation task. Start with
+> [AGENTS.md](AGENTS.md), configure the local environment, and ask me for paths
+> you cannot determine.
 
-## Design
+The agent will use `.env.local` for machine-specific settings, locate or ask for
+your 3D Slicer executable, prepare the model environment when needed, and launch
+Slicer with its Bridge.
 
-1. Coding-agent drivable (Cursor / Codex / Claude Code)
-2. Self-contained repo (`BM2Lab/SlicerSegAgent`)
-3. Bridge under `infra/bridge/`
-4. Layer prompts under `prompts/`; skills under `prompts/skills/`
+## Requirements
 
-## Layout
+- A local 3D Slicer installation with GUI access.
+- Python 3.12 for the external model environment.
+- Local VoxTell and nnInteractive model weights for the complete pipeline.
 
-```
-SlicerSegAgent/
-├── infra/
-│   ├── tools/       # recipes (scene, volumes, segmentation, visualization)
-│   ├── bridge/      # @ns.action + socket bootstrap
-│   ├── start_slicer.py
-│   └── inject.py
-├── prompts/ skills/
-├── cache/
-├── backends/ agent/ module/ sandbox/
-└── …
-```
+Model weights are not committed. The fine-tuned nnInteractive checkpoint is not
+yet published, so new users must defer that stage until a download location is
+provided or supply a compatible local checkpoint.
 
-## GUI start
+## Agent guidance
 
-`SLICER_BIN` (or `--slicer-bin`) is **required** — no hardcoded install path.
+[AGENTS.md](AGENTS.md) is the canonical coding-agent entry point. Detailed
+procedures live in:
 
-```bash
-pkill -f Slicer; rm -f /tmp/slicer_agent.sock /tmp/slicer_agent_push.sock
-export DISPLAY=:1
-export SLICER_BIN=/absolute/path/to/Slicer
-python3 infra/start_slicer.py --slicer-bin "$SLICER_BIN"
-```
+- [Bridge and Slicer control](agent/skills/slicersegagent-bridge/SKILL.md)
+- [L1–L4 segmentation workflow](agent/skills/slicersegagent-usage/SKILL.md)
 
-Agent command skill: `prompts/skills/slicersegagent-bridge/SKILL.md`.
+Medical data, model weights, screenshots, machine configuration, and evolution
+memory remain local and are excluded from version control.

@@ -46,5 +46,6 @@ results/
 tmp/
 temp/
 data/local/
+agent/memory/
 
 # cache/ contents ignored via cache/.gitignore (keep dir + .gitkeep)

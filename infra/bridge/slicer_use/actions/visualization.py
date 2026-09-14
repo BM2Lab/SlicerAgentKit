@@ -213,7 +213,8 @@ __result__ = {{
 @ns.action(
     "Set 3D camera from Eval PCA view of a segment "
     "(look along least extent; Zoom=camera_zoom/fit_margin, defaults 1.0/1.12). "
-    "Opacity defaults to Eval alpha 0.3."
+    "Opacity defaults to Eval alpha 0.3. Hides other segments by default so "
+    "screenshots contain only the review target, on a white background."
 )
 async def set_pca_view(
     session: SlicerSession,
@@ -224,6 +225,8 @@ async def set_pca_view(
     fit_margin: float = 1.12,
     segment_opacity_3d: float = 0.3,
     hide_volumes: bool = True,
+    hide_other_segments: bool = True,
+    white_background: bool = True,
     clean_chrome: bool = True,
 ) -> dict:
     """Migrated from: backends/nninteractive/pca_view_slicer.py"""
@@ -249,6 +252,8 @@ __result__ = _pca.set_pca_view(
     fit_margin={float(fit_margin)},
     segment_opacity_3d={float(segment_opacity_3d)},
     hide_volumes={bool(hide_volumes)},
+    hide_other_segments={bool(hide_other_segments)},
+    white_background={bool(white_background)},
     clean_chrome={bool(clean_chrome)},
 )
 """)

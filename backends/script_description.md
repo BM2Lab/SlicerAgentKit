@@ -33,7 +33,7 @@ nnI backend — that is an agent pre-step.
 | `nninteractive/client.py` | live | thin gpu_lock + session_protocol lifecycle | GPU + nnInteractive |
 | `nninteractive/slicer_run.py` | live | MRML refine → Bridge `backend.nni_refine_segment` | inside Slicer |
 | `nninteractive/worker_refine.py` | live | subprocess nnI (common FPS or points JSON) | MODEL_PYTHON |
-| `nninteractive/pca_view_slicer.py` | live | Eval PCA camera + fit_margin | inside Slicer |
+| `nninteractive/pca_view_slicer.py` | live | Eval PCA camera; target-only visibility and white background by default | inside Slicer |
 | `nninteractive/sampling.py` | dead(shim) | re-exports `backends.common` — do not extend | any |
 | `nninteractive/sample_points_slicer.py` | dead(shim) | → `backends.common.sample_points_slicer` | inside Slicer |
 | `nninteractive/smoke_predict.py` | live | one-point (+ optional `--init-seg`) | same |
