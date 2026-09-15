@@ -114,6 +114,20 @@
       "verified": "2026-09-11"
     },
     {
+      "id": "segmentation/smooth-segment",
+      "file": "segmentation/smooth-segment.py",
+      "category": "segmentation",
+      "description": "Gaussian-smooth a segment (sigma_mm, 0.5 threshold); write *_smoothed",
+      "tags": [
+        "smooth",
+        "Gaussian",
+        "sigma_mm",
+        "cleanup"
+      ],
+      "action": "segmentation.smooth_segment",
+      "verified": "2026-09-15"
+    },
+    {
       "id": "visualization/set-layout",
       "file": "visualization/set-layout.py",
       "category": "visualization",
@@ -200,6 +214,22 @@
       "verified": "2026-09-10"
     },
     {
+      "id": "visualization/capture-segment-review",
+      "file": "visualization/capture-segment-review.py",
+      "category": "visualization",
+      "description": "Atomically capture one segment and allowed markups; restore scene",
+      "tags": [
+        "screenshot",
+        "segment",
+        "markups",
+        "isolate",
+        "visibility",
+        "restore"
+      ],
+      "action": "visualization.capture_segment_review",
+      "verified": "2026-09-15"
+    },
+    {
       "id": "visualization/capture-3d-screenshot",
       "file": "visualization/capture-3d-screenshot.py",
       "category": "visualization",
@@ -244,16 +274,17 @@
       "id": "backend/sample-segment-points",
       "file": "backend/sample-segment-points.py",
       "category": "backend",
-      "description": "Adjustable FPS+Lloyd points \u2192 absolute markups; 1% total volume budget",
+      "description": "FPS+Lloyd points with absolute spheres and scalable 3D ID labels",
       "tags": [
         "FPS",
         "Lloyd",
         "markups",
+        "world-space labels",
         "sample",
         "common"
       ],
       "action": "backend.sample_segment_points",
-      "verified": "2026-09-11"
+      "verified": "2026-09-14"
     },
     {
       "id": "backend/nni-refine-segment",

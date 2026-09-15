@@ -67,7 +67,8 @@ __result__ = _vt.run_voxtell_on_volume(
 @ns.action(
     "FPS+Lloyd sample points on a segment → markups; set 3D opacity to Eval alpha "
     "(0.3). Point count is adjustable (default 20); absolute sphere diameters "
-    "share a 1% segment-volume budget. Common L3/L4 tool — no keep-largest."
+    "share a 1% segment-volume budget. Point IDs use zoom-scalable world-space "
+    "text that follows markups visibility. Common L3/L4 tool — no keep-largest."
 )
 async def sample_segment_points(
     session: SlicerSession,
@@ -82,6 +83,8 @@ async def sample_segment_points(
     marker_diameter_mm: float | None = None,
     marker_min_diameter_mm: float = 2.0,
     marker_max_diameter_mm: float = 15.0,
+    world_space_labels: bool = True,
+    label_height_mm: float | None = None,
     ensure_closed_surface: bool = True,
 ) -> dict:
     """Migrated from: backends/common/sample_points_slicer.py"""
@@ -108,6 +111,10 @@ __result__ = _sp.sample_segment_points(
     ),
     marker_min_diameter_mm={float(marker_min_diameter_mm)},
     marker_max_diameter_mm={float(marker_max_diameter_mm)},
+    world_space_labels={bool(world_space_labels)},
+    label_height_mm=_json.loads(
+        {json.dumps(json.dumps(label_height_mm))}
+    ),
     ensure_closed_surface={bool(ensure_closed_surface)},
 )
 """)

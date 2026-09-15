@@ -102,22 +102,20 @@ OUT="$REPO/cache/agent_view/smoke.png"
 mkdir -p "$REPO/cache/agent_view"
 
 python3 infra/inject.py visualization.set_layout layout=3d_only
-# Prefer Eval PCA framing (not lookFromAxis) for segment review:
-python3 infra/inject.py visualization.set_pca_view \
+# Prefer atomic allowlist capture for segment review:
+python3 infra/inject.py visualization.capture_segment_review \
+  output_path="$OUT" \
   volume_id=vtkMRMLScalarVolumeNode1 \
   seg_node_id=vtkMRMLSegmentationNode2 \
   segment_name='left atrium' \
-  segment_opacity_3d=0.3 camera_zoom=1.0 fit_margin=1.12 \
-  hide_other_segments=True
-python3 infra/inject.py system.wait_seconds seconds=0.3
-python3 infra/inject.py visualization.capture_screenshot \
-  output_path="$OUT" view=3d
+  segment_opacity_3d=0.3 camera_zoom=1.0 fit_margin=1.12
 ```
 
 `look_from_axis` (via `set_named_view`) remains available for quick axis looks.
 Prefer writing under `cache/agent_view/` (gitignored).
-`set_pca_view` hides all non-target segments by default; pass
-`hide_other_segments=False` only when a contextual multi-segment view is needed.
+The review action hides every non-allowlisted display object and custom point
+label, captures, and restores the scene. Pass `restore_scene=False` only when
+the same isolated view should remain visible for user review.
 
 ## Backend models (Voxtell / nnInteractive)
 
@@ -139,12 +137,13 @@ python3 infra/inject.py backend.sample_segment_points \
   volume_id=vtkMRMLScalarVolumeNode1 \
   seg_node_id=vtkMRMLSegmentationNode2 \
   segment_name='left atrium'
-python3 infra/inject.py visualization.set_pca_view \
+python3 infra/inject.py visualization.capture_segment_review \
+  output_path="$REPO/cache/agent_view/premise_pca.png" \
   volume_id=vtkMRMLScalarVolumeNode1 \
   seg_node_id=vtkMRMLSegmentationNode2 \
-  segment_name='left atrium'
-python3 infra/inject.py visualization.capture_screenshot \
-  output_path="$REPO/cache/agent_view/premise_pca.png" view=3d
+  segment_name='left atrium' \
+  'markups_ids=["vtkMRMLMarkupsFiducialNode1"]' \
+  restore_scene=False
 
 # Refine using those markups (or omit markups_id → worker FPS+Lloyd).
 # Islands/keep-N are an agent pre-step — not inside nni_refine_segment.
@@ -157,13 +156,12 @@ python3 infra/inject.py backend.nni_refine_segment \
   segment_name='left atrium' \
   markups_id=vtkMRMLMarkupsFiducialNode1
 
-# Double-check after refine with same PCA + alpha
-python3 infra/inject.py visualization.set_pca_view \
+# Double-check after refine with isolated PCA + alpha
+python3 infra/inject.py visualization.capture_segment_review \
+  output_path="$REPO/cache/agent_view/refined_pca.png" \
   volume_id=vtkMRMLScalarVolumeNode1 \
   seg_node_id=vtkMRMLSegmentationNode2 \
   segment_name='left atrium'
-python3 infra/inject.py visualization.capture_screenshot \
-  output_path="$REPO/cache/agent_view/refined_pca.png" view=3d
 ```
 
 Env: `VOXTELL_MODEL`, `NNI_MODEL_DIR` / `REFINE_MODEL_DIR`, `MODEL_PYTHON`.

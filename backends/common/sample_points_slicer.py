@@ -33,6 +33,8 @@ def sample_segment_points(
     marker_diameter_mm: Optional[float] = None,
     marker_min_diameter_mm: float = 2.0,
     marker_max_diameter_mm: float = 15.0,
+    world_space_labels: bool = True,
+    label_height_mm: Optional[float] = None,
     ensure_closed_surface: bool = True,
 ) -> dict:
     import slicer
@@ -79,12 +81,22 @@ def sample_segment_points(
     )
     if glyph_diameter_mm <= 0:
         raise ValueError("marker_diameter_mm must be positive")
+    glyph_label_height_mm = (
+        float(label_height_mm)
+        if label_height_mm is not None
+        else glyph_diameter_mm
+    )
+    if glyph_label_height_mm <= 0:
+        raise ValueError("label_height_mm must be positive")
 
     mk_name = markups_name or f"pts_{segment_name}"
     existing = slicer.util.getFirstNodeByClassByName(
         "vtkMRMLMarkupsFiducialNode", mk_name
     )
     if existing is not None:
+        _remove_world_space_labels(
+            slicer, node_id=existing.GetID(), node_name=mk_name
+        )
         slicer.mrmlScene.RemoveNode(existing)
     markups = slicer.mrmlScene.AddNewNodeByClass(
         "vtkMRMLMarkupsFiducialNode", mk_name
@@ -102,7 +114,19 @@ def sample_segment_points(
         # but not relative to the anatomy.
         dn.SetUseGlyphScale(False)
         dn.SetGlyphSize(glyph_diameter_mm)
+        n_world_labels = _replace_world_space_labels(
+            slicer,
+            markups,
+            points if world_space_labels else [],
+            marker_diameter_mm=glyph_diameter_mm,
+            label_height_mm=glyph_label_height_mm,
+        )
+        # Native markup labels are fixed-size screen overlays. Use them only
+        # when world-space text could not be installed or was disabled.
+        dn.SetPointLabelsVisibility(n_world_labels == 0)
         dn.SetTextScale(2.0)
+    else:
+        n_world_labels = 0
 
     seg_dn = seg.GetDisplayNode()
     if seg_dn is None:
@@ -137,12 +161,270 @@ def sample_segment_points(
         "marker_total_volume_fraction": float(marker_total_volume_fraction),
         "marker_min_diameter_mm": float(marker_min_diameter_mm),
         "marker_max_diameter_mm": float(marker_max_diameter_mm),
+        "label_size_mode": "world" if n_world_labels else "screen",
+        "label_height_mm": glyph_label_height_mm,
+        "world_label_actor_count": n_world_labels,
         "segment_volume_mm3": segment_volume_mm3,
         "segment_opacity_3d": float(segment_opacity_3d),
         "points": points,
         "signal": "points_sampled",
         "voxel_count": int(mask.sum()),
     }
+
+
+def _replace_world_space_labels(
+    slicer,
+    markups,
+    points: list[dict],
+    *,
+    marker_diameter_mm: float,
+    label_height_mm: float,
+) -> int:
+    """Render world-space IDs and synchronize them with markups visibility."""
+    import vtk
+
+    store_name = "_slicersegagent_world_label_actors"
+    store = getattr(slicer, store_name, {})
+    node_id = markups.GetID()
+    node_name = markups.GetName()
+    _remove_world_space_labels(
+        slicer, node_id=node_id, node_name=node_name
+    )
+    store = getattr(slicer, store_name, {})
+
+    lm = slicer.app.layoutManager()
+    if lm is None:
+        setattr(slicer, store_name, store)
+        return 0
+
+    entries = []
+    for view_index in range(int(lm.threeDViewCount)):
+        widget = lm.threeDWidget(view_index)
+        if widget is None:
+            continue
+        view = widget.threeDView()
+        renderer = view.renderWindow().GetRenderers().GetFirstRenderer()
+        if renderer is None:
+            continue
+        camera = renderer.GetActiveCamera()
+        view_up = np.asarray(camera.GetViewUp(), dtype=float)
+        view_up /= max(float(np.linalg.norm(view_up)), 1e-8)
+        offset = view_up * (
+            0.5 * float(marker_diameter_mm) + 0.15 * float(label_height_mm)
+        )
+
+        for point_index, point in enumerate(points):
+            source = vtk.vtkVectorText()
+            source.SetText(str(point["id"]))
+            source.Update()
+            bounds = source.GetOutput().GetBounds()
+
+            mapper = vtk.vtkPolyDataMapper()
+            mapper.SetInputConnection(source.GetOutputPort())
+            actor = vtk.vtkFollower()
+            actor.SetMapper(mapper)
+            actor.SetCamera(camera)
+            actor.SetScale(float(label_height_mm))
+            actor.SetOrigin(
+                0.5 * (float(bounds[0]) + float(bounds[1])),
+                float(bounds[2]),
+                0.0,
+            )
+            ras = np.asarray(point["ras"], dtype=float) + offset
+            actor.SetPosition(float(ras[0]), float(ras[1]), float(ras[2]))
+            actor.GetProperty().SetColor(0.05, 0.05, 0.05)
+            actor.GetProperty().SetAmbient(1.0)
+            actor.GetProperty().SetDiffuse(0.0)
+            actor.PickableOff()
+            renderer.AddActor(actor)
+            entries.append((renderer, actor, point_index))
+
+        view.forceRender()
+
+    if entries:
+        store[node_id] = _bind_world_label_record(slicer, markups, entries)
+        _apply_world_label_visibility(markups, entries)
+        _ensure_world_label_cleanup_observer(slicer)
+    setattr(slicer, store_name, store)
+    return len(entries)
+
+
+def sync_world_label_visibility(slicer) -> int:
+    """Recompute custom ID-actor visibility from current markups display state."""
+    store = getattr(slicer, "_slicersegagent_world_label_actors", {})
+    n_synced = 0
+    for key, record in list(store.items()):
+        markups, entries = _resolve_world_label_record(slicer, key, record)
+        if markups is None:
+            continue
+        _apply_world_label_visibility(markups, entries)
+        n_synced += 1
+    if n_synced:
+        _force_render_3d(slicer)
+    return n_synced
+
+
+def rebind_world_label_observers(slicer) -> int:
+    """Reattach visibility observers after a hot-reload of this module."""
+    store_name = "_slicersegagent_world_label_actors"
+    store = getattr(slicer, store_name, {})
+    rebound = 0
+    for key, record in list(store.items()):
+        if isinstance(record, dict):
+            for observed, tag in record.get("observer_tags", []):
+                observed.RemoveObserver(tag)
+        markups, entries = _resolve_world_label_record(slicer, key, record)
+        if markups is None:
+            continue
+        store[markups.GetID()] = _bind_world_label_record(
+            slicer, markups, entries
+        )
+        if key != markups.GetID():
+            store.pop(key, None)
+        _apply_world_label_visibility(markups, entries)
+        rebound += 1
+    setattr(slicer, store_name, store)
+    if rebound:
+        _ensure_world_label_cleanup_observer(slicer)
+        _force_render_3d(slicer)
+    return rebound
+
+
+def _resolve_world_label_record(slicer, key, record):
+    if isinstance(record, dict):
+        entries = record.get("entries", [])
+        name = record.get("name")
+    else:
+        entries = record
+        name = key
+    markups = slicer.mrmlScene.GetNodeByID(key)
+    if markups is None and name:
+        markups = slicer.util.getFirstNodeByClassByName(
+            "vtkMRMLMarkupsFiducialNode", name
+        )
+    return markups, entries
+
+
+def _bind_world_label_record(slicer, markups, entries) -> dict:
+    import vtk
+
+    def sync_visibility(
+        caller=None, event=None, _markups=markups, _entries=entries
+    ):
+        _apply_world_label_visibility(_markups, _entries)
+        _force_render_3d(slicer)
+
+    observer_tags = []
+    markups_events = [int(vtk.vtkCommand.ModifiedEvent)]
+    display_modified = getattr(
+        slicer.vtkMRMLDisplayableNode, "DisplayModifiedEvent", None
+    )
+    if display_modified is not None:
+        markups_events.append(int(display_modified))
+    point_modified = getattr(markups, "PointModifiedEvent", None)
+    if point_modified is not None:
+        markups_events.append(int(point_modified))
+    for event_id in markups_events:
+        observer_tags.append(
+            (markups, markups.AddObserver(event_id, sync_visibility))
+        )
+
+    display_node = markups.GetDisplayNode()
+    if display_node is not None:
+        observer_tags.append(
+            (
+                display_node,
+                display_node.AddObserver(
+                    int(vtk.vtkCommand.ModifiedEvent), sync_visibility
+                ),
+            )
+        )
+    return {
+        "name": markups.GetName(),
+        "entries": entries,
+        "observer_tags": observer_tags,
+        "callback": sync_visibility,
+    }
+
+
+def _apply_world_label_visibility(markups, entries) -> None:
+    display_node = markups.GetDisplayNode()
+    node_visible = True
+    if hasattr(markups, "GetDisplayVisibility"):
+        node_visible = int(markups.GetDisplayVisibility()) != 0
+    if display_node is not None:
+        node_visible = node_visible and bool(display_node.GetVisibility())
+        if hasattr(display_node, "GetVisibility3D"):
+            node_visible = node_visible and bool(display_node.GetVisibility3D())
+    point_count = markups.GetNumberOfControlPoints()
+    for entry in entries:
+        actor = entry[1]
+        point_index = entry[2] if len(entry) > 2 else 0
+        point_visible = (
+            bool(markups.GetNthControlPointVisibility(point_index))
+            if point_index < point_count
+            else False
+        )
+        actor.SetVisibility(bool(node_visible and point_visible))
+
+
+def _force_render_3d(slicer) -> None:
+    lm = slicer.app.layoutManager()
+    if lm is None:
+        return
+    for view_index in range(int(lm.threeDViewCount)):
+        widget = lm.threeDWidget(view_index)
+        if widget is None:
+            continue
+        widget.threeDView().forceRender()
+
+
+def _remove_world_space_labels(
+    slicer,
+    *,
+    node_id: Optional[str] = None,
+    node_name: Optional[str] = None,
+) -> None:
+    store_name = "_slicersegagent_world_label_actors"
+    store = getattr(slicer, store_name, {})
+    remove_keys = []
+    for key, record in store.items():
+        record_name = record.get("name") if isinstance(record, dict) else key
+        if key == node_id or key == node_name or record_name == node_name:
+            remove_keys.append(key)
+
+    for key in remove_keys:
+        record = store.pop(key)
+        if isinstance(record, dict):
+            entries = record.get("entries", [])
+            for observed, tag in record.get("observer_tags", []):
+                observed.RemoveObserver(tag)
+        else:
+            entries = record
+        for entry in entries:
+            renderer, actor = entry[:2]
+            renderer.RemoveActor(actor)
+    setattr(slicer, store_name, store)
+
+
+def _ensure_world_label_cleanup_observer(slicer) -> None:
+    if hasattr(slicer, "_slicersegagent_world_label_cleanup"):
+        return
+    import vtk
+
+    @vtk.calldata_type(vtk.VTK_OBJECT)
+    def on_node_removed(caller, event, removed_node):
+        if removed_node is not None and removed_node.IsA("vtkMRMLMarkupsNode"):
+            _remove_world_space_labels(
+                slicer,
+                node_id=removed_node.GetID(),
+                node_name=removed_node.GetName(),
+            )
+
+    tag = slicer.mrmlScene.AddObserver(
+        slicer.vtkMRMLScene.NodeRemovedEvent, on_node_removed
+    )
+    slicer._slicersegagent_world_label_cleanup = (tag, on_node_removed)
 
 
 def marker_diameter_for_volume_budget(

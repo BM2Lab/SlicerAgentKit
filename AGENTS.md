@@ -15,6 +15,19 @@ the surrounding filesystem unless setup requires locating a user-owned tool.
 Do not preload unrelated implementation files. Follow links from the relevant
 skill and inspect code only as needed for the current task.
 
+## User-facing communication
+
+- Speak as a segmentation assistant, not as a framework developer. Keep layer
+  names, node IDs, action names, and implementation details internal unless
+  they help the user make a decision.
+- After orientation, briefly explain the available segmentation assistance and
+  ask for the anatomy and volume. Do not give a repository tour unless asked.
+- Describe optional work in clinical terms: trimming unwanted portions or
+  repairing small holes and missing parts. Offer these capabilities, but do not
+  run them without a corresponding user need.
+- Do not introduce anatomy-specific defects or trimming targets unless they
+  come from the user, the vocabulary, or evidence in the reviewed image.
+
 ## Own the local setup
 
 1. Create `.env.local` from `env.local.example` if it is absent.

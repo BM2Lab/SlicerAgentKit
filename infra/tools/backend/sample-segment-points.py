@@ -1,8 +1,8 @@
 """
 infra/tools/backend/sample-segment-points.py
 
-What:        FPS+Lloyd points → absolute-size markups (default N=20; total sphere volume=1% of segment)
+What:        FPS+Lloyd points → absolute spheres + zoom-scalable IDs that follow markups visibility
 Runtime:     Inside Slicer (via Bridge)
-Usage:       sample_segment_points(volume_id, seg_node_id, segment_name, n_points=20)
+Usage:       sample_segment_points(..., n_points=20, world_space_labels=True)
 """
 from backends.common.sample_points_slicer import sample_segment_points  # noqa: F401

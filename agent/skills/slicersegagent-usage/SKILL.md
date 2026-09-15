@@ -31,6 +31,26 @@ undersegmentation repair.
 | L3 | Sample FPS+Lloyd points and remove selected Voronoi cells from oversegmented regions | live (`backend.sample_segment_points` + `segmentation.voronoi_carve_segment`) |
 | L4 | Use fine-tuned nnInteractive to repair localized undersegmentation, such as holes or small missing portions | live (`backend.nni_refine_segment`) |
 
+## User-facing conversation
+
+Keep L1–L4 terminology internal. After setup, describe the module by its
+capabilities and ask for the clinical target:
+
+> I can create an anatomy segmentation, remove disconnected false positives,
+> trim unwanted portions, and repair small holes or missing parts. What anatomy
+> would you like to segment?
+
+After initial segmentation and island QC, offer optional assistance without
+running it proactively:
+
+> The segmentation is ready and disconnected debris has been removed. If it
+> still contains unwanted tissue, I can help trim it; you can describe the
+> region anatomically, or I can place numbered points for you to select. I can
+> also help repair small holes or missing portions.
+
+Do not volunteer anatomy-specific examples or possible defects unless they are
+supported by the user's request, vocabulary context, or reviewed image.
+
 
 
 ## Reference trajectory
@@ -104,24 +124,19 @@ REPO=$(pwd)
 OUT="$REPO/cache/agent_view/l2_left_atrium_before.png"
 mkdir -p "$REPO/cache/agent_view"
 python3 infra/inject.py visualization.set_layout layout=3d_only
-python3 infra/inject.py visualization.set_pca_view \
+python3 infra/inject.py visualization.capture_segment_review \
+  output_path="$OUT" \
   volume_id=vtkMRMLScalarVolumeNode1 \
   seg_node_id=vtkMRMLSegmentationNode1 \
   segment_name='left atrium' \
-  segment_opacity_3d=0.3 \
-  hide_other_segments=True \
-  white_background=True
-python3 infra/inject.py system.wait_seconds seconds=0.3
-python3 infra/inject.py visualization.capture_screenshot \
-  output_path="$OUT" view=3d
+  segment_opacity_3d=0.3
 ```
 
-`hide_other_segments=True` makes the PNG target-only even when the segmentation
-node contains several anatomies. Set it to `False` only when anatomical context
-from the other segments is intentionally required. `white_background=True`
-removes the default blue gradient for a clean review image. The agent must open and
-visually inspect `$OUT`, not merely check that the file exists. Compare detached
-components in the PNG with `text`,
+The atomic review action temporarily hides every non-target segment, markup,
+custom point label, model, volume rendering, and other display object. It
+captures the target on white and restores the prior scene by default. The agent
+must open and visually inspect `$OUT`, not merely check that the file exists.
+Compare detached components in the PNG with `text`,
 `stats.n_islands`, and `stats.n_significant`; decide how many components are
 anatomically valid. If unwanted components exist, retain that many largest
 islands:
@@ -146,7 +161,7 @@ Choose N>2 only if the anatomy plus QC clearly show more than
 two legitimate bodies. Do not keep debris “just in case”.
 
 
-After cleanup, repeat `set_pca_view` and `capture_screenshot` to
+After cleanup, repeat `capture_segment_review` to
 `cache/agent_view/l2_left_atrium_after.png`, then inspect the new PNG to
 confirm that valid anatomy was retained and unwanted islands were removed.
 
@@ -163,15 +178,25 @@ python3 infra/inject.py backend.sample_segment_points \
   seg_node_id=vtkMRMLSegmentationNode1 \
   segment_name='left atrium' \
   n_points=20
-python3 infra/inject.py visualization.set_pca_view \
+python3 infra/inject.py visualization.capture_segment_review \
+  output_path="$REPO/cache/agent_view/l3_left_atrium_v0.png" \
   volume_id=vtkMRMLScalarVolumeNode1 \
   seg_node_id=vtkMRMLSegmentationNode1 \
   segment_name='left atrium' \
-  hide_other_segments=True \
-  white_background=True
-python3 infra/inject.py visualization.capture_screenshot \
-  output_path="$REPO/cache/agent_view/l3_left_atrium_v0.png" view=3d
+  'markups_ids=["vtkMRMLMarkupsFiducialNode1"]' \
+  restore_scene=False
 ```
+
+Use only the `markups_id` returned by the current sampling round. The allowlist
+hides point clouds and labels from L4 or earlier trim attempts. Keeping
+`restore_scene=False` leaves this same clean view in Slicer for user inspection.
+
+Start with 20 points. The agent may increase `n_points` when a small requested
+region lacks a nearby point: denser sampling produces finer Voronoi cells but
+also increases label clustering. If IDs overlap, zoom the live view, capture
+additional angles, reduce `label_height_mm`, or resample with fewer points.
+Changing `label_height_mm` affects only display size; `n_points` controls trim
+granularity.
 
 Choose one of two ID-selection modes:
 
@@ -202,8 +227,13 @@ done
 
 The agent must inspect all four PNGs and cross-reference the stable labels
 across angles before deducing IDs. Remove a point only when it clearly lies on
-the user-named region in multiple views. Keep uncertain points and ask the user
-when the semantic-to-ID mapping remains ambiguous.
+the user-named region in multiple views. Present the proposed IDs and reasoning,
+then ask the user to confirm or revise them in the live Slicer view. Keep
+uncertain points; do not perform a semantic carve without ID confirmation.
+
+> Based on the requested region and the rotated views, I have a proposed set of
+> point IDs to remove. Please confirm those labels in the Slicer window or send
+> your corrected list.
 
 After either mode selects the IDs, remove their direct Voronoi cells. By default
 this creates `left atrium_trimmed` and leaves the source segment unchanged:
@@ -214,8 +244,44 @@ python3 infra/inject.py segmentation.voronoi_carve_segment \
   seg_node_id=vtkMRMLSegmentationNode1 \
   segment_name='left atrium' \
   markups_id=vtkMRMLMarkupsFiducialNode1 \
-  'remove_point_ids=[3,7]'
+  'remove_point_ids=[3,7]' \
+  output_segment_name='left atrium_trimmed' \
+  overwrite=False
 ```
+
+#### Reject and retry a trim
+
+Treat every trim as a candidate and keep the source segment unchanged. If the
+user rejects a result, do not rely on Segment Editor undo and do not resample
+the rejected candidate. Hide it, sample the original source again—using more
+points when finer cells are needed—and create another version:
+
+```bash
+python3 infra/inject.py visualization.set_segment_visibility \
+  seg_node_id=vtkMRMLSegmentationNode1 \
+  segment_name='left atrium_trimmed' visible=False
+python3 infra/inject.py backend.sample_segment_points \
+  volume_id=vtkMRMLScalarVolumeNode1 \
+  seg_node_id=vtkMRMLSegmentationNode1 \
+  segment_name='left atrium' \
+  n_points=30 \
+  markups_name='pts_left_atrium_attempt2'
+python3 infra/inject.py segmentation.voronoi_carve_segment \
+  volume_id=vtkMRMLScalarVolumeNode1 \
+  seg_node_id=vtkMRMLSegmentationNode1 \
+  segment_name='left atrium' \
+  markups_id=vtkMRMLMarkupsFiducialNode2 \
+  'remove_point_ids=[4,9]' \
+  output_segment_name='left atrium_trimmed' \
+  overwrite=False
+```
+
+With `overwrite=False`, an existing output is preserved and the new candidate
+receives a suffix such as `left atrium_trimmed_2`. Render that candidate and
+ask the user to accept it or request another attempt. Use
+`capture_segment_review` without `markups_ids` for the result image so all point
+clouds are hidden. Point IDs belong only to their sampling attempt; replace the
+illustrative IDs above and always use the newly returned `markups_id`.
 
 ### 6. L4 fill undersegmentation with fine-tuned nnInteractive
 
@@ -247,8 +313,14 @@ python3 infra/inject.py backend.nni_refine_segment \
   volume_id=vtkMRMLScalarVolumeNode1 \
   seg_node_id=vtkMRMLSegmentationNode1 \
   segment_name='left atrium_trimmed' \
-  markups_id=vtkMRMLMarkupsFiducialNode2
+  markups_id=vtkMRMLMarkupsFiducialNode2 \
+  output_segment_name='left atrium_trimmed_refined' \
+  overwrite=False
 ```
+
+Keep refinement non-destructive as well. If the user rejects it, hide the
+`*_refined` candidate and return to the accepted source or trimmed segment;
+do not depend on Slicer's Segment Editor undo stack for Bridge writes.
 
 ### Trajectory notes
 
@@ -265,13 +337,19 @@ repair proactively when the user has not requested or indicated either need.
 - **L3 carve:** direct nearest-center Voronoi in RAS, matching agent_dev product
   logic. IDs come either from the user in major mode or from the agent's
   four-view semantic inference.
+- **Candidate history:** keep source, carve attempts, and nnInteractive outputs
+  as separate segments with `overwrite=False`. Retry trims from the unchanged
+  source; Bridge writes are not guaranteed to enter Segment Editor's undo stack.
 - **Resample after trim:** L3 labels include points selected for removal. Generate
   a fresh positive cloud on the trimmed segment before L4 nnInteractive.
 - **Shared sampler:** L3 action and L4 nnI both consume
   `backends.common.fps_lloyd`; do not fork the algorithm.
 - **Marker sizing:** sampled spheres use absolute world-space diameter. By
   default their combined nominal sphere volume is 1% of segment volume,
-  divided across `n_points` and clamped to 2–15 mm diameter.
+  divided across `n_points` and clamped to 2–15 mm diameter. Numeric IDs are
+  camera-facing world-space text, so labels scale with the spheres during zoom
+  instead of remaining fixed in screen pixels. Those IDs follow the markups
+  node's visibility (Data-panel eye and per-point visibility).
 - **Local evolution memory:** at the start of a task, read any notes under
   `agent/memory/`. During work, append confirmed bugs and fixes to `bugs.md`,
   explicit user preferences to `preferences.md`, and reusable workflow patterns

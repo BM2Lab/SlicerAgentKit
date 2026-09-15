@@ -260,6 +260,55 @@ __result__ = _pca.set_pca_view(
     return resp["result"]
 
 
+@ns.action(
+    "Atomically capture one PCA-framed segment plus an explicit markups "
+    "allowlist. Hides all other display content and custom point labels, then "
+    "restores the prior scene by default."
+)
+async def capture_segment_review(
+    session: SlicerSession,
+    output_path: str,
+    volume_id: str,
+    seg_node_id: str,
+    segment_name: str,
+    markups_ids: list[str] | None = None,
+    camera_zoom: float = 1.0,
+    fit_margin: float = 1.12,
+    segment_opacity_3d: float = 0.3,
+    white_background: bool = True,
+    clean_chrome: bool = True,
+    restore_scene: bool = True,
+) -> dict:
+    """Migrated from: infra/tools/visualization/capture-segment-review.py"""
+    from pathlib import Path
+
+    repo = str(Path(__file__).resolve().parents[4])
+    resp = await session.run_checked(f"""
+import json as _json
+import sys
+import importlib
+_REPO = {json.dumps(repo)}
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+import backends.common.review_capture_slicer as _review
+importlib.reload(_review)
+__result__ = _review.capture_segment_review(
+    {json.dumps(output_path)},
+    {json.dumps(volume_id)},
+    {json.dumps(seg_node_id)},
+    {json.dumps(segment_name)},
+    markups_ids=_json.loads({json.dumps(json.dumps(markups_ids))}),
+    camera_zoom={float(camera_zoom)},
+    fit_margin={float(fit_margin)},
+    segment_opacity_3d={float(segment_opacity_3d)},
+    white_background={bool(white_background)},
+    clean_chrome={bool(clean_chrome)},
+    restore_scene={bool(restore_scene)},
+)
+""")
+    return resp["result"]
+
+
 @ns.action("Capture a PNG screenshot: view='3d' or view='window'")
 async def capture_screenshot(
     session: SlicerSession,

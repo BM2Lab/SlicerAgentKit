@@ -36,6 +36,13 @@ Verified in-Slicer recipes for this repo only.
 | `segment-island-stats.py` | `segmentation.segment_island_stats` | L2 connected-component QC |
 | `keep-n-islands.py` | `segmentation.keep_n_islands` | L2 keep-N cleanup |
 | `voronoi-carve-segment.py` | `segmentation.voronoi_carve_segment` | L3 selected-point cell trim |
+| `smooth-segment.py` | `segmentation.smooth_segment` | Gaussian smooth (`sigma_mm`, writes `*_smoothed`) |
+
+For review PNGs, prefer
+`visualization.capture_segment_review`: its allowlist isolates one target
+segment and the requested markups, then restores prior scene state. Use generic
+`visualization.capture_screenshot` only when the current scene visibility is
+already intentional.
 
 ## Header template
 

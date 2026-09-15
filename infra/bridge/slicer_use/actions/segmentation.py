@@ -179,3 +179,45 @@ __result__ = _carve_slicer.carve_segment_by_markups(
 )
 """)
     return resp["result"]
+
+
+@ns.action(
+    "Gaussian-smooth a segment. sigma_mm (default 1.0) is converted to per-axis "
+    "voxels from the volume spacing, then thresholded at 0.5. Writes a separate "
+    "*_smoothed candidate by default; set overwrite=False to keep prior results."
+)
+async def smooth_segment(
+    session: SlicerSession,
+    volume_id: str,
+    seg_node_id: str,
+    segment_name: str,
+    sigma_mm: float = 1.0,
+    output_segment_name: str | None = None,
+    overwrite: bool = True,
+    ensure_closed_surface: bool = True,
+) -> dict:
+    """Migrated from: infra/tools/segmentation/smooth-segment.py"""
+    resp = await session.run_checked(f"""
+import json as _json
+import sys
+import importlib
+_REPO = {json.dumps(_REPO)}
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+import backends.common.smooth as _smooth
+import backends.common.smooth_slicer as _smooth_slicer
+importlib.reload(_smooth)
+importlib.reload(_smooth_slicer)
+__result__ = _smooth_slicer.smooth_segment(
+    {json.dumps(volume_id)},
+    {json.dumps(seg_node_id)},
+    {json.dumps(segment_name)},
+    sigma_mm={float(sigma_mm)},
+    output_segment_name=_json.loads(
+        {json.dumps(json.dumps(output_segment_name))}
+    ),
+    overwrite={bool(overwrite)},
+    ensure_closed_surface={bool(ensure_closed_surface)},
+)
+""")
+    return resp["result"]
