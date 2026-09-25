@@ -221,3 +221,42 @@ __result__ = _smooth_slicer.smooth_segment(
 )
 """)
     return resp["result"]
+
+
+@ns.action(
+    "Voxel-wise union of two or more segments (e.g. source + nnInteractive output). "
+    "Inputs stay unchanged; writes *_union by default; set overwrite=False to keep "
+    "prior results. Returns per-input voxels not covered by the others."
+)
+async def union_segments(
+    session: SlicerSession,
+    volume_id: str,
+    seg_node_id: str,
+    segment_names: str | list,
+    output_segment_name: str | None = None,
+    overwrite: bool = True,
+    ensure_closed_surface: bool = True,
+) -> dict:
+    """Migrated from: infra/tools/segmentation/union-segments.py"""
+    names = json.loads(segment_names) if isinstance(segment_names, str) else list(segment_names)
+    resp = await session.run_checked(f"""
+import json as _json
+import sys
+import importlib
+_REPO = {json.dumps(_REPO)}
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+import backends.common.union_slicer as _union_slicer
+importlib.reload(_union_slicer)
+__result__ = _union_slicer.union_segments(
+    {json.dumps(volume_id)},
+    {json.dumps(seg_node_id)},
+    _json.loads({json.dumps(json.dumps(names))}),
+    output_segment_name=_json.loads(
+        {json.dumps(json.dumps(output_segment_name))}
+    ),
+    overwrite={bool(overwrite)},
+    ensure_closed_surface={bool(ensure_closed_surface)},
+)
+""")
+    return resp["result"]

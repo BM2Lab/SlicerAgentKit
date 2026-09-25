@@ -8,7 +8,7 @@ import json
 from ..controller.service import controller
 from ..slicer.session import SlicerSession
 
-ns = controller.namespace("volume", "Volume inventory and metadata")
+ns = controller.namespace("volume", "Volume loading, inventory and metadata")
 
 
 @ns.action("List volume nodes in the scene")
@@ -42,6 +42,32 @@ __result__ = {{
     "dimensions": list(img.GetDimensions()),
     "scalar_type": img.GetScalarTypeAsString(),
     "scalar_range": [sr[0], sr[1]],
+}}
+""")
+    return resp["result"]
+
+
+@ns.action("Load a volume file (NIfTI/NRRD/...) into the scene; returns id, name, dimensions, spacing")
+async def load_volume(session: SlicerSession, path: str, name: str = "", show: bool = True) -> dict:
+    """Migrated from: infra/tools/volumes/load-volume.py"""
+    resp = await session.run_checked(f"""
+import os
+import slicer
+path = os.path.abspath(os.path.expanduser({json.dumps(path)}))
+if not os.path.isfile(path):
+    raise FileNotFoundError(path)
+props = {{"show": {bool(show)!r}}}
+name = {json.dumps(name)}
+if name:
+    props["name"] = name
+node = slicer.util.loadVolume(path, properties=props)
+img = node.GetImageData()
+__result__ = {{
+    "id": node.GetID(),
+    "name": node.GetName(),
+    "path": path,
+    "dimensions": list(img.GetDimensions()),
+    "spacing": list(node.GetSpacing()),
 }}
 """)
     return resp["result"]

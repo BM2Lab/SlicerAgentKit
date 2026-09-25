@@ -62,6 +62,7 @@ python3 infra/inject.py --list
 python3 infra/inject.py --list volume
 
 python3 infra/inject.py scene.get_scene_state
+python3 infra/inject.py volume.load_volume path=/path/to/image.nii.gz
 python3 infra/inject.py volume.list_volumes
 python3 infra/inject.py volume.get_volume_info node_id=vtkMRMLScalarVolumeNode1
 python3 infra/inject.py segmentation.list_segmentation_nodes

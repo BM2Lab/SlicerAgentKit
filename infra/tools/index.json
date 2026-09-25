@@ -58,6 +58,20 @@
       "verified": "2026-09-10"
     },
     {
+      "id": "volumes/load-volume",
+      "file": "volumes/load-volume.py",
+      "category": "volumes",
+      "description": "Load a volume file (NIfTI/NRRD/...) into the scene; returns {id,name,path,dimensions,spacing}",
+      "tags": [
+        "volume",
+        "load",
+        "file",
+        "add data"
+      ],
+      "action": "volume.load_volume",
+      "verified": "2026-09-25"
+    },
+    {
       "id": "segmentation/list-segments",
       "file": "segmentation/list-segments.py",
       "category": "segmentation",
@@ -126,6 +140,21 @@
       ],
       "action": "segmentation.smooth_segment",
       "verified": "2026-09-15"
+    },
+    {
+      "id": "segmentation/union-segments",
+      "file": "segmentation/union-segments.py",
+      "category": "segmentation",
+      "description": "Voxel-wise union of two or more segments; write *_union (inputs unchanged)",
+      "tags": [
+        "union",
+        "combine",
+        "logical or",
+        "merge",
+        "nnInteractive"
+      ],
+      "action": "segmentation.union_segments",
+      "verified": "2026-09-25"
     },
     {
       "id": "visualization/set-layout",
@@ -298,6 +327,21 @@
       ],
       "action": "backend.nni_refine_segment",
       "verified": "2026-09-11"
+    },
+    {
+      "id": "automation/module-call",
+      "file": "automation/module-call.py",
+      "category": "automation",
+      "description": "Generic call into module logic/widget, a node, the scene or slicer.util; non-JSON results kept as obj:<handle>",
+      "tags": [
+        "module",
+        "logic",
+        "extension",
+        "generic",
+        "call"
+      ],
+      "action": "module.call",
+      "verified": "2026-09-25"
     }
   ]
 }

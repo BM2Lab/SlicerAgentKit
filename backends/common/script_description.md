@@ -15,6 +15,8 @@
 | `voronoi_carve_slicer.py` | live | MRML/markups glue; Bridge `segmentation.voronoi_carve_segment` | inside Slicer |
 | `smooth.py` | live | Gaussian mask smooth (mm sigma → voxel sigma, 0.5 threshold) | any + scipy |
 | `smooth_slicer.py` | live | MRML glue; Bridge `segmentation.smooth_segment` | inside Slicer |
+| `union_slicer.py` | live | MRML glue; Bridge `segmentation.union_segments` (voxel OR of ≥2 segments → `*_union`) | inside Slicer |
+| `module_call_slicer.py` | live | MRML glue; Bridge `module.call` — generic call into module logic/widget, node, scene or slicer.util; stores non-JSON results as handles | inside Slicer |
 
 Source: Eval `corruption.sample_fps_lloyd_points`, `run_trajectory._img_to_kji` /
 `voxel_spacing_kji`; L2 islands from agent_dev `mask_stats` + Eval `refine_common`

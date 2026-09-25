@@ -91,8 +91,14 @@ the vocabulary tree.
 
 ### 2. Load a volume
 
-Load the volume through Slicer’s **File → Add Data** interface. A Bridge load
-action has not yet been migrated.
+Load the volume through the Bridge and record the returned `id` for later
+steps (the user may also load it via **File → Add Data**):
+
+```bash
+python3 infra/inject.py volume.load_volume path=/path/to/image.nii.gz
+```
+
+Optional: `name=<display name>`, `show=False` (skip showing it in slice views).
 
 ### 3. Generate the VoxTell premise
 
@@ -317,6 +323,21 @@ python3 infra/inject.py backend.nni_refine_segment \
   output_segment_name='left atrium_trimmed_refined' \
   overwrite=False
 ```
+
+If the refined mask drops real anatomy present in the source, combine them
+(inputs stay unchanged; returns voxels unique to each input):
+
+```bash
+python3 infra/inject.py segmentation.union_segments \
+  volume_id=vtkMRMLScalarVolumeNode1 \
+  seg_node_id=vtkMRMLSegmentationNode1 \
+  'segment_names=["left atrium_trimmed","left atrium_trimmed_refined"]' \
+  output_segment_name='left atrium_union' \
+  overwrite=False
+```
+
+Skip the union when the refined mask already covers the target: it re-adds the
+source's rough or erroneous voxels.
 
 Keep refinement non-destructive as well. If the user rejects it, hide the
 `*_refined` candidate and return to the accepted source or trimmed segment;

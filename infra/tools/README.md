@@ -22,10 +22,10 @@ Verified in-Slicer recipes for this repo only.
 | Folder | Contents |
 |--------|----------|
 | `scene/` | MRML scene / node listing |
-| `volumes/` | Volume inventory + metadata |
+| `volumes/` | Volume loading, inventory + metadata |
 | `segmentation/` | Segment inventory, L2 island cleanup, L3 Voronoi trim |
 | `visualization/` | Camera, opacity, screenshots |
-| `automation/` | Launch / IPC helpers (optional) |
+| `automation/` | Launch / IPC helpers; generic `module.call` into module logic (optional) |
 | `snippets/` | Short markdown patterns |
 
 ## Segmentation tools
