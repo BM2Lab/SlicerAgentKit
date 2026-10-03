@@ -53,6 +53,9 @@ SOCK_PATH      = os.environ.get("SLICER_SOCK",      "/tmp/slicer_agent.sock")
 PUSH_SOCK_PATH = os.environ.get("SLICER_PUSH_SOCK", "/tmp/slicer_agent_push.sock")
 _LOG_PATH      = os.environ.get("SLICER_BOOTSTRAP_LOG", "")
 PUSH_LOG_PATH  = os.environ.get("SLICER_PUSH_LOG",  "/tmp/slicer_push.jsonl")
+# Optional request log (JSONL, one line per socket request); unset = off.
+REQUEST_LOG_PATH = os.environ.get("SLICER_REQUEST_LOG", "")
+EXEC_TIMEOUT_S = 60.0
 
 # Persistent namespace — survives across all requests
 _globs: dict = {"slicer": slicer, "qt": qt}
@@ -63,6 +66,34 @@ _exec_queue: queue.Queue = queue.Queue()
 # Push clients
 _push_clients: list = []
 _push_lock = threading.Lock()
+
+
+_request_log_lock = threading.Lock()
+
+
+def _log_request(req: dict, t0: float, t1: float, error, result) -> None:
+    """Append one request record: timing, outcome and a fingerprint of the code (not the code)."""
+    if not REQUEST_LOG_PATH:
+        return
+    import hashlib
+    code = req.get("code", "") or ""
+    rec = {
+        "ts_start": round(t0, 3),
+        "duration_s": round(t1 - t0, 3),
+        "id": req.get("id"),
+        "action": req.get("action") or "raw",
+        "code_sha1": hashlib.sha1(code.encode("utf-8", "replace")).hexdigest()[:12],
+        "code_len": len(code),
+        "ok": error is None,
+        "error_head": None if error is None else str(error).strip().splitlines()[-1][:300],
+        # main_thread_exec returns empty after EXEC_TIMEOUT_S while the work keeps running
+        "timed_out": error is None and result is None and (t1 - t0) >= EXEC_TIMEOUT_S - 0.05,
+    }
+    try:
+        with _request_log_lock, open(REQUEST_LOG_PATH, "a") as f:
+            f.write(json.dumps(rec) + "\n")
+    except OSError:
+        pass
 
 
 def _log(msg: str):
@@ -228,7 +259,7 @@ def _drain_exec_queue():
         done_event.set()
 
 
-def main_thread_exec(code: str, timeout: float = 60.0) -> tuple:
+def main_thread_exec(code: str, timeout: float = EXEC_TIMEOUT_S) -> tuple:
     """
     Submit code for execution on the Qt main thread and block until done.
     Safe to call from any background thread.
@@ -259,7 +290,9 @@ def handle(conn: socket.socket):
                     conn.sendall(json.dumps(resp).encode() + b"\n")
                     continue
 
+                t0 = time.time()
                 result, stdout, error = main_thread_exec(req["code"])
+                _log_request(req, t0, time.time(), error, result)
                 resp = {
                     "id":     req["id"],
                     "result": result,

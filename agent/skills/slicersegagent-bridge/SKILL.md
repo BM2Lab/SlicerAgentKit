@@ -30,6 +30,8 @@ machine paths into the repo.
 | `SLICERSEG_CACHE` | no | default `<repo>/cache` |
 | `SLICER_SOCK` | no | default `/tmp/slicer_agent.sock` |
 | `SLICER_PUSH_SOCK` | no | default `/tmp/slicer_agent_push.sock` |
+| `SLICERSEG_ACTION_LOG` | no | JSONL path; `inject.py` appends one line per action (timing, ok/error, socket round trips). Unset = off. `SLICERSEG_LOG_TAG` labels the lines |
+| `SLICER_REQUEST_LOG` | no | JSONL path read by Slicer at start; the Bridge appends one line per socket request (action name, timing, ok/error, timeout flag, code hash). Unset = off |
 
 There is **no** default Slicer install path. Each agent/machine must pass one.
 

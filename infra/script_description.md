@@ -25,6 +25,15 @@ python3 infra/start_slicer.py --slicer-bin "$SLICER_BIN"
 
 Never `--no-main-window`. Socket: `/tmp/slicer_agent.sock` (or `--sock`).
 
+## Call logs (optional)
+
+Both are JSONL and off unless the variable is set:
+
+| variable | written by | one line per |
+|---|---|---|
+| `SLICERSEG_ACTION_LOG` (+ `SLICERSEG_LOG_TAG`) | `inject.py` | action call: name, kwargs (truncated), duration, ok/error, socket round trips |
+| `SLICER_REQUEST_LOG` (set before `start_slicer.py`) | Bridge request socket in Slicer | request: action name (`raw` if not sent by `inject.py`), duration, ok/error, `timed_out` (the socket answers empty after 60 s while the work continues), code hash |
+
 Agent skill (keep updated): `prompts/skills/slicersegagent-bridge/SKILL.md`.
 
 ## Stage-1 actions

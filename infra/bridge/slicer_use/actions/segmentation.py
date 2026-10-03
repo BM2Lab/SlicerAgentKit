@@ -83,6 +83,75 @@ __result__ = _isl.segment_island_stats(
 
 
 @ns.action(
+    "Cross-section morphometry of a segment along a plane (axial | coronal | sagittal): largest "
+    "cross-section (slice, area, centre RAS) and longest in-plane diameter with the longest "
+    "perpendicular chord (lengths in mm, end points in RAS). Read-only."
+)
+async def segment_cross_section(
+    session: SlicerSession,
+    volume_id: str,
+    seg_node_id: str,
+    segment_name: str,
+    plane: str = "axial",
+    only_largest_component: bool = False,
+    return_areas: bool = False,
+) -> dict:
+    """Migrated from: infra/tools/segmentation/segment-cross-section.py"""
+    resp = await session.run_checked(f"""
+import sys
+import importlib
+_REPO = {json.dumps(_REPO)}
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+import backends.common.cross_section as _cs
+import backends.common.cross_section_slicer as _css
+importlib.reload(_cs)
+importlib.reload(_css)
+__result__ = _css.segment_cross_section(
+    {json.dumps(volume_id)},
+    {json.dumps(seg_node_id)},
+    {json.dumps(segment_name)},
+    plane={json.dumps(plane)},
+    only_largest_component={bool(only_largest_component)},
+    return_areas={bool(return_areas)},
+)
+""")
+    return resp["result"]
+
+
+@ns.action(
+    "Voxel overlap of one segment with each of several segments in the same segmentation: shared "
+    "voxels, share of the reference covered and share of each other segment covered. Read-only."
+)
+async def segment_overlap(
+    session: SlicerSession,
+    volume_id: str,
+    seg_node_id: str,
+    segment_name: str,
+    other_segment_names: str | list,
+) -> dict:
+    """Migrated from: infra/tools/segmentation/segment-overlap.py"""
+    names = json.loads(other_segment_names) if isinstance(other_segment_names, str) else list(other_segment_names)
+    resp = await session.run_checked(f"""
+import json as _json
+import sys
+import importlib
+_REPO = {json.dumps(_REPO)}
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+import backends.common.overlap_slicer as _ov
+importlib.reload(_ov)
+__result__ = _ov.segment_overlap(
+    {json.dumps(volume_id)},
+    {json.dumps(seg_node_id)},
+    {json.dumps(segment_name)},
+    _json.loads({json.dumps(json.dumps(names))}),
+)
+""")
+    return resp["result"]
+
+
+@ns.action(
     "Keep the N largest connected components of a segment (default N=1). "
     "Returns before/after island stats + text for the agent. L2 islands removal."
 )

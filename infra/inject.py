@@ -30,6 +30,9 @@ Examples:
   # Prefer the path printed by start_slicer.py under cache/scratch/
   python3 inject.py --log
   python3 inject.py --log 50 --filter vtk_warning
+
+Optional action log (JSONL, one line per action call; unset = off):
+  SLICERSEG_ACTION_LOG=/path/actions.jsonl   (+ SLICERSEG_LOG_TAG to label the lines)
 """
 import ast
 import json
@@ -39,6 +42,7 @@ import uuid
 from pathlib import Path
 import datetime
 import os
+import time
 
 # Ensure inject.py can import sibling load_env_local when run as script.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -49,6 +53,9 @@ load_env_local()
 SOCK_PATH = "/tmp/slicer_agent.sock"
 PUSH_SOCK_PATH = "/tmp/slicer_agent_push.sock"
 PUSH_LOG_PATH = os.environ.get("SLICER_PUSH_LOG", "/tmp/slicer_push.jsonl")
+ACTION_LOG_PATH = os.environ.get("SLICERSEG_ACTION_LOG", "")
+_CURRENT_ACTION = None          # sent with each request so the Slicer-side log can attribute it
+_RPC_STATS = {"calls": 0, "seconds": 0.0}
 sys.path.insert(0, str(Path(__file__).resolve().parent / "bridge"))
 
 import slicer_use.actions  # noqa: E402  — triggers all registrations
@@ -76,7 +83,8 @@ def rpc(code: str) -> dict:
     except FileNotFoundError:
         print("ERROR: No Slicer session found. Run start_slicer.py first.")
         sys.exit(1)
-    req = json.dumps({"id": str(uuid.uuid4()), "code": code}).encode() + b"\n"
+    t0 = time.time()
+    req = json.dumps({"id": str(uuid.uuid4()), "code": code, "action": _CURRENT_ACTION}).encode() + b"\n"
     s.sendall(req)
     buf = b""
     while b"\n" not in buf:
@@ -86,7 +94,34 @@ def rpc(code: str) -> dict:
             sys.exit(1)
         buf += chunk
     s.close()
+    _RPC_STATS["calls"] += 1
+    _RPC_STATS["seconds"] += time.time() - t0
     return json.loads(buf.split(b"\n", 1)[0])
+
+
+def _jsonable(v, limit: int = 300):
+    try:
+        txt = json.dumps(v)
+    except TypeError:
+        txt = json.dumps(repr(v))
+    return json.loads(txt) if len(txt) <= limit else txt[:limit] + "...(truncated)"
+
+
+def log_action(action: str, kwargs: dict, t0: float, ok: bool, error: str | None) -> None:
+    """Append one action record (timing, outcome, socket round trips) when SLICERSEG_ACTION_LOG is set."""
+    if not ACTION_LOG_PATH:
+        return
+    rec = {"ts_start": round(t0, 3), "duration_s": round(time.time() - t0, 3), "action": action,
+           "kwargs": {k: _jsonable(v) for k, v in kwargs.items()}, "ok": ok,
+           "error_head": None if error is None else error.strip().splitlines()[-1][:300],
+           "rpc_calls": _RPC_STATS["calls"], "rpc_s": round(_RPC_STATS["seconds"], 3),
+           "pid": os.getpid(), "tag": os.environ.get("SLICERSEG_LOG_TAG")}
+    try:
+        Path(ACTION_LOG_PATH).parent.mkdir(parents=True, exist_ok=True)
+        with open(ACTION_LOG_PATH, "a") as f:
+            f.write(json.dumps(rec) + "\n")
+    except OSError:
+        pass
 
 
 def print_list(namespace_filter: str | None = None):
@@ -252,12 +287,19 @@ def main():
 
     kw_str = ", ".join(f"{k}={v!r}" for k, v in kwargs.items())
     print(f"→ {action_name}({kw_str})")
+    global _CURRENT_ACTION
+    _CURRENT_ACTION = action_name
+    t0 = time.time()
     try:
         result = asyncio.run(_run())
-        print(f"✓ {result}")
-    except Exception as e:
-        print(f"✗ {e}")
-        sys.exit(1)
+    except BaseException as e:               # incl. SystemExit from rpc() and KeyboardInterrupt
+        log_action(action_name, kwargs, t0, False, str(e) or type(e).__name__)
+        if isinstance(e, Exception):
+            print(f"✗ {e}")
+            sys.exit(1)
+        raise
+    log_action(action_name, kwargs, t0, True, None)
+    print(f"✓ {result}")
 
 
 if __name__ == "__main__":

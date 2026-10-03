@@ -11,6 +11,9 @@
 | `review_capture_slicer.py` | live | Atomic target-segment/markups screenshot with visibility and camera restoration | inside Slicer |
 | `islands.py` | live | CC `island_volumes` / `keep_n_cc` (conn=26); agent-facing text | any + scipy |
 | `islands_slicer.py` | live | MRML glue; Bridge `segmentation.segment_island_stats` / `keep_n_islands` | inside Slicer |
+| `cross_section.py` | live | per-slice area, largest cross-section, longest in-plane diameter + perpendicular chord (mm, RAS end points) | any + scipy |
+| `cross_section_slicer.py` | live | MRML glue; Bridge `segmentation.segment_cross_section` | inside Slicer |
+| `overlap_slicer.py` | live | MRML glue; Bridge `segmentation.segment_overlap` (shared voxels of one segment with several others) | inside Slicer |
 | `voronoi_carve.py` | live | Direct RAS-space Voronoi assignment + selected-cell removal | any + scipy |
 | `voronoi_carve_slicer.py` | live | MRML/markups glue; Bridge `segmentation.voronoi_carve_segment` | inside Slicer |
 | `smooth.py` | live | Gaussian mask smooth (mm sigma → voxel sigma, 0.5 threshold) | any + scipy |

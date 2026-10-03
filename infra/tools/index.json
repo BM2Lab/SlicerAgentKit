@@ -342,6 +342,34 @@
       ],
       "action": "module.call",
       "verified": "2026-09-25"
+    },
+    {
+      "id": "segmentation/segment-cross-section",
+      "file": "segmentation/segment-cross-section.py",
+      "category": "segmentation",
+      "description": "Per-slice cross-sections of a segment: largest cross-section, longest in-plane diameter and perpendicular chord (RAS end points)",
+      "tags": [
+        "morphometry",
+        "cross-section",
+        "diameter",
+        "measurement"
+      ],
+      "action": "segmentation.segment_cross_section",
+      "verified": "2026-10-02"
+    },
+    {
+      "id": "segmentation/segment-overlap",
+      "file": "segmentation/segment-overlap.py",
+      "category": "segmentation",
+      "description": "Voxel overlap of one segment with each of several segments (shared voxels, share of each)",
+      "tags": [
+        "overlap",
+        "containment",
+        "QC",
+        "location"
+      ],
+      "action": "segmentation.segment_overlap",
+      "verified": "2026-10-02"
     }
   ]
 }
