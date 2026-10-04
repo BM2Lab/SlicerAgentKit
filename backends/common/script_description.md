@@ -14,6 +14,9 @@
 | `cross_section.py` | live | per-slice area, largest cross-section, longest in-plane diameter + perpendicular chord (mm, RAS end points) | any + scipy |
 | `cross_section_slicer.py` | live | MRML glue; Bridge `segmentation.segment_cross_section` | inside Slicer |
 | `overlap_slicer.py` | live | MRML glue; Bridge `segmentation.segment_overlap` (shared voxels of one segment with several others) | inside Slicer |
+| `morph.py` | live | morphological closing with a radius in mm (ellipsoid per spacing), optional hole fill | any + scipy |
+| `morph_slicer.py` | live | MRML glue; Bridge `segmentation.close_segment` | inside Slicer |
+| `stl_export_slicer.py` | live | Bridge `segmentation.export_segment_stl`: one segment → STL (LPS/RAS) + mesh check (watertight, shells, volume) | inside Slicer |
 | `voronoi_carve.py` | live | Direct RAS-space Voronoi assignment + selected-cell removal | any + scipy |
 | `voronoi_carve_slicer.py` | live | MRML/markups glue; Bridge `segmentation.voronoi_carve_segment` | inside Slicer |
 | `smooth.py` | live | Gaussian mask smooth (mm sigma → voxel sigma, 0.5 threshold) | any + scipy |

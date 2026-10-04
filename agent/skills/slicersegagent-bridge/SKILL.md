@@ -39,7 +39,9 @@ There is **no** default Slicer install path. Each agent/machine must pass one.
 
 ```bash
 # from SlicerSegAgent/
-pkill -f Slicer || true
+# Reuse a running session: if the Bridge answers, do NOT start (or kill) anything.
+python3 infra/inject.py scene.get_scene_state >/dev/null 2>&1 && echo "Bridge already running" && exit 0
+# Stale sockets from a crashed session (no Bridge answered) can be removed:
 rm -f /tmp/slicer_agent.sock /tmp/slicer_agent_push.sock
 
 export DISPLAY=:1   # adjust for the host

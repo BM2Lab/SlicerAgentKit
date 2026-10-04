@@ -370,6 +370,34 @@
       ],
       "action": "segmentation.segment_overlap",
       "verified": "2026-10-02"
+    },
+    {
+      "id": "segmentation/close-segment",
+      "file": "segmentation/close-segment.py",
+      "category": "segmentation",
+      "description": "Morphological closing of a segment (radius in mm): bridges narrow gaps, fills small holes; islands before/after",
+      "tags": [
+        "closing",
+        "morphology",
+        "gaps",
+        "holes"
+      ],
+      "action": "segmentation.close_segment",
+      "verified": "2026-10-04"
+    },
+    {
+      "id": "segmentation/export-segment-stl",
+      "file": "segmentation/export-segment-stl.py",
+      "category": "segmentation",
+      "description": "Export one segment's closed surface to an STL file (LPS or RAS) and check the written mesh (watertight, shells, volume)",
+      "tags": [
+        "export",
+        "stl",
+        "mesh",
+        "3d print"
+      ],
+      "action": "segmentation.export_segment_stl",
+      "verified": "2026-10-04"
     }
   ]
 }

@@ -329,3 +329,75 @@ __result__ = _union_slicer.union_segments(
 )
 """)
     return resp["result"]
+
+
+@ns.action(
+    "Morphological closing of a segment: dilation then erosion with an ellipsoid of radius_mm (per-axis "
+    "voxels from the spacing). Bridges gaps narrower than ~2x radius and fills small holes without growing "
+    "the outline; fill_holes=True also fills enclosed cavities. Writes *_closed by default; reports islands "
+    "before/after."
+)
+async def close_segment(
+    session: SlicerSession,
+    volume_id: str,
+    seg_node_id: str,
+    segment_name: str,
+    radius_mm: float = 1.0,
+    fill_holes: bool = False,
+    output_segment_name: str | None = None,
+    overwrite: bool = True,
+) -> dict:
+    """Migrated from: infra/tools/segmentation/close-segment.py"""
+    resp = await session.run_checked(f"""
+import json as _json
+import sys
+import importlib
+_REPO = {json.dumps(_REPO)}
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+import backends.common.morph as _m
+import backends.common.morph_slicer as _ms
+importlib.reload(_m)
+importlib.reload(_ms)
+__result__ = _ms.close_segment(
+    {json.dumps(volume_id)},
+    {json.dumps(seg_node_id)},
+    {json.dumps(segment_name)},
+    radius_mm={float(radius_mm)},
+    fill_holes={bool(fill_holes)},
+    output_segment_name=_json.loads({json.dumps(json.dumps(output_segment_name))}),
+    overwrite={bool(overwrite)},
+)
+""")
+    return resp["result"]
+
+
+@ns.action(
+    "Export ONE segment's closed surface to an STL file at output_path (binary; coordinate_system LPS "
+    "(default, like Slicer's own export) or RAS), then read it back and check it: triangles, watertight "
+    "(no open/non-manifold edges), number of separate shells, mesh volume vs the segment's voxel volume, bounds."
+)
+async def export_segment_stl(
+    session: SlicerSession,
+    seg_node_id: str,
+    segment_name: str,
+    output_path: str,
+    coordinate_system: str = "LPS",
+) -> dict:
+    """Migrated from: infra/tools/segmentation/export-segment-stl.py"""
+    resp = await session.run_checked(f"""
+import sys
+import importlib
+_REPO = {json.dumps(_REPO)}
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+import backends.common.stl_export_slicer as _se
+importlib.reload(_se)
+__result__ = _se.export_segment_stl(
+    {json.dumps(seg_node_id)},
+    {json.dumps(segment_name)},
+    {json.dumps(output_path)},
+    coordinate_system={json.dumps(coordinate_system)},
+)
+""")
+    return resp["result"]

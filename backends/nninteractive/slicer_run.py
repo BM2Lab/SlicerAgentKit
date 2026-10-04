@@ -182,7 +182,7 @@ def run_nni_refine_segment(
             py, repo_root=_REPO, extra={"NNI_MODEL_DIR": md or ""}
         )
         proc = subprocess.run(
-            cmd, capture_output=True, text=True, env=env, check=False
+            cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env, check=False
         )
         if proc.returncode != 0:
             raise RuntimeError(
