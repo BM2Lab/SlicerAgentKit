@@ -36,6 +36,7 @@ def sample_segment_points(
     world_space_labels: bool = True,
     label_height_mm: Optional[float] = None,
     ensure_closed_surface: bool = True,
+    describe_cells: bool = True,
 ) -> dict:
     import slicer
 
@@ -145,6 +146,11 @@ def sample_segment_points(
         if not segmentation.ContainsRepresentation(closed):
             seg.CreateClosedSurfaceRepresentation()
 
+    cells, cells_text = [], ""
+    if describe_cells:
+        from backends.common.voronoi_carve import describe_voronoi_cells
+        cells, cells_text = describe_voronoi_cells(mask, affine, points)
+
     return {
         "status": "ok",
         "volume_id": volume_id,
@@ -167,6 +173,8 @@ def sample_segment_points(
         "segment_volume_mm3": segment_volume_mm3,
         "segment_opacity_3d": float(segment_opacity_3d),
         "points": points,
+        "cells": cells,
+        "text": cells_text,
         "signal": "points_sampled",
         "voxel_count": int(mask.sum()),
     }

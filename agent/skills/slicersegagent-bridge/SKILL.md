@@ -48,13 +48,15 @@ export DISPLAY=:1   # adjust for the host
 export SLICER_BIN=/absolute/path/to/Slicer   # REQUIRED
 
 python3 infra/start_slicer.py --slicer-bin "$SLICER_BIN"
-# equivalent: SLICER_BIN=… python3 infra/start_slicer.py
 ```
+The launcher returns once the Bridge socket answers (seconds); Slicer keeps running in its own
+session with its output in `cache/scratch/slicer_stdout_*.log`, so it survives the calling shell.
+Run it in the foreground — no `&`, `nohup` or `systemd-run` needed.
 
 Quit:
 
 ```bash
-echo '{"id":"x","code":"slicer.app.quit()"}' | nc -U /tmp/slicer_agent.sock
+echo '{"id":"x","code":"slicer.app.quit()"}' | timeout 5 nc -U /tmp/slicer_agent.sock
 rm -f /tmp/slicer_agent.sock /tmp/slicer_agent_push.sock
 ```
 
@@ -72,6 +74,31 @@ python3 infra/inject.py volume.get_volume_info node_id=vtkMRMLScalarVolumeNode1
 python3 infra/inject.py segmentation.list_segmentation_nodes
 python3 infra/inject.py segmentation.list_segments seg_node_id=vtkMRMLSegmentationNode1
 ```
+
+### Driving any module panel (`module.call`, `module.call_batch`)
+
+Installed modules and extensions without their own actions are driven like a user would: through
+their widgets. `target` is `logic:<Module>`, `widget:<Module>`, `node:<id>`, `obj:<handle>`, `scene`,
+`util` or `app`, optionally followed by path steps:
+- `.<attribute>` — a Python attribute (e.g. a scripted widget's sub-panel);
+- `#<objectName>` — a named Qt child searched under the previous step (scope it to its panel when
+  two panels reuse a name).
+```bash
+M="python3 infra/inject.py module.call"
+$M target=util method=selectModule 'args=["<Module>"]'          # unknown names are an error
+$M target=widget:<Module> method=__getattribute__ 'args=["<sub-panel>"]'   # lists its members
+$M 'target=widget:<Module>.<subPanel>.<Selector>' method=setCurrentNode 'args=["node:<id>"]'
+$M 'target=widget:<Module>#<GroupBox>#<Button>' method=click
+$M 'target=widget:<Module>#<SpinBox>' method=value              # Qt properties are read like this
+```
+Module names match case-insensitively. A property is read by naming it with no args; set it with its
+setter (`setValue`, `setChecked`). Fill a panel in one request with `module.call_batch
+'calls=[{"target":...,"method":...,"args":[...]}, ...]'` — later calls may use handles stored by
+earlier ones (`store_as`); it stops at the first error and reports which call failed.
+
+Long calls: a request returns `✓ None` after ~60 s while Slicer keeps working, and other requests wait
+until it is done. Sleep in your own shell (`sleep 30`) and then check, rather than polling every few
+seconds.
 
 ## Segment visibility / 3D render
 
@@ -117,6 +144,13 @@ python3 infra/inject.py visualization.capture_segment_review \
 ```
 
 `look_from_axis` (via `set_named_view`) remains available for quick axis looks.
+To frame several segments for a reader (e.g. the final view of a task):
+```bash
+python3 infra/inject.py visualization.frame_3d seg_node_id=<seg> \
+  'segment_names=["<a>","<b>"]' look_from=anterior elevation_deg=20
+```
+`look_from` is a named side or a RAS vector (camera side). A thin surface seen edge-on is a line: look
+from a direction oblique to it. Layouts: `visualization.set_layout layout=four_up|four_up_table|3d_table|3d_only`.
 Prefer writing under `cache/agent_view/` (gitignored).
 The review action hides every non-allowlisted display object and custom point
 label, captures, and restores the scene. Pass `restore_scene=False` only when
@@ -176,6 +210,7 @@ FPS+Lloyd lives in `backends/common/` (shared L3/L4).
 ## Cursor / sandbox notes
 
 - Agent shells often have **`DISPLAY` unset** — set it explicitly.
+- `capture_segment_review ... restore_scene=False` leaves the other segments hidden in 3D; re-show what you need afterwards.
 - Launch/RPC needs host permissions (Unix sockets + X11); sandboxed runs may fail without elevated permissions.
 - Grow capabilities only via `infra/tools` → `@ns.action` under `infra/bridge`. Do not invent parallel helper CLIs.
 

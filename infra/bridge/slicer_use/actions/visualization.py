@@ -13,13 +13,15 @@ ns = controller.namespace(
 )
 
 
-@ns.action("Switch the Slicer layout (four_up | 3d_only | red_only)")
+@ns.action("Switch the Slicer layout (four_up | four_up_table | 3d_table | 3d_only | red_only)")
 async def set_layout(session: SlicerSession, layout: str = "3d_only") -> str:
     """Migrated from: infra/tools/visualization/set-layout.py"""
     resp = await session.run_checked(f"""
 import slicer
 _LAYOUTS = {{
     "four_up": slicer.vtkMRMLLayoutNode.SlicerLayoutFourUpView,
+    "four_up_table": slicer.vtkMRMLLayoutNode.SlicerLayoutFourUpTableView,
+    "3d_table": slicer.vtkMRMLLayoutNode.SlicerLayout3DTableView,
     "3d_only": slicer.vtkMRMLLayoutNode.SlicerLayoutOneUp3DView,
     "red_only": slicer.vtkMRMLLayoutNode.SlicerLayoutOneUpRedSliceView,
 }}
@@ -304,6 +306,51 @@ __result__ = _review.capture_segment_review(
     white_background={bool(white_background)},
     clean_chrome={bool(clean_chrome)},
     restore_scene={bool(restore_scene)},
+)
+""")
+    return resp["result"]
+
+
+@ns.action(
+    "View preset: frame the listed segments in the 3D view. look_from = anterior | posterior | "
+    "left | right | superior | inferior or a RAS vector (camera side, e.g. oblique to a cut "
+    "surface: normal + an in-plane axis); optional azimuth/elevation offsets; shows the listed "
+    "segments (hide_other_segments to hide the rest). Builds closed surfaces if missing."
+)
+async def frame_3d(
+    session: SlicerSession,
+    seg_node_id: str,
+    segment_names: str | list,
+    look_from: str | list = "anterior",
+    azimuth_deg: float = 0.0,
+    elevation_deg: float = 0.0,
+    fit_margin: float = 0.8,
+    hide_other_segments: bool = False,
+) -> dict:
+    """backends/common/frame_view_slicer.py"""
+    from pathlib import Path
+
+    repo = str(Path(__file__).resolve().parents[4])
+    names = json.loads(segment_names) if isinstance(segment_names, str) and segment_names.startswith("[") else segment_names
+    names = [names] if isinstance(names, str) else names
+    lf = json.loads(look_from) if isinstance(look_from, str) and look_from.startswith("[") else look_from
+    resp = await session.run_checked(f"""
+import json as _json
+import sys
+import importlib
+_REPO = {json.dumps(repo)}
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+import backends.common.frame_view_slicer as _fv
+importlib.reload(_fv)
+__result__ = _fv.frame_3d(
+    {json.dumps(seg_node_id)},
+    _json.loads({json.dumps(json.dumps(names))}),
+    look_from=_json.loads({json.dumps(json.dumps(lf))}),
+    azimuth_deg={float(azimuth_deg)},
+    elevation_deg={float(elevation_deg)},
+    fit_margin={float(fit_margin)},
+    hide_other_segments={bool(hide_other_segments)},
 )
 """)
     return resp["result"]

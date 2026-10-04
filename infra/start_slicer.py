@@ -161,8 +161,17 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  bootstrap={BOOTSTRAP}")
     print(f"  sock={sock_path}")
     print(f"  push log → {push_log_path}")
+    # Detach: own session (survives the caller's shell / tool being torn down) and its own
+    # output file (an inherited stdout pipe keeps the caller's command from returning).
+    slicer_log_path = push_log_dir / f"slicer_stdout_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}.log"
+    print(f"  slicer output → {slicer_log_path}")
+    slicer_log = open(slicer_log_path, "ab")
     subprocess.Popen(
         [str(slicer_bin), "--python-script", str(BOOTSTRAP), "--no-splash"],
+        stdin=subprocess.DEVNULL,
+        stdout=slicer_log,
+        stderr=subprocess.STDOUT,
+        start_new_session=True,
         env={
             **os.environ,
             "SLICER_SOCK": sock_path,

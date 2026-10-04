@@ -204,6 +204,12 @@ additional angles, reduce `label_height_mm`, or resample with fewer points.
 Changing `label_height_mm` affects only display size; `n_points` controls trim
 granularity.
 
+The sampling result also carries a `text` table of the points' Voronoi cells (the exact cells a
+carve removes): local radius (thickness), cell volume, adjacent IDs, degree (1 = tip, 2 = along a
+tube, ≥3 = branching cell) and hops from the thickest cell. Read it alongside the picture: on a
+vessel, the stem is the thick, low-hop chain; branches get thinner and end in degree-1 tips. Use the
+numbers to resolve labels that overlap in the image instead of guessing.
+
 Choose one of two ID-selection modes:
 
 #### Major mode: user-selected point IDs
@@ -236,6 +242,8 @@ across angles before deducing IDs. Remove a point only when it clearly lies on
 the user-named region in multiple views. Present the proposed IDs and reasoning,
 then ask the user to confirm or revise them in the live Slicer view. Keep
 uncertain points; do not perform a semantic carve without ID confirmation.
+When the request itself already names the part to keep or remove in anatomical terms (e.g. "trim the
+vessel to its trunk"), the agent may carve without a confirmation round; report the IDs and why.
 
 > Based on the requested region and the rotated views, I have a proposed set of
 > point IDs to remove. Please confirm those labels in the Slicer window or send

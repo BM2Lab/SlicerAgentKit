@@ -68,7 +68,10 @@ __result__ = _vt.run_voxtell_on_volume(
     "FPS+Lloyd sample points on a segment → markups; set 3D opacity to Eval alpha "
     "(0.3). Point count is adjustable (default 20); absolute sphere diameters "
     "share a 1% segment-volume budget. Point IDs use zoom-scalable world-space "
-    "text that follows markups visibility. Common L3/L4 tool — no keep-largest."
+    "text that follows markups visibility. Common L3/L4 tool — no keep-largest. "
+    "describe_cells (default on) adds per-point Voronoi cell facts — local radius, cell volume, "
+    "adjacent IDs, degree (1 = tip, >=3 = branching), hops from the thickest cell — as 'cells' "
+    "and a 'text' table, so carve IDs can be chosen from numbers as well as the picture."
 )
 async def sample_segment_points(
     session: SlicerSession,
@@ -86,6 +89,7 @@ async def sample_segment_points(
     world_space_labels: bool = True,
     label_height_mm: float | None = None,
     ensure_closed_surface: bool = True,
+    describe_cells: bool = True,
 ) -> dict:
     """Migrated from: backends/common/sample_points_slicer.py"""
     resp = await session.run_checked(f"""
@@ -116,6 +120,7 @@ __result__ = _sp.sample_segment_points(
         {json.dumps(json.dumps(label_height_mm))}
     ),
     ensure_closed_surface={bool(ensure_closed_surface)},
+    describe_cells={bool(describe_cells)},
 )
 """)
     return resp["result"]
