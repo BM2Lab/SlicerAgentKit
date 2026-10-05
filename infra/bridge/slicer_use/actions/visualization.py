@@ -171,7 +171,7 @@ __result__ = {{
     return resp["result"]
 
 
-@ns.action("Show/hide one segment in 2D and 3D via the segmentation display node")
+@ns.action("Show/hide one segment via the segmentation display node. Hiding clears only the overall (eye) flag, so the user can re-show it from the Data module; showing sets the 3D and 2D flags too")
 async def set_segment_visibility(
     session: SlicerSession,
     seg_node_id: str,
@@ -198,10 +198,14 @@ if dn is None:
     seg.CreateDefaultDisplayNodes()
     dn = seg.GetDisplayNode()
 vis = bool(visible)
+# Hide = only the overall flag (the eye in the Data/Segmentations modules), so a user can bring the
+# segment back with one click. Show = every flag, which also repairs a segment whose 3D/2D flags
+# were switched off elsewhere.
 dn.SetSegmentVisibility(sid, vis)
-dn.SetSegmentVisibility3D(sid, vis)
-dn.SetSegmentVisibility2DFill(sid, vis)
-dn.SetSegmentVisibility2DOutline(sid, vis)
+if vis:
+    dn.SetSegmentVisibility3D(sid, True)
+    dn.SetSegmentVisibility2DFill(sid, True)
+    dn.SetSegmentVisibility2DOutline(sid, True)
 __result__ = {{
     "seg_node_id": seg_node_id,
     "segment_name": segment_name,

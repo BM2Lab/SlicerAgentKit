@@ -65,10 +65,10 @@ def capture_segment_review(
     capture_succeeded = False
 
     try:
+        # Hide with the overall (eye) flags only: with restore_scene=False the user can bring
+        # anything back from the Data module; 3D-only flags would leave the eye ineffective.
         for display_node, _, _ in display_states:
             display_node.SetVisibility(False)
-            if hasattr(display_node, "SetVisibility3D"):
-                display_node.SetVisibility3D(False)
 
         target_display = seg_node.GetDisplayNode()
         if target_display is None:
@@ -78,9 +78,8 @@ def capture_segment_review(
         target_display.SetVisibility3D(True)
         for index in range(segmentation.GetNumberOfSegments()):
             current_id = segmentation.GetNthSegmentID(index)
-            target_display.SetSegmentVisibility3D(
-                current_id, current_id == segment_id
-            )
+            target_display.SetSegmentVisibility(current_id, current_id == segment_id)
+        target_display.SetSegmentVisibility3D(segment_id, True)
 
         for node in allowed_markups:
             display_node = node.GetDisplayNode()
@@ -187,8 +186,9 @@ def _snapshot_segment_visibility(slicer):
         visibility = {}
         for index in range(segmentation.GetNumberOfSegments()):
             segment_id = segmentation.GetNthSegmentID(index)
-            visibility[segment_id] = bool(
-                display_node.GetSegmentVisibility3D(segment_id)
+            visibility[segment_id] = (
+                bool(display_node.GetSegmentVisibility(segment_id)),
+                bool(display_node.GetSegmentVisibility3D(segment_id)),
             )
         states.append((display_node, visibility))
     return states
@@ -196,8 +196,9 @@ def _snapshot_segment_visibility(slicer):
 
 def _restore_segment_visibility(states) -> None:
     for display_node, visibility in states:
-        for segment_id, visible in visibility.items():
-            display_node.SetSegmentVisibility3D(segment_id, visible)
+        for segment_id, (visible, visible_3d) in visibility.items():
+            display_node.SetSegmentVisibility(segment_id, visible)
+            display_node.SetSegmentVisibility3D(segment_id, visible_3d)
 
 
 def _snapshot_world_label_actors(slicer):
