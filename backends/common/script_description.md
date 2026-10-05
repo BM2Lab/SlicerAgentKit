@@ -21,7 +21,7 @@
 | `voronoi_carve_slicer.py` | live | MRML/markups glue; Bridge `segmentation.voronoi_carve_segment` | inside Slicer |
 | `smooth.py` | live | Gaussian mask smooth (mm sigma → voxel sigma, 0.5 threshold) | any + scipy |
 | `smooth_slicer.py` | live | MRML glue; Bridge `segmentation.smooth_segment` | inside Slicer |
-| `union_slicer.py` | live | MRML glue; Bridge `segmentation.union_segments` (voxel OR of ≥2 segments → `*_union`) | inside Slicer |
+| `union_slicer.py` | live | MRML glue; Bridge `segmentation.union_segments` (voxel OR of ≥2 segments → `*_union`) and `segmentation.subtract_segments` (one segment minus others → `*_minus`) | inside Slicer |
 | `module_call_slicer.py` | live | MRML glue; Bridge `module.call` / `module.call_batch` — generic call into module logic/widget, node, scene or slicer.util; `.attr` / `#objectName` target paths, property reads, case-insensitive module names; stores non-JSON results as handles | inside Slicer |
 | `frame_view_slicer.py` | live | Bridge `visualization.frame_3d`: frame listed segments from a named side or RAS vector | inside Slicer |
 

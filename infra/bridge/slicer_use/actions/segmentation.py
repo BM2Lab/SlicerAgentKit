@@ -332,6 +332,49 @@ __result__ = _union_slicer.union_segments(
 
 
 @ns.action(
+    "Voxel-wise subtraction: one segment minus one or more others (e.g. an organ minus a lesion inside "
+    "it, so their contours do not overlap). Inputs stay unchanged; writes *_minus by default; set "
+    "overwrite=False to keep prior results. Returns the voxels each subtracted segment removed."
+)
+async def subtract_segments(
+    session: SlicerSession,
+    volume_id: str,
+    seg_node_id: str,
+    segment_name: str,
+    subtract_segment_names: str | list,
+    output_segment_name: str | None = None,
+    overwrite: bool = True,
+    ensure_closed_surface: bool = True,
+) -> dict:
+    """backends/common/union_slicer.subtract_segments"""
+    names = (json.loads(subtract_segment_names) if isinstance(subtract_segment_names, str)
+             and subtract_segment_names.startswith("[") else
+             [subtract_segment_names] if isinstance(subtract_segment_names, str) else list(subtract_segment_names))
+    resp = await session.run_checked(f"""
+import json as _json
+import sys
+import importlib
+_REPO = {json.dumps(_REPO)}
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+import backends.common.union_slicer as _union_slicer
+importlib.reload(_union_slicer)
+__result__ = _union_slicer.subtract_segments(
+    {json.dumps(volume_id)},
+    {json.dumps(seg_node_id)},
+    {json.dumps(segment_name)},
+    _json.loads({json.dumps(json.dumps(names))}),
+    output_segment_name=_json.loads(
+        {json.dumps(json.dumps(output_segment_name))}
+    ),
+    overwrite={bool(overwrite)},
+    ensure_closed_surface={bool(ensure_closed_surface)},
+)
+""")
+    return resp["result"]
+
+
+@ns.action(
     "Morphological closing of a segment: dilation then erosion with an ellipsoid of radius_mm (per-axis "
     "voxels from the spacing). Bridges gaps narrower than ~2x radius and fills small holes without growing "
     "the outline; fill_holes=True also fills enclosed cavities. Writes *_closed by default; reports islands "
