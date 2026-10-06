@@ -75,6 +75,21 @@ python3 infra/inject.py segmentation.list_segmentation_nodes
 python3 infra/inject.py segmentation.list_segments seg_node_id=vtkMRMLSegmentationNode1
 ```
 
+### Extensions and new modules (`system.install_extensions`, `system.register_module`)
+
+```bash
+python3 infra/inject.py system.install_extensions 'names=["<ExtensionName>"]' [restart=True]
+python3 infra/inject.py system.register_module path=<dir>/<ModuleName> [permanent=True] [select=True]
+```
+- `install_extensions` installs published extensions from the Extensions Manager (dependencies too);
+  they load after a restart — `restart=True` restarts Slicer, the Bridge comes back by itself, the
+  scene is cleared (save it first).
+- `register_module` loads a scripted-module folder now, without a restart; `permanent=True` keeps it on
+  `Modules/AdditionalPaths` in the per-version settings (`revisionUserSettings`, the file Slicer reads
+  module paths from — not `userSettings`).
+- To create a new module (Extension Wizard scaffold → logic → register → reload while editing), follow
+  `../slicer-module-dev/SKILL.md`.
+
 ### Driving any module panel (`module.call`, `module.call_batch`)
 
 Installed modules and extensions without their own actions are driven like a user would: through

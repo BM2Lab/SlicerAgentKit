@@ -162,8 +162,10 @@ def capturing_exec(code: str) -> tuple:
     warnings), then forwarded to the original window (preserves interactor colors)
     and pushed to all push listeners.
     """
-    old_out, old_err = sys.stdout, sys.stderr
-    sys.stdout = sys.stderr = buf = io.StringIO()
+    # Local references: the exec'd code can delete module globals such as `sys` (see _STD_MODULES).
+    import sys as _sys, io as _io, traceback as _tb
+    old_out, old_err = _sys.stdout, _sys.stderr
+    _sys.stdout = _sys.stderr = buf = _io.StringIO()
 
     # Swap in capture window — works for C++-triggered VTK output
     vtk_win = vtk.vtkStringOutputWindow()
@@ -176,10 +178,10 @@ def capturing_exec(code: str) -> tuple:
         exec(code, _globs)
         result = _globs.pop("__result__", None)
     except Exception:
-        error = traceback.format_exc()
+        error = _tb.format_exc()
     finally:
-        sys.stdout = old_out
-        sys.stderr = old_err
+        _sys.stdout = old_out
+        _sys.stderr = old_err
         vtk.vtkOutputWindow.SetInstance(old_vtk_win)
 
     stdout = buf.getvalue()
@@ -244,17 +246,39 @@ def capturing_exec(code: str) -> tuple:
 
 # ── Request socket ────────────────────────────────────────────────────────────
 
+# Standard-library names this script relies on as globals. It runs as Slicer's --python-script, i.e. in
+# the __main__ namespace, and some Slicer operations that run Python there (e.g. registering a scripted
+# module at runtime) delete names such as `sys` from it. Restore them before each request.
+_STD_MODULES = ("socket", "threading", "queue", "json", "traceback", "io", "os", "sys", "time")
+
+
+def _restore_std_globals():
+    import importlib
+    g = globals()
+    for name in _STD_MODULES:
+        if name not in g:
+            g[name] = importlib.import_module(name)
+
+
 def _drain_exec_queue():
     """
     Called by the keepalive QTimer on the Qt main thread (every 10ms).
     Drains all pending exec requests, runs them, and wakes waiting handler threads.
+    A request whose execution fails inside this function still gets an error reply (never a hang).
     """
+    _restore_std_globals()
     while not _exec_queue.empty():
         try:
             code, done_event, result_box = _exec_queue.get_nowait()
         except queue.Empty:
             break
-        r, o, e = capturing_exec(code)
+        try:
+            r, o, e = capturing_exec(code)
+        except BaseException:  # noqa: BLE001 - the waiting handler must always be released
+            import traceback as _tb
+            r, o, e = None, "", "Bridge internal error:\n" + _tb.format_exc()
+        finally:
+            _restore_std_globals()
         result_box[:] = [r, o, e]
         done_event.set()
 
@@ -300,7 +324,14 @@ def handle(conn: socket.socket):
                     "error":  error,
                 }
                 try:
-                    conn.sendall(json.dumps(resp).encode() + b"\n")
+                    payload = json.dumps(resp)
+                except (TypeError, ValueError) as e:   # a result that is not JSON: reply, never drop
+                    resp["result"] = None
+                    resp["error"] = (error or "") + f"Bridge: result is not JSON-serializable ({e}); " \
+                        f"repr: {repr(result)[:500]}"
+                    payload = json.dumps(resp)
+                try:
+                    conn.sendall(payload.encode() + b"\n")
                 except OSError:
                     break
     except OSError:

@@ -23,6 +23,7 @@
 | `smooth_slicer.py` | live | MRML glue; Bridge `segmentation.smooth_segment` | inside Slicer |
 | `union_slicer.py` | live | MRML glue; Bridge `segmentation.union_segments` (voxel OR of ≥2 segments → `*_union`) and `segmentation.subtract_segments` (one segment minus others → `*_minus`) | inside Slicer |
 | `module_call_slicer.py` | live | MRML glue; Bridge `module.call` / `module.call_batch` — generic call into module logic/widget, node, scene or slicer.util; `.attr` / `#objectName` target paths, property reads, case-insensitive module names; stores non-JSON results as handles | inside Slicer |
+| `extensions_slicer.py` | live | Bridge `system.install_extensions` (Extensions Manager install by name, optional restart) and `system.register_module` (register + load a scripted module now; permanent → `revisionUserSettings` Modules/AdditionalPaths) | inside Slicer (GUI) |
 | `frame_view_slicer.py` | live | Bridge `visualization.frame_3d`: frame listed segments from a named side or RAS vector | inside Slicer |
 
 Source: Eval `corruption.sample_fps_lloyd_points`, `run_trajectory._img_to_kji` /

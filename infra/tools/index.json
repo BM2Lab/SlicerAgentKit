@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "description": "SlicerSegAgent infra/tools index. Expand: tools \u2192 @ns.action under infra/bridge. Agents: load this first.",
+  "description": "SlicerSegAgent infra/tools index. Expand: tools → @ns.action under infra/bridge. Agents: load this first.",
   "tools": [
     {
       "id": "scene/list-mrml-nodes",
@@ -289,7 +289,7 @@
       "id": "backend/voxtell-segment",
       "file": "backend/voxtell-segment.py",
       "category": "backend",
-      "description": "Voxtell text prompts \u2192 MRML segments (overwrite by name)",
+      "description": "Voxtell text prompts → MRML segments (overwrite by name)",
       "tags": [
         "voxtell",
         "premise",
@@ -398,6 +398,75 @@
       ],
       "action": "segmentation.export_segment_stl",
       "verified": "2026-10-04"
+    },
+    {
+      "id": "automation/install-extensions",
+      "file": "automation/install-extensions.py",
+      "category": "automation",
+      "description": "Install extensions by name from the Extensions Manager (skips installed, dependencies on); optional restart — Bridge returns, scene cleared",
+      "tags": [
+        "extension",
+        "install",
+        "extensions manager",
+        "restart"
+      ],
+      "action": "system.install_extensions",
+      "verified": "2026-10-05"
+    },
+    {
+      "id": "automation/register-module",
+      "file": "automation/register-module.py",
+      "category": "automation",
+      "description": "Register and load a scripted module now (no restart); permanent=True adds its folder to Modules/AdditionalPaths (revisionUserSettings)",
+      "tags": [
+        "module",
+        "scripted",
+        "register",
+        "AdditionalPaths"
+      ],
+      "action": "system.register_module",
+      "verified": "2026-10-05"
+    },
+    {
+      "id": "automation/module-call-batch",
+      "file": "automation/module-call-batch.py",
+      "category": "automation",
+      "description": "Several module.call specs in one request (later calls use earlier handles); stops at the first error",
+      "tags": [
+        "module",
+        "batch",
+        "widget",
+        "panel"
+      ],
+      "action": "module.call_batch",
+      "verified": "2026-10-05"
+    },
+    {
+      "id": "segmentation/subtract-segments",
+      "file": "segmentation/subtract-segments.py",
+      "category": "segmentation",
+      "description": "One segment minus one or more others; writes *_minus, inputs unchanged",
+      "tags": [
+        "subtract",
+        "difference",
+        "minus"
+      ],
+      "action": "segmentation.subtract_segments",
+      "verified": "2026-10-05"
+    },
+    {
+      "id": "visualization/frame-3d",
+      "file": "visualization/frame-3d.py",
+      "category": "visualization",
+      "description": "Frame listed segments in the 3D view from a named side or RAS vector; hides box/axis labels",
+      "tags": [
+        "camera",
+        "frame",
+        "view preset",
+        "3D"
+      ],
+      "action": "visualization.frame_3d",
+      "verified": "2026-10-05"
     }
   ]
 }
