@@ -23,6 +23,17 @@ Slicer with its Bridge.
 - Python 3.12 for the external model environment.
 - Local VoxTell and nnInteractive model weights for the complete pipeline.
 
+### Tested setup
+
+| Component | Version |
+|-----------|---------|
+| OS | Ubuntu 24.04 LTS (Linux only: the Bridge uses Unix sockets and an X11 `DISPLAY`) |
+| 3D Slicer | 5.10.0 |
+| Python (model env) | 3.12, PyTorch 2.8.0 + CUDA 12.8 wheels |
+| GPU | NVIDIA RTX 5090 (32 GB), driver 580 |
+
+Other Linux distributions and recent CUDA GPUs are likely to work but are untested.
+
 ## Model weights
 
 | Model | Version | Source |
