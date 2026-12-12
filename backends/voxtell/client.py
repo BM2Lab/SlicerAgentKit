@@ -25,7 +25,7 @@ from ..gpu_lock import acquire, release
 
 # Default matches common Slicer extension download layout; override with env.
 _DEFAULT_MODEL = os.path.expanduser(
-    "~/.local/share/slicer.org/Slicer/voxtell/voxtell_v1.0"
+    "~/.local/share/slicer.org/Slicer/voxtell/voxtell_v1.1"
 )
 
 

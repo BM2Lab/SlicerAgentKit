@@ -37,8 +37,9 @@ skill and inspect code only as needed for the current task.
    `backends/requirements.txt` there, not in SlicerPython.
 4. Configure `MODEL_PYTHON`, `VOXTELL_MODEL`, and `NNI_MODEL_DIR` with local
    paths. Never guess weights or silently substitute another checkpoint.
-5. The fine-tuned nnInteractive checkpoint is not yet published. Defer its
-   download and report the missing path unless the user supplies one.
+   Download VoxTell v1.1 (`mrokuss/VoxTell`) and the fine-tuned nnInteractive
+   checkpoint (`CNIsaac/nnInteractive-SlicerSegAgent`) from Hugging Face; `env.local.example` has the commands.
+   Both are large (~1.5–1.7 GB); confirm with the user before downloading.
 
 ## Operational invariants
 

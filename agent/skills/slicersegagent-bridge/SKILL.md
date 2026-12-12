@@ -203,7 +203,7 @@ python3 infra/inject.py visualization.capture_segment_review \
 # Islands/keep-N are an agent pre-step — not inside nni_refine_segment.
 export MODEL_PYTHON=/path/to/SlicerSegAgent/.venv/bin/python
 export NNI_MODEL_DIR=/path/to/nnInteractive_ckpt
-export VOXTELL_MODEL=/path/to/voxtell_v1.0
+export VOXTELL_MODEL=/path/to/voxtell_v1.1
 python3 infra/inject.py backend.nni_refine_segment \
   volume_id=vtkMRMLScalarVolumeNode1 \
   seg_node_id=vtkMRMLSegmentationNode2 \

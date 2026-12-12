@@ -23,9 +23,27 @@ Slicer with its Bridge.
 - Python 3.12 for the external model environment.
 - Local VoxTell and nnInteractive model weights for the complete pipeline.
 
-Model weights are not committed. The fine-tuned nnInteractive checkpoint is not
-yet published, so new users must defer that stage until a download location is
-provided or supply a compatible local checkpoint.
+## Model weights
+
+| Model | Version | Source |
+|-------|---------|--------|
+| VoxTell | v1.1 | [mrokuss/VoxTell](https://huggingface.co/mrokuss/VoxTell) |
+| nnInteractive (fine-tuned) | — | [CNIsaac/nnInteractive-SlicerSegAgent](https://huggingface.co/CNIsaac/nnInteractive-SlicerSegAgent) |
+
+```bash
+hf download mrokuss/VoxTell --include "voxtell_v1.1/*" \
+  --local-dir ~/.local/share/slicer.org/Slicer/voxtell
+hf download CNIsaac/nnInteractive-SlicerSegAgent --local-dir ~/.local/share/slicersegagent/nnInteractive_ft
+```
+
+The `hf` command comes with the project `.venv` (`.venv/bin/hf`) or
+`pip install -U huggingface_hub`.
+
+In `.env.local`, point `VOXTELL_MODEL` at `.../voxtell/voxtell_v1.1` and
+`NNI_MODEL_DIR` at `.../nnInteractive_ft`. The fine-tuned nnInteractive weights
+are CC BY-NC-SA 4.0 (research, non-commercial use).
+
+Model weights are not committed; download them as shown above.
 
 ## Agent guidance
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Smoke: one Voxtell prompt on a NIfTI (known-good env).
 
-  export VOXTELL_MODEL=/path/to/voxtell_v1.0
+  export VOXTELL_MODEL=/path/to/voxtell_v1.1
   python backends/voxtell/smoke_predict.py --image /path/to/ct.nii.gz --prompt liver
 
 Writes boolean uint8 NIfTI next to --out (default cache/scratch/).

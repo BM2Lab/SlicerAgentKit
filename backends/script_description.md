@@ -44,7 +44,7 @@ nnI backend — that is an agent pre-step.
 | var | default | meaning |
 |-----|---------|---------|
 | `MODEL_PYTHON` | (required) | shared `.venv` python (`voxtell` + `nnInteractive`) |
-| `VOXTELL_MODEL` | `~/.local/share/slicer.org/Slicer/voxtell/voxtell_v1.0` | VoxTell weights dir |
+| `VOXTELL_MODEL` | `~/.local/share/slicer.org/Slicer/voxtell/voxtell_v1.1` | VoxTell weights dir |
 | `NNI_MODEL_DIR` | (required) | nnInteractive trained-model folder |
 | `REFINE_MODEL_DIR` | fallback if `NNI_MODEL_DIR` unset | same |
 
@@ -58,7 +58,7 @@ Eval parity constants (`backends/common`): **alpha=0.3**, **fit_margin=1.12**,
 ## Smoke
 
 ```bash
-export VOXTELL_MODEL=/path/to/voxtell_v1.0
+export VOXTELL_MODEL=/path/to/voxtell_v1.1
 python backends/voxtell/smoke_predict.py \
   --image /path/to/ct.nii.gz --prompt "left atrium"
 
