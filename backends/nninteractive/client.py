@@ -1,7 +1,7 @@
 """
 backends/nninteractive/client.py — thin GPU wrapper around session_protocol.
 
-All interaction / predict logic lives in vendored Eval ``session_io`` +
+All interaction / predict logic lives in ``session_protocol.session_io`` +
 ``refine_ops``. This module only owns gpu_lock + load/unload lifecycle.
 """
 from __future__ import annotations

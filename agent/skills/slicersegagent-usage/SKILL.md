@@ -4,8 +4,7 @@ description: >
   End-to-end coding-agent usage for SlicerSegAgent: layer L1–L4 workflow
   instructions and a reference command trajectory (Slicer → vocabulary →
   Voxtell → islands → sample/Voronoi trim → resample → nnI). Use when running
-  or extending the agent pipeline, writing trajectories, or migrating steps
-  from agent_dev.
+  or extending the agent pipeline or writing trajectories.
 ---
 
 # SlicerSegAgent — usage (L1–L4 + reference trajectory)
@@ -57,7 +56,7 @@ supported by the user's request, vocabulary context, or reviewed image.
 
 Coding-agent command sequence that can be used in each stage. IDs (`vtkMRML…`) come from each step’s `✓` JSON — re-list with `volume.list_volumes` /
 `segmentation.list_segmentation_nodes` if needed. Insert new steps here as
-more of `agent_dev` is migrated.
+the pipeline grows.
 
 ### 0. Start Slicer
 
@@ -363,7 +362,7 @@ repair proactively when the user has not requested or indicated either need.
 - **Vocab before Voxtell:** use `vocabulary.py` / `tree_search.py` to choose canonical prompts (e.g. `left atrium`).
 - **Islands / keep-N:** explicit L2 Bridge actions (`segmentation.segment_island_stats`,
   `segmentation.keep_n_islands`); default connectivity **26**. Stats `text` is for the agent.
-- **L3 carve:** direct nearest-center Voronoi in RAS, matching agent_dev product
+- **L3 carve:** direct nearest-center Voronoi in RAS, matching the reference implementation
   logic. IDs come either from the user in major mode or from the agent's
   four-view semantic inference.
 - **Candidate history:** keep source, carve attempts, and nnInteractive outputs

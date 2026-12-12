@@ -1,7 +1,6 @@
 """MRML glue: island stats + keep-N on a segment (runs inside Slicer).
 
-Uses ``backends.common.islands`` (same CC logic as Eval keep-islands /
-agent_dev mask_stats). Arrays are Slicer (K,J,I).
+Uses ``backends.common.islands``. Arrays are Slicer (K,J,I).
 """
 from __future__ import annotations
 

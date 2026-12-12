@@ -1,4 +1,4 @@
-"""PCA camera pose from a mask (Eval ``run_trajectory.pca_view`` extract)."""
+"""PCA camera pose from a mask."""
 from __future__ import annotations
 
 import numpy as np

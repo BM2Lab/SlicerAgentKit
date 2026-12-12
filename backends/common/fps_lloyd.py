@@ -1,6 +1,6 @@
 """FPS + Lloyd interior point sampling.
 
-Vendored from Eval ``data_creation/corruption.sample_fps_lloyd_points`` (+ ``kji_to_ras``).
+The same sampler generated the fine-tuning point prompts, so inference matches training.
 Shared by L3 carve and L4 nnI — not an nnInteractive backend concern.
 """
 from __future__ import annotations
@@ -40,7 +40,7 @@ def sample_fps_lloyd_points(
     """Sample interior points with FPS initialization and Lloyd relaxation.
 
     ``mask`` must be boolean on the same (K,J,I) grid that ``affine`` maps via
-    IJK = KJI[...,[2,1,0]] (Eval / NIfTI convention).
+    IJK = KJI[...,[2,1,0]] (NIfTI convention).
     """
     voxels = np.argwhere(np.asarray(mask).astype(bool))
     n = len(voxels)

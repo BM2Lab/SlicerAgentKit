@@ -138,7 +138,7 @@ Inside Slicer: `seg.CreateClosedSurfaceRepresentation()`.
 
 ## Camera / opacity / cache PNG
 
-Eval parity for segment review screenshots:
+Defaults for segment review screenshots:
 - **alpha** = `0.3` (shell / segment 3D opacity)
 - **PCA** camera (look along least-extent axis) + **fit_margin=1.12**,
   **camera_zoom=1.0** → effective Zoom `1/1.12`
@@ -175,7 +175,7 @@ the same isolated view should remain visible for user review.
 
 GPU exclusive — Voxtell then unload, then nnI. Local checkpoints via env.
 
-Eval interaction defaults: **FPS+Lloyd** `n_points=20`, `lloyd_iters=5`,
+Interaction defaults: **FPS+Lloyd** `n_points=20`, `lloyd_iters=5`,
 `radius_mm=2.5`. Sample first (eyeball markups through α=0.3 surface), then refine.
 
 ```bash

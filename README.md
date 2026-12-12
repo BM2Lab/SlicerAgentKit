@@ -55,3 +55,9 @@ procedures live in:
 
 Medical data, model weights, screenshots, machine configuration, and evolution
 memory remain local and are excluded from version control.
+
+## License
+
+Code is licensed under [Apache-2.0](LICENSE); see [NOTICE](NOTICE) for third-party
+code. Model weights are licensed separately (the fine-tuned nnInteractive
+weights are CC BY-NC-SA 4.0).

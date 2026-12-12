@@ -1,4 +1,4 @@
-"""Vendored Eval nnInteractive session protocol (train==infer SSOT).
+"""nnInteractive session protocol shared by fine-tuning and inference.
 
 Import submodules by full path, e.g.:
   ``from backends.nninteractive.session_protocol import session_io``

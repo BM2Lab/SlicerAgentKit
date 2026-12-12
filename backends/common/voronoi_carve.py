@@ -1,7 +1,6 @@
 """Direct Voronoi cell carving on a binary (K,J,I) mask.
 
-Forked from the L3 product path in agent_dev
-``agent_overseg_reduce/scripts/run_oracle_voronoi_carve.py``. Each foreground
+Each foreground
 voxel is assigned to its nearest saved point in RAS space; cells owned by
 selected point IDs are removed.
 """

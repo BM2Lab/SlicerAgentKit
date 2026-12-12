@@ -1,4 +1,4 @@
-"""Eval overlay / camera defaults shared by Bridge visualization helpers."""
+"""Overlay / camera defaults shared by Bridge visualization helpers."""
 
 EVAL_SEGMENT_ALPHA = 0.3
 EVAL_FIT_MARGIN = 1.12

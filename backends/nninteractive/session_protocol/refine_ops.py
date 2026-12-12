@@ -1,12 +1,12 @@
 """
-refine_ops.py — shared nnInteractive one-shot ops (vendored from Eval agent/lib).
+refine_ops.py — shared nnInteractive one-shot ops.
 
 Kept surface used by keep_nnI:
   * sample_cloud  — FPS+Lloyd points over a mask -> positive scribble
   * predict       — one-shot positive-only nnI prediction (RESETS channels each call)
 
-Imports point at SlicerSegAgent packages (session_protocol + backends.common),
-not Eval sys.path hacks. scribble_dice / keep_largest paths intentionally omitted.
+Imports point at SlicerSegAgent packages (session_protocol + backends.common).
+scribble_dice / keep_largest paths are intentionally omitted.
 """
 from __future__ import annotations
 

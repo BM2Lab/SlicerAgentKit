@@ -1,8 +1,8 @@
 """
-backends/nninteractive/pca_view_slicer.py — Eval PCA camera on live 3D view.
+backends/nninteractive/pca_view_slicer.py — PCA camera on live 3D view.
 
 Sets VTK camera from ``pca_view``, then Zoom = camera_zoom / fit_margin
-(defaults 1.0 / 1.12). Optionally sets segment opacity to Eval 0.3 and hides
+(defaults 1.0 / 1.12). Optionally sets segment opacity to 0.3 and hides
 all non-target segments for an isolated review screenshot.
 """
 from __future__ import annotations
@@ -122,7 +122,7 @@ def set_pca_view(
     cam.SetFocalPoint(float(focal[0]), float(focal[1]), float(focal[2]))
     cam.SetPosition(float(pos[0]), float(pos[1]), float(pos[2]))
     cam.SetViewUp(float(up[0]), float(up[1]), float(up[2]))
-    # Eval: after fit, Zoom(camera_zoom/fit_margin). We already place the
+    # After fit, Zoom(camera_zoom/fit_margin). We already place the
     # camera at pca distance; apply the same pullback factor for parity.
     if abs(zoom - 1.0) > 1e-6:
         cam.Zoom(float(zoom))

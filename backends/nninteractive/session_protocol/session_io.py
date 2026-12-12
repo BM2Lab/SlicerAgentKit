@@ -36,7 +36,7 @@ import numpy as np
 import torch
 from torch.nn.functional import interpolate
 
-# Vendored project-owned inference session (same file as Eval tuning pipeline).
+# Project inference session (the same code used during fine-tuning).
 from .inference_session import nnInteractiveInferenceSession
 from nnInteractive.utils.crop import crop_to_valid, pad_cropped
 from acvl_utils.cropping_and_padding.bounding_boxes import crop_and_pad_nd
@@ -44,7 +44,7 @@ from acvl_utils.cropping_and_padding.bounding_boxes import crop_and_pad_nd
 import os
 
 def _default_model() -> str:
-    """NNI_MODEL_DIR / REFINE_MODEL_DIR (replaces Eval nninteractive_refine.DEFAULT_MODEL)."""
+    """NNI_MODEL_DIR / REFINE_MODEL_DIR."""
     return (os.environ.get("NNI_MODEL_DIR") or os.environ.get("REFINE_MODEL_DIR") or "").strip()
 
 DEFAULT_MODEL = _default_model()  # resolved at import; make_session re-reads if empty
@@ -69,7 +69,7 @@ def make_session(model_dir: str | None = None, device: str = "cuda",
 
     Defaults match keep_nnI interactive/batch refine: ``use_pinned_memory=False``
     (pinned allocator retained host RAM across shapes). Callers that want
-    keep_nnI autozoom must pass ``do_autozoom=True`` (Eval CLI does).
+    keep_nnI autozoom must pass ``do_autozoom=True``.
     """
     model_dir = (model_dir or _default_model()).strip()
     if not model_dir:

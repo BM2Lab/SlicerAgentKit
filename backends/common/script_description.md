@@ -3,7 +3,7 @@
 | path | status | what | runtime |
 |------|--------|------|---------|
 | `array_kji.py` | live | NIfTI↔KJI, spacing, save_mask | any + nibabel |
-| `fps_lloyd.py` | live | FPS+Lloyd point sampling (Eval corruption) | any + scipy |
+| `fps_lloyd.py` | live | FPS+Lloyd point sampling (same sampler as fine-tuning) | any + scipy |
 | `overlay_defaults.py` | live | alpha / fit_margin / safe_zoom | any |
 | `pca_view.py` | live | PCA camera from mask | any |
 | `slicer_affine.py` | live | MRML IJK→RAS matrix | inside Slicer |
@@ -26,7 +26,4 @@
 | `extensions_slicer.py` | live | Bridge `system.install_extensions` (Extensions Manager install by name, optional restart) and `system.register_module` (register + load a scripted module now; permanent → `revisionUserSettings` Modules/AdditionalPaths) | inside Slicer (GUI) |
 | `frame_view_slicer.py` | live | Bridge `visualization.frame_3d`: frame listed segments from a named side or RAS vector | inside Slicer |
 
-Source: Eval `corruption.sample_fps_lloyd_points`, `run_trajectory._img_to_kji` /
-`voxel_spacing_kji`; L2 islands from agent_dev `mask_stats` + Eval `refine_common`
-(`keep_n_cc`, connectivity **26**); L3 direct cell carve from agent_dev
-`agent_overseg_reduce/run_oracle_voronoi_carve.py`.
+L2 islands use `keep_n_cc` with connectivity **26**; L3 uses direct Voronoi cell carving.

@@ -1,6 +1,6 @@
 """NIfTI (I,J,K) ↔ session (K,J,I) helpers.
 
-Vendored from Eval ``run_trajectory._img_to_kji`` / ``voxel_spacing_kji``.
+Shared (K,J,I) array helpers for NIfTI images.
 Protocol: nnInteractive sessions always see contiguous (K,J,I).
 """
 from __future__ import annotations
@@ -11,7 +11,7 @@ import numpy as np
 def nifti_dataobj_to_kji(arr) -> np.ndarray:
     """nibabel dataobj (I,J,K[,C]) → contiguous (K,J,I).
 
-    Same transpose as Eval ``_img_to_kji`` on ``img.dataobj``.
+    Transposes ``img.dataobj`` from (I,J,K) to (K,J,I).
     """
     a = np.asanyarray(arr)
     if a.ndim == 4:
@@ -24,7 +24,7 @@ def nifti_dataobj_to_kji(arr) -> np.ndarray:
 
 
 def img_to_kji(img) -> np.ndarray:
-    """nibabel image → contiguous (K,J,I) — Eval ``_img_to_kji``."""
+    """nibabel image → contiguous (K,J,I)."""
     return nifti_dataobj_to_kji(img.dataobj)
 
 
@@ -34,7 +34,7 @@ def kji_to_nifti(arr: np.ndarray) -> np.ndarray:
 
 
 def voxel_spacing_kji(affine: np.ndarray) -> np.ndarray:
-    """mm per (K,J,I) step — Eval ``voxel_spacing_kji``."""
+    """mm per (K,J,I) step."""
     a = np.asarray(affine, float)
     s_i = float(np.linalg.norm(a[:3, 0]))
     s_j = float(np.linalg.norm(a[:3, 1]))
@@ -49,7 +49,7 @@ def ijk_index_to_kji(ijk) -> tuple:
 
 
 def save_mask_kji(mask_kji_u8, ref_img, path) -> None:
-    """Write uint8 (K,J,I) mask on reference NIfTI grid — Eval ``corruption.save_mask``."""
+    """Write uint8 (K,J,I) mask on reference NIfTI grid."""
     import nibabel as nib
 
     nib.save(

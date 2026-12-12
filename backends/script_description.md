@@ -17,7 +17,7 @@ Checkpoints stay **local** (`VOXTELL_MODEL`, `NNI_MODEL_DIR` /
 Packages: `backends/requirements.txt` (`voxtell==0.1.0` + `nnInteractive==1.0.1`;
 **no** weight download).
 
-nnI refine uses vendored Eval **`session_protocol/`** (`session_io` +
+nnI refine uses **`session_protocol/`** (`session_io` +
 `inference_session` + `refine_ops`). Point sampling lives in
 **`backends/common/`** (shared L3/L4). **No** keep-largest / islands in the
 nnI backend — that is an agent pre-step.
@@ -29,11 +29,11 @@ nnI backend — that is an agent pre-step.
 | `voxtell/client.py` | live | `VoxTellClient` text→mask | GPU + model `.venv` |
 | `voxtell/worker_predict.py` | live | subprocess Voxtell (NIfTI→mask) | MODEL_PYTHON |
 | `voxtell/slicer_run.py` | live | MRML → worker → Bridge `backend.voxtell_segment` | inside Slicer |
-| `nninteractive/session_protocol/` | live | Eval SSOT: session_io / inference_session / refine_ops | GPU + nnInteractive |
+| `nninteractive/session_protocol/` | live | fine-tune/inference protocol: session_io / inference_session / refine_ops | GPU + nnInteractive |
 | `nninteractive/client.py` | live | thin gpu_lock + session_protocol lifecycle | GPU + nnInteractive |
 | `nninteractive/slicer_run.py` | live | MRML refine → Bridge `backend.nni_refine_segment` | inside Slicer |
 | `nninteractive/worker_refine.py` | live | subprocess nnI (common FPS or points JSON) | MODEL_PYTHON |
-| `nninteractive/pca_view_slicer.py` | live | Eval PCA camera; target-only visibility and white background by default | inside Slicer |
+| `nninteractive/pca_view_slicer.py` | live | PCA camera; target-only visibility and white background by default | inside Slicer |
 | `nninteractive/sampling.py` | dead(shim) | re-exports `backends.common` — do not extend | any |
 | `nninteractive/sample_points_slicer.py` | dead(shim) | → `backends.common.sample_points_slicer` | inside Slicer |
 | `nninteractive/smoke_predict.py` | live | one-point (+ optional `--init-seg`) | same |
@@ -52,7 +52,7 @@ Package install: `backends/requirements.txt` (code only; mirrors SlicerVoxTell�
 `pip install voxtell` into **our** `.venv`).
 Local paths: repo `.env.local` (see `env.local.example`).
 
-Eval parity constants (`backends/common`): **alpha=0.3**, **fit_margin=1.12**,
+Default constants (`backends/common`): **alpha=0.3**, **fit_margin=1.12**,
 **camera_zoom=1.0**, **n_points=20**, **lloyd_iters=5**, **radius_mm=2.5**.
 
 ## Smoke
@@ -64,7 +64,8 @@ python backends/voxtell/smoke_predict.py \
 
 export NNI_MODEL_DIR=/path/to/nnInteractive_ckpt
 python backends/nninteractive/smoke_predict.py \
-  --image /path/to/ct.nii.gz --point 80,120,90
+  --image /path/to/ct.nii.gz --point 80,120,90 \
+  --init-seg /path/to/voxtell_mask.nii.gz   # fine-tuned model refines a mask
 ```
 
 Run them **sequentially** (not overlapping) so VRAM stays safe.

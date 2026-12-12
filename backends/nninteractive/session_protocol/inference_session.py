@@ -1,3 +1,16 @@
+# Copyright German Cancer Research Center (DKFZ), Division of Medical Image Computing.
+# Modifications copyright 2026 The SlicerSegAgent Authors.
+#
+# Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+# this file except in compliance with the License. You may obtain a copy of the
+# License at http://www.apache.org/licenses/LICENSE-2.0
+#
+# Modified from nnInteractive 1.0.1, nnInteractive/inference/inference_session.py
+# (https://github.com/MIC-DKFZ/nnInteractive). Changes: shared training/inference
+# input construction (_build_input_for_bbox, build_training_input), skipping of
+# empty interaction channels, removal of the bounding-box refinement stage and the
+# background preprocessing futures.
+
 from concurrent.futures import ThreadPoolExecutor
 from os import cpu_count
 from time import time

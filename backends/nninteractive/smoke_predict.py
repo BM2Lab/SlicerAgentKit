@@ -3,12 +3,13 @@
 
   export NNI_MODEL_DIR=/path/to/nnInteractive_checkpoint
   python backends/nninteractive/smoke_predict.py \\
-      --image /path/to/ct.nii.gz --point 80,120,90
+      --image /path/to/ct.nii.gz --point 80,120,90 \\
+      --init-seg /path/to/premise_mask.nii.gz
 
-Optional refine seed:
-  --init-seg /path/to/premise_mask.nii.gz
+The fine-tuned checkpoint refines an existing mask: pass ``--init-seg`` (e.g. the
+VoxTell smoke output). A point alone can return an empty mask.
 
-``--point`` is **(k,j,i)** in Eval/session order (after nifti→KJI). For a
+``--point`` is **(k,j,i)** in session order (after nifti→KJI). For a
 NIfTI index (i,j,k) pass ``k,j,i``.
 """
 from __future__ import annotations
@@ -39,7 +40,7 @@ from backends.common.array_kji import (  # noqa: E402
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--image", type=Path, required=True)
-    ap.add_argument("--point", required=True, help="k,j,i on KJI grid (Eval order)")
+    ap.add_argument("--point", required=True, help="k,j,i on KJI grid ")
     ap.add_argument("--model-dir", type=Path, default=None)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--radius-mm", type=float, default=2.5)

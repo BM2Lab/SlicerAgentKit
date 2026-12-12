@@ -1,6 +1,6 @@
 """FPS+Lloyd → markups in MRML (common L3/L4 tool; not nnI-specific).
 
-Runs inside Slicer. Sets segment 3D opacity to Eval alpha (0.3) so points
+Runs inside Slicer. Sets segment 3D opacity to the review alpha (0.3) so points
 show through the closed surface. Does **not** keep-largest — that is an
 agent/islands step before sampling.
 """
@@ -54,7 +54,7 @@ def sample_segment_points(
     if not sid:
         raise ValueError(f"Segment not found: {segment_name!r}")
 
-    # Slicer util arrays are (K,J,I); affine is IJK→RAS — matches Eval kji_to_ras.
+    # Slicer util arrays are (K,J,I); affine is IJK→RAS — same as fps_lloyd.kji_to_ras.
     mask = slicer.util.arrayFromSegmentBinaryLabelmap(seg, sid, vol) > 0
     if not mask.any():
         raise ValueError(f"segment {segment_name!r} is empty")

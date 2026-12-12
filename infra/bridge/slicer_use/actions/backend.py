@@ -65,7 +65,7 @@ __result__ = _vt.run_voxtell_on_volume(
 
 
 @ns.action(
-    "FPS+Lloyd sample points on a segment → markups; set 3D opacity to Eval alpha "
+    "FPS+Lloyd sample points on a segment → markups; set 3D opacity to review alpha "
     "(0.3). Point count is adjustable (default 20); absolute sphere diameters "
     "share a 1% segment-volume budget. Point IDs use zoom-scalable world-space "
     "text that follows markups visibility. Common L3/L4 tool — no keep-largest. "

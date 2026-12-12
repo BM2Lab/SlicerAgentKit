@@ -1,8 +1,6 @@
 """Connected-component island stats + keep-N (L2 islands removal).
 
-Logic forked from agent_dev ``lib/mask_stats.py`` and Eval
-``agent/lib/refine_common.py``. Default connectivity **26** matches the
-multimodel keep-islands batch (faces+edges+corners).
+Default connectivity **26** (faces+edges+corners).
 """
 from __future__ import annotations
 

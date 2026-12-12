@@ -217,9 +217,9 @@ __result__ = {{
 
 
 @ns.action(
-    "Set 3D camera from Eval PCA view of a segment "
+    "Set 3D camera from the PCA view of a segment "
     "(look along least extent; Zoom=camera_zoom/fit_margin, defaults 1.0/1.12). "
-    "Opacity defaults to Eval alpha 0.3. Hides other segments by default so "
+    "Opacity defaults to alpha 0.3. Hides other segments by default so "
     "screenshots contain only the review target, on a white background."
 )
 async def set_pca_view(
