@@ -3,11 +3,15 @@
 
   export NNI_MODEL_DIR=/path/to/nnInteractive_checkpoint
   python backends/nninteractive/smoke_predict.py \\
-      --image /path/to/ct.nii.gz --point 80,120,90 \\
-      --init-seg /path/to/premise_mask.nii.gz
+      --image /path/to/ct.nii.gz --point 80,120,90
 
-The fine-tuned checkpoint refines an existing mask: pass ``--init-seg`` (e.g. the
-VoxTell smoke output). A point alone can return an empty mask.
+Low-level load/predict check with ONE point. The pipeline instead feeds a cloud of
+~20 FPS+Lloyd points sampled from the segment (mask not used as input); a single
+point is outside that setting and may return an empty mask. For a pipeline-faithful
+test use ``worker_refine.py``.
+
+Optional seed mask (off in the pipeline):
+  --init-seg /path/to/premise_mask.nii.gz
 
 ``--point`` is **(k,j,i)** in session order (after nifti→KJI). For a
 NIfTI index (i,j,k) pass ``k,j,i``.

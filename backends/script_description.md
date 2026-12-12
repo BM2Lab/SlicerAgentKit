@@ -63,9 +63,11 @@ python backends/voxtell/smoke_predict.py \
   --image /path/to/ct.nii.gz --prompt "left atrium"
 
 export NNI_MODEL_DIR=/path/to/nnInteractive_ckpt
-python backends/nninteractive/smoke_predict.py \
-  --image /path/to/ct.nii.gz --point 80,120,90 \
-  --init-seg /path/to/voxtell_mask.nii.gz   # fine-tuned model refines a mask
+# Pipeline-faithful: ~20 FPS+Lloyd points sampled from the mask, cloud-only
+# (the mask itself is not a model input; --seed-init is off by default)
+python backends/nninteractive/worker_refine.py \
+  --image /path/to/ct.nii.gz --init-seg /path/to/voxtell_mask.nii.gz \
+  --out /path/to/refined.nii.gz
 ```
 
 Run them **sequentially** (not overlapping) so VRAM stays safe.
