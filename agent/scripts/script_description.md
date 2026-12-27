@@ -6,4 +6,4 @@
 | `tree_search.py` | live | count-aware ontology expand: term → concepts | stdlib | `../config/voxtell_vocabulary_tree.json` (`VOXTELL_TREE_JSON`); algo: `tree_search.md` | `python agent/scripts/tree_search.py "left atrium" --trace` |
 | `tree_search.md` | doc | expand algorithm writeup | — | — | — |
 
-Adapted from the SlicerSegAgent research code.
+Adapted from the SlicerAgentKit research code.

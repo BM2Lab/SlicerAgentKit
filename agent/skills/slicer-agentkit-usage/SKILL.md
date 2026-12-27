@@ -1,23 +1,23 @@
 ---
-name: slicersegagent-usage
+name: slicer-agentkit-usage
 description: >
-  End-to-end coding-agent usage for SlicerSegAgent: layer L1–L4 workflow
+  End-to-end coding-agent usage for SlicerAgentKit: layer L1–L4 workflow
   instructions and a reference command trajectory (Slicer → vocabulary →
   Voxtell → islands → sample/Voronoi trim → resample → nnI). Use when running
   or extending the agent pipeline or writing trajectories.
 ---
 
-# SlicerSegAgent — usage (L1–L4 + reference trajectory)
+# SlicerAgentKit — usage (L1–L4 + reference trajectory)
 
-Repo root: `SlicerSegAgent/`. Companion Bridge skill:
-[`../slicersegagent-bridge/SKILL.md`](../slicersegagent-bridge/SKILL.md).
+Repo root: `SlicerAgentKit/`. Companion Bridge skill:
+[`../slicer-agentkit-bridge/SKILL.md`](../slicer-agentkit-bridge/SKILL.md).
 
 Machine paths come from `.env.local` (see `env.local.example`): `SLICER_BIN`,
 `DISPLAY`, `MODEL_PYTHON`, `VOXTELL_MODEL`, `NNI_MODEL_DIR`.
 
 ## Layers L1–L4 and context
 
-SlicerSegAgent provides a four-layer workflow for LLM-assisted medical-image
+SlicerAgentKit provides a four-layer workflow for LLM-assisted medical-image
 segmentation. It resolves the user's anatomy against the VoxTell vocabulary,
 generates an initial text-prompted mask, performs connected-component quality
 control, and optionally applies query-directed trimming or localized
@@ -63,7 +63,7 @@ the pipeline grows.
 Start GUI Slicer through the project launcher. Never use `--no-main-window`.
 
 ```bash
-cd /path/to/SlicerSegAgent
+cd /path/to/SlicerAgentKit
 python3 infra/start_slicer.py
 ```
 

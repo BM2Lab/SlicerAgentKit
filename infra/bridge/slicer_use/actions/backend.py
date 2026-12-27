@@ -15,7 +15,7 @@ ns = controller.namespace(
     "backend", "Voxtell premise + nnInteractive refine (GPU exclusive)"
 )
 
-# SlicerSegAgent repo root (actions → slicer_use → bridge → infra → repo)
+# SlicerAgentKit repo root (actions → slicer_use → bridge → infra → repo)
 _REPO = str(Path(__file__).resolve().parents[4])
 
 

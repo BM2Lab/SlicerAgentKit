@@ -1,4 +1,4 @@
-# SlicerSegAgent — coding-agent entry point
+# SlicerAgentKit — coding-agent entry point
 
 Treat this repository as self-contained. Work from its root and avoid searching
 the surrounding filesystem unless setup requires locating a user-owned tool.
@@ -6,9 +6,9 @@ the surrounding filesystem unless setup requires locating a user-owned tool.
 ## Read the relevant guidance
 
 - For installation, GUI launch, Bridge actions, scene inspection, or
-  screenshots, read `agent/skills/slicersegagent-bridge/SKILL.md`.
+  screenshots, read `agent/skills/slicer-agentkit-bridge/SKILL.md`.
 - For anatomy vocabulary and the L1–L4 segmentation workflow, read
-  `agent/skills/slicersegagent-usage/SKILL.md`.
+  `agent/skills/slicer-agentkit-usage/SKILL.md`.
 - At task start, read `agent/memory/*.md` when present. These local notes may
   contain confirmed bugs, user preferences, and reusable patterns.
 
@@ -38,7 +38,7 @@ skill and inspect code only as needed for the current task.
 4. Configure `MODEL_PYTHON`, `VOXTELL_MODEL`, and `NNI_MODEL_DIR` with local
    paths. Never guess weights or silently substitute another checkpoint.
    Download VoxTell v1.1 (`mrokuss/VoxTell`) and the fine-tuned nnInteractive
-   checkpoint (`CNIsaac/nnInteractive-SlicerSegAgent`) from Hugging Face; `env.local.example` has the commands.
+   checkpoint (`CNIsaac/nnInteractive-SlicerAgentKit`) from Hugging Face; `env.local.example` has the commands.
    Both are large (~1.5–1.7 GB); confirm with the user before downloading.
 
 ## Operational invariants

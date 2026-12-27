@@ -43,7 +43,7 @@ class SlicerSession:
         push_sock_path: str = "/tmp/slicer_agent_push.sock",
         push_log_path: str = "/tmp/slicer_push.jsonl",
         startup_timeout: float = 60.0,
-        # SlicerSegAgent product path needs the main window (screenshots / camera).
+        # SlicerAgentKit product path needs the main window (screenshots / camera).
         # Prefer infra/start_slicer.py for GUI; set True only for intentional headless.
         no_main_window: bool = False,
     ):

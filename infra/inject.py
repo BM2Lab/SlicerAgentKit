@@ -1,5 +1,5 @@
 """
-inject.py — Send a single action to a running Slicer session (SlicerSegAgent).
+inject.py — Send a single action to a running Slicer session (SlicerAgentKit).
 
 Requires Slicer started with infra/start_slicer.py (GUI, Bridge socket).
 
@@ -32,7 +32,7 @@ Examples:
   python3 inject.py --log 50 --filter vtk_warning
 
 Optional action log (JSONL, one line per action call; unset = off):
-  SLICERSEG_ACTION_LOG=/path/actions.jsonl   (+ SLICERSEG_LOG_TAG to label the lines)
+  SLICER_AGENTKIT_ACTION_LOG=/path/actions.jsonl   (+ SLICER_AGENTKIT_LOG_TAG to label the lines)
 """
 import ast
 import json
@@ -53,7 +53,7 @@ load_env_local()
 SOCK_PATH = "/tmp/slicer_agent.sock"
 PUSH_SOCK_PATH = "/tmp/slicer_agent_push.sock"
 PUSH_LOG_PATH = os.environ.get("SLICER_PUSH_LOG", "/tmp/slicer_push.jsonl")
-ACTION_LOG_PATH = os.environ.get("SLICERSEG_ACTION_LOG", "")
+ACTION_LOG_PATH = os.environ.get("SLICER_AGENTKIT_ACTION_LOG") or os.environ.get("SLICERSEG_ACTION_LOG", "")
 _CURRENT_ACTION = None          # sent with each request so the Slicer-side log can attribute it
 _RPC_STATS = {"calls": 0, "seconds": 0.0}
 sys.path.insert(0, str(Path(__file__).resolve().parent / "bridge"))
@@ -108,14 +108,14 @@ def _jsonable(v, limit: int = 300):
 
 
 def log_action(action: str, kwargs: dict, t0: float, ok: bool, error: str | None) -> None:
-    """Append one action record (timing, outcome, socket round trips) when SLICERSEG_ACTION_LOG is set."""
+    """Append one action record (timing, outcome, socket round trips) when SLICER_AGENTKIT_ACTION_LOG is set."""
     if not ACTION_LOG_PATH:
         return
     rec = {"ts_start": round(t0, 3), "duration_s": round(time.time() - t0, 3), "action": action,
            "kwargs": {k: _jsonable(v) for k, v in kwargs.items()}, "ok": ok,
            "error_head": None if error is None else error.strip().splitlines()[-1][:300],
            "rpc_calls": _RPC_STATS["calls"], "rpc_s": round(_RPC_STATS["seconds"], 3),
-           "pid": os.getpid(), "tag": os.environ.get("SLICERSEG_LOG_TAG")}
+           "pid": os.getpid(), "tag": os.environ.get("SLICER_AGENTKIT_LOG_TAG") or os.environ.get("SLICERSEG_LOG_TAG")}
     try:
         Path(ACTION_LOG_PATH).parent.mkdir(parents=True, exist_ok=True)
         with open(ACTION_LOG_PATH, "a") as f:

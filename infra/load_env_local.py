@@ -1,4 +1,4 @@
-"""Load SlicerSegAgent/.env.local into os.environ (local-first paths).
+"""Load SlicerAgentKit/.env.local into os.environ (local-first paths).
 
 Does not download models. Missing file is a no-op. Existing process env wins
 over file values only when already set (file fills gaps).

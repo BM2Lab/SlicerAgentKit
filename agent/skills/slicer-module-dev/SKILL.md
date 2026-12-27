@@ -9,7 +9,7 @@ description: >
 
 # Slicer extensions and scripted modules
 
-Companion: `../slicersegagent-bridge/SKILL.md` (start Slicer, `module.call`, `module.call_batch`).
+Companion: `../slicer-agentkit-bridge/SKILL.md` (start Slicer, `module.call`, `module.call_batch`).
 Actions used here: `system.install_extensions`, `system.register_module`.
 
 ## A. Install an extension (Extensions Manager)

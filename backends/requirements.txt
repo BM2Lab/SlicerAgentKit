@@ -1,4 +1,4 @@
-# SlicerSegAgent model env (Voxtell + nnInteractive workers) — code only.
+# SlicerAgentKit model env (Voxtell + nnInteractive workers) — code only.
 # Weights stay local via VOXTELL_MODEL / NNI_MODEL_DIR (.env.local).
 # New users do NOT pip-install into SlicerPython.
 #

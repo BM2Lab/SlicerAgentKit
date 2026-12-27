@@ -1,8 +1,8 @@
 # Third-party attribution — backends/
 
-SlicerSegAgent adapters call upstream **Python packages**, not full Slicer
+SlicerAgentKit adapters call upstream **Python packages**, not full Slicer
 extension UIs. Weights are downloaded from Hugging Face
-(`mrokuss/VoxTell`, `CNIsaac/nnInteractive-SlicerSegAgent`) into local dirs set via `VOXTELL_MODEL` /
+(`mrokuss/VoxTell`, `CNIsaac/nnInteractive-SlicerAgentKit`) into local dirs set via `VOXTELL_MODEL` /
 `NNI_MODEL_DIR`.
 
 ## VoxTell
@@ -22,7 +22,7 @@ extension UIs. Weights are downloaded from Hugging Face
 | Slicer extension (reference only) | [coendevente/SlicerNNInteractive](https://github.com/coendevente/SlicerNNInteractive) (Apache-2.0) |
 | Session protocol | `backends/nninteractive/session_protocol/inference_session.py` is a modified copy of nnInteractive 1.0.1 `nnInteractive/inference/inference_session.py` (Apache-2.0); see [SOURCE.md](nninteractive/session_protocol/SOURCE.md) |
 | Point sampling | `backends/common/fps_lloyd.py`, the same FPS+Lloyd sampler used to build the fine-tuning prompts |
-| Fine-tuned weights | [CNIsaac/nnInteractive-SlicerSegAgent](https://huggingface.co/CNIsaac/nnInteractive-SlicerSegAgent) |
+| Fine-tuned weights | [CNIsaac/nnInteractive-SlicerAgentKit](https://huggingface.co/CNIsaac/nnInteractive-SlicerAgentKit) |
 | Official weights license | **CC BY-NC-SA 4.0** (code is Apache-2.0). Finetuned weights inherit NC-SA for redistribution. |
 
 ## License files

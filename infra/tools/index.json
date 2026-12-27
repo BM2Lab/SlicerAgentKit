@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "description": "SlicerSegAgent infra/tools index. Expand: tools → @ns.action under infra/bridge. Agents: load this first.",
+  "description": "SlicerAgentKit infra/tools index. Expand: tools → @ns.action under infra/bridge. Agents: load this first.",
   "tools": [
     {
       "id": "scene/list-mrml-nodes",

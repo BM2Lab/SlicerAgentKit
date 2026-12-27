@@ -1,14 +1,14 @@
 ---
-name: slicersegagent-bridge
+name: slicer-agentkit-bridge
 description: >
   How a coding agent starts GUI Slicer, calls Bridge @ns.action tools, and
-  captures views in SlicerSegAgent. Use when controlling Slicer via inject.py,
+  captures views in SlicerAgentKit. Use when controlling Slicer via inject.py,
   listing volumes/segments, or writing PNGs to cache/agent_view.
 ---
 
-# SlicerSegAgent — Bridge / inject skill
+# SlicerAgentKit — Bridge / inject skill
 
-Repo root: `SlicerSegAgent/` 
+Repo root: `SlicerAgentKit/` 
 
 ## Ecosystem (do not invent parallel helpers)
 
@@ -27,10 +27,10 @@ machine paths into the repo.
 |------|-----------|---------|
 | `--slicer-bin` or `SLICER_BIN` | **yes** | Absolute path to the `Slicer` executable on **this** machine |
 | `DISPLAY` | yes for GUI | e.g. `:1` on many Linux workstations |
-| `SLICERSEG_CACHE` | no | default `<repo>/cache` |
+| `SLICER_AGENTKIT_CACHE` | no | default `<repo>/cache` |
 | `SLICER_SOCK` | no | default `/tmp/slicer_agent.sock` |
 | `SLICER_PUSH_SOCK` | no | default `/tmp/slicer_agent_push.sock` |
-| `SLICERSEG_ACTION_LOG` | no | JSONL path; `inject.py` appends one line per action (timing, ok/error, socket round trips). Unset = off. `SLICERSEG_LOG_TAG` labels the lines |
+| `SLICER_AGENTKIT_ACTION_LOG` | no | JSONL path; `inject.py` appends one line per action (timing, ok/error, socket round trips). Unset = off. `SLICER_AGENTKIT_LOG_TAG` labels the lines |
 | `SLICER_REQUEST_LOG` | no | JSONL path read by Slicer at start; the Bridge appends one line per socket request (action name, timing, ok/error, timeout flag, code hash). Unset = off |
 
 There is **no** default Slicer install path. Each agent/machine must pass one.
@@ -38,7 +38,7 @@ There is **no** default Slicer install path. Each agent/machine must pass one.
 ## Start Slicer (GUI — never `--no-main-window`)
 
 ```bash
-# from SlicerSegAgent/
+# from SlicerAgentKit/
 # Reuse a running session: if the Bridge answers, do NOT start (or kill) anything.
 python3 infra/inject.py scene.get_scene_state >/dev/null 2>&1 && echo "Bridge already running" && exit 0
 # Stale sockets from a crashed session (no Bridge answered) can be removed:
@@ -63,7 +63,7 @@ rm -f /tmp/slicer_agent.sock /tmp/slicer_agent_push.sock
 ## Discover + call actions
 
 ```bash
-cd SlicerSegAgent
+cd SlicerAgentKit
 python3 infra/inject.py --list
 python3 infra/inject.py --list volume
 
@@ -144,7 +144,7 @@ Defaults for segment review screenshots:
   **camera_zoom=1.0** → effective Zoom `1/1.12`
 
 ```bash
-REPO=$(pwd)   # SlicerSegAgent root
+REPO=$(pwd)   # SlicerAgentKit root
 OUT="$REPO/cache/agent_view/smoke.png"
 mkdir -p "$REPO/cache/agent_view"
 
@@ -201,7 +201,7 @@ python3 infra/inject.py visualization.capture_segment_review \
 
 # Refine using those markups (or omit markups_id → worker FPS+Lloyd).
 # Islands/keep-N are an agent pre-step — not inside nni_refine_segment.
-export MODEL_PYTHON=/path/to/SlicerSegAgent/.venv/bin/python
+export MODEL_PYTHON=/path/to/SlicerAgentKit/.venv/bin/python
 export NNI_MODEL_DIR=/path/to/nnInteractive_ckpt
 export VOXTELL_MODEL=/path/to/voxtell_v1.1
 python3 infra/inject.py backend.nni_refine_segment \

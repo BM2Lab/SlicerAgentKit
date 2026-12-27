@@ -1,6 +1,6 @@
-# SlicerSegAgent
+# SlicerAgentKit
 
-SlicerSegAgent lets a LLM agent control the local 3D Slicer GUI for
+SlicerAgentKit lets a LLM agent control the local 3D Slicer GUI for
 text-guided medical-image segmentation, quality control, trimming, and
 undersegmentation refinement.
 
@@ -9,7 +9,7 @@ undersegmentation refinement.
 Clone the repository, expose its directory or `AGENTS.md` entry point to your
 coding agent, and describe the task clearly. For example:
 
-> Use SlicerSegAgent for my segmentation task. Start with
+> Use SlicerAgentKit for my segmentation task. Start with
 > [AGENTS.md](AGENTS.md), configure the local environment, and ask me for paths
 > you cannot determine.
 
@@ -39,12 +39,12 @@ Other Linux distributions and recent CUDA GPUs are likely to work but are untest
 | Model | Version | Source |
 |-------|---------|--------|
 | VoxTell | v1.1 | [mrokuss/VoxTell](https://huggingface.co/mrokuss/VoxTell) |
-| nnInteractive (fine-tuned) | — | [CNIsaac/nnInteractive-SlicerSegAgent](https://huggingface.co/CNIsaac/nnInteractive-SlicerSegAgent) |
+| nnInteractive (fine-tuned) | — | [CNIsaac/nnInteractive-SlicerAgentKit](https://huggingface.co/CNIsaac/nnInteractive-SlicerAgentKit) |
 
 ```bash
 hf download mrokuss/VoxTell --include "voxtell_v1.1/*" \
   --local-dir ~/.local/share/slicer.org/Slicer/voxtell
-hf download CNIsaac/nnInteractive-SlicerSegAgent --local-dir ~/.local/share/slicersegagent/nnInteractive_ft
+hf download CNIsaac/nnInteractive-SlicerAgentKit --local-dir ~/.local/share/slicer-agentkit/nnInteractive_ft
 ```
 
 The `hf` command comes with the project `.venv` (`.venv/bin/hf`) or
@@ -61,8 +61,8 @@ Model weights are not committed; download them as shown above.
 [AGENTS.md](AGENTS.md) is the canonical coding-agent entry point. Detailed
 procedures live in:
 
-- [Bridge and Slicer control](agent/skills/slicersegagent-bridge/SKILL.md)
-- [L1–L4 segmentation workflow](agent/skills/slicersegagent-usage/SKILL.md)
+- [Bridge and Slicer control](agent/skills/slicer-agentkit-bridge/SKILL.md)
+- [L1–L4 segmentation workflow](agent/skills/slicer-agentkit-usage/SKILL.md)
 
 Medical data, model weights, screenshots, machine configuration, and evolution
 memory remain local and are excluded from version control.

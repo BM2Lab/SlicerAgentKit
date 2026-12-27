@@ -31,10 +31,10 @@ Both are JSONL and off unless the variable is set:
 
 | variable | written by | one line per |
 |---|---|---|
-| `SLICERSEG_ACTION_LOG` (+ `SLICERSEG_LOG_TAG`) | `inject.py` | action call: name, kwargs (truncated), duration, ok/error, socket round trips |
+| `SLICER_AGENTKIT_ACTION_LOG` (+ `SLICER_AGENTKIT_LOG_TAG`) | `inject.py` | action call: name, kwargs (truncated), duration, ok/error, socket round trips |
 | `SLICER_REQUEST_LOG` (set before `start_slicer.py`) | Bridge request socket in Slicer | request: action name (`raw` if not sent by `inject.py`), duration, ok/error, `timed_out` (the socket answers empty after 60 s while the work continues), code hash |
 
-Agent skill (keep updated): `prompts/skills/slicersegagent-bridge/SKILL.md`.
+Agent skill (keep updated): `agent/skills/slicer-agentkit-bridge/SKILL.md`.
 
 ## Stage-1 actions
 
@@ -56,4 +56,4 @@ python3 infra/inject.py visualization.capture_screenshot \
 | `start_slicer.py` | live | GUI + bootstrap |
 | `inject.py` | live | CLI → `@ns.action` |
 
-Env: `SLICER_BIN`, `SLICERSEG_CACHE`, `DISPLAY`, `SLICER_SOCK`.
+Env: `SLICER_BIN`, `SLICER_AGENTKIT_CACHE`, `DISPLAY`, `SLICER_SOCK`.

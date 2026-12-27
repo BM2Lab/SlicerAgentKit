@@ -1,5 +1,5 @@
 # Copyright German Cancer Research Center (DKFZ), Division of Medical Image Computing.
-# Modifications copyright 2026 The SlicerSegAgent Authors.
+# Modifications copyright 2026 The SlicerAgentKit Authors.
 #
 # Licensed under the Apache License, Version 2.0 (the "License"); you may not use
 # this file except in compliance with the License. You may obtain a copy of the
@@ -686,7 +686,7 @@ class nnInteractiveInferenceSession():
                 end = time()
                 print(f'Auto zoom stage took {round(end - start_autozoom, ndigits=3)}s. Max zoom out factor was {max_zoom_out_factor}')
 
-                # Multi-box native-res refinement intentionally removed (SlicerSegAgent).
+                # Multi-box native-res refinement intentionally removed (SlicerAgentKit).
                 # Autozoom already pasted the (soft-upsampled) prediction; do not tile
                 # patch_size boxes for extra forwards.
                 if max_zoom_out_factor > 1 and has_diff:

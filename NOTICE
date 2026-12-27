@@ -1,5 +1,5 @@
-SlicerSegAgent
-Copyright 2026 The SlicerSegAgent Authors
+SlicerAgentKit
+Copyright 2026 The SlicerAgentKit Authors
 
 This product includes software from nnInteractive
 (https://github.com/MIC-DKFZ/nnInteractive), licensed under the Apache License 2.0:
@@ -7,5 +7,5 @@ backends/nninteractive/session_protocol/inference_session.py (modified).
 
 Model weights are not part of this repository and are licensed separately:
 - VoxTell (https://huggingface.co/mrokuss/VoxTell): see its model card.
-- Fine-tuned nnInteractive (https://huggingface.co/CNIsaac/nnInteractive-SlicerSegAgent):
+- Fine-tuned nnInteractive (https://huggingface.co/CNIsaac/nnInteractive-SlicerAgentKit):
   CC BY-NC-SA 4.0, inherited from the official nnInteractive weights.

@@ -5,7 +5,7 @@ Kept surface used by keep_nnI:
   * sample_cloud  — FPS+Lloyd points over a mask -> positive scribble
   * predict       — one-shot positive-only nnI prediction (RESETS channels each call)
 
-Imports point at SlicerSegAgent packages (session_protocol + backends.common).
+Imports point at SlicerAgentKit packages (session_protocol + backends.common).
 scribble_dice / keep_largest paths are intentionally omitted.
 """
 from __future__ import annotations

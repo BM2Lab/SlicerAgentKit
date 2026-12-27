@@ -191,7 +191,7 @@ def _replace_world_space_labels(
     """Render world-space IDs and synchronize them with markups visibility."""
     import vtk
 
-    store_name = "_slicersegagent_world_label_actors"
+    store_name = "_slicer_agentkit_world_label_actors"
     store = getattr(slicer, store_name, {})
     node_id = markups.GetID()
     node_name = markups.GetName()
@@ -259,7 +259,7 @@ def _replace_world_space_labels(
 
 def sync_world_label_visibility(slicer) -> int:
     """Recompute custom ID-actor visibility from current markups display state."""
-    store = getattr(slicer, "_slicersegagent_world_label_actors", {})
+    store = getattr(slicer, "_slicer_agentkit_world_label_actors", {})
     n_synced = 0
     for key, record in list(store.items()):
         markups, entries = _resolve_world_label_record(slicer, key, record)
@@ -274,7 +274,7 @@ def sync_world_label_visibility(slicer) -> int:
 
 def rebind_world_label_observers(slicer) -> int:
     """Reattach visibility observers after a hot-reload of this module."""
-    store_name = "_slicersegagent_world_label_actors"
+    store_name = "_slicer_agentkit_world_label_actors"
     store = getattr(slicer, store_name, {})
     rebound = 0
     for key, record in list(store.items()):
@@ -393,7 +393,7 @@ def _remove_world_space_labels(
     node_id: Optional[str] = None,
     node_name: Optional[str] = None,
 ) -> None:
-    store_name = "_slicersegagent_world_label_actors"
+    store_name = "_slicer_agentkit_world_label_actors"
     store = getattr(slicer, store_name, {})
     remove_keys = []
     for key, record in store.items():
@@ -416,7 +416,7 @@ def _remove_world_space_labels(
 
 
 def _ensure_world_label_cleanup_observer(slicer) -> None:
-    if hasattr(slicer, "_slicersegagent_world_label_cleanup"):
+    if hasattr(slicer, "_slicer_agentkit_world_label_cleanup"):
         return
     import vtk
 
@@ -432,7 +432,7 @@ def _ensure_world_label_cleanup_observer(slicer) -> None:
     tag = slicer.mrmlScene.AddObserver(
         slicer.vtkMRMLScene.NodeRemovedEvent, on_node_removed
     )
-    slicer._slicersegagent_world_label_cleanup = (tag, on_node_removed)
+    slicer._slicer_agentkit_world_label_cleanup = (tag, on_node_removed)
 
 
 def marker_diameter_for_volume_budget(

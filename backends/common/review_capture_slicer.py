@@ -202,7 +202,7 @@ def _restore_segment_visibility(states) -> None:
 
 
 def _snapshot_world_label_actors(slicer):
-    store = getattr(slicer, "_slicersegagent_world_label_actors", {})
+    store = getattr(slicer, "_slicer_agentkit_world_label_actors", {})
     return [
         (actor, bool(actor.GetVisibility()))
         for record in store.values()

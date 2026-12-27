@@ -10,7 +10,7 @@ Slicer binary is **required** (no machine-local default):
   or env SLICER_BIN=/path/to/Slicer
 
 Other env:
-  SLICERSEG_CACHE, SLICER_SOCK, SLICER_PUSH_SOCK, SLICER_STARTUP_TIMEOUT
+  SLICER_AGENTKIT_CACHE, SLICER_SOCK, SLICER_PUSH_SOCK, SLICER_STARTUP_TIMEOUT
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from load_env_local import load_env_local
 
 INFRA = Path(__file__).resolve().parent
 BRIDGE = INFRA / "bridge"
-REPO = INFRA.parent  # SlicerSegAgent/
+REPO = INFRA.parent  # SlicerAgentKit/
 
 # Local-first paths (NNI_*, VOXTELL_*, SLICER_BIN) — no checkpoint download.
 _loaded = load_env_local()
@@ -116,8 +116,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument(
         "--cache",
-        default=os.environ.get("SLICERSEG_CACHE", str(REPO / "cache")),
-        help="Cache root for push logs (default: <repo>/cache or SLICERSEG_CACHE)",
+        default=os.environ.get("SLICER_AGENTKIT_CACHE") or os.environ.get("SLICERSEG_CACHE") or str(REPO / "cache"),
+        help="Cache root for push logs (default: <repo>/cache or SLICER_AGENTKIT_CACHE)",
     )
     ap.add_argument(
         "--timeout",
